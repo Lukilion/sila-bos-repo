@@ -340,6 +340,10 @@ const store = {
   product: defaultProducts.map((p) => ({
     ...p,
     category: defaultCategories.find((c) => c.id === p.categoryId),
+    inventoryBins: p.inventoryBins.map((b) => ({
+      ...b,
+      warehouse: defaultWarehouses.find((w) => w.id === b.warehouseId),
+    })),
   })),
   user: defaultUsers.map((u) => ({
     ...u,
@@ -466,13 +470,83 @@ const mockPrisma = new Proxy(
   }
 );
 
+function createResilientPrisma(realClient: PrismaClient, fallbackClient: typeof mockPrisma) {
+  let fallbackUntil = 0;
+
+  return new Proxy(realClient as any, {
+    get(target, prop: string | symbol) {
+      if (typeof prop === "symbol" || prop === "then") {
+        return Reflect.get(target, prop);
+      }
+
+      const realVal = target[prop];
+      const fallbackVal = fallbackClient[prop];
+
+      if (realVal && typeof realVal === "object") {
+        return new Proxy(realVal, {
+          get(modelTarget, methodProp: string | symbol) {
+            const method = modelTarget[methodProp];
+            if (typeof method !== "function") {
+              return method;
+            }
+            return async (...args: any[]) => {
+              if (
+                Date.now() < fallbackUntil &&
+                fallbackVal &&
+                typeof fallbackVal[methodProp] === "function"
+              ) {
+                return fallbackVal[methodProp](...args);
+              }
+              try {
+                return await method.apply(modelTarget, args);
+              } catch (err) {
+                console.warn(
+                  `[Prisma] ${String(prop)}.${String(methodProp)} failed, using resilient in-memory store:`,
+                  err instanceof Error ? err.message : err
+                );
+                if (fallbackVal && typeof fallbackVal[methodProp] === "function") {
+                  fallbackUntil = Date.now() + 30_000;
+                  return fallbackVal[methodProp](...args);
+                }
+                throw err;
+              }
+            };
+          },
+        });
+      }
+
+      if (typeof realVal === "function") {
+        return async (...args: any[]) => {
+          if (Date.now() < fallbackUntil && typeof fallbackVal === "function") {
+            return fallbackVal(...args);
+          }
+          try {
+            return await realVal.apply(target, args);
+          } catch (err) {
+            if (typeof fallbackVal === "function") {
+              fallbackUntil = Date.now() + 30_000;
+              return fallbackVal(...args);
+            }
+            throw err;
+          }
+        };
+      }
+
+      return realVal ?? fallbackVal;
+    },
+  });
+}
+
 // Create real or mock instance
 let realPrisma: PrismaClient | null = null;
 const connectionString = process.env.DIRECT_URL || process.env.DATABASE_URL || "";
 
 if (connectionString && !connectionString.includes("mock")) {
   try {
-    const adapter = new PrismaPg({ connectionString });
+    const adapter = new PrismaPg({
+      connectionString,
+      connectionTimeoutMillis: 3000,
+    });
     realPrisma = new PrismaClient({ adapter });
   } catch (err) {
     console.warn("[AI Studio] Failed to init real Prisma client, using resilient mock store:", err);
@@ -484,6 +558,8 @@ const globalForPrisma = globalThis as unknown as {
   prisma: typeof mockPrisma | undefined;
 };
 
-export const prisma = globalForPrisma.prisma ?? (realPrisma ?? mockPrisma);
+export const prisma =
+  globalForPrisma.prisma ??
+  (realPrisma ? createResilientPrisma(realPrisma, mockPrisma) : mockPrisma);
 
 if (process.env.NODE_ENV !== "production") globalForPrisma.prisma = prisma;
