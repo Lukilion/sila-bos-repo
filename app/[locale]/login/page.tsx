@@ -364,9 +364,9 @@ function LoginPageContent() {
 
         {/* Title & Subtitle */}
         <div className="text-center mb-6">
-          <h2 className="text-xl sm:text-2xl font-display font-medium text-[#202124] dark:text-[#E8EAED] tracking-tight">
+          <h1 className="text-xl sm:text-2xl font-display font-medium text-[#202124] dark:text-[#E8EAED] tracking-tight">
             {currentMode === "signup" ? "Create Wholesale Account" : "Sign In to Wholesale Portal"}
-          </h2>
+          </h1>
           <p className="text-xs text-[#5F6368] dark:text-[#9AA0A6] mt-1.5 max-w-md mx-auto">
             {currentMode === "signup"
               ? "Register your wholesale credentials for immediate access to catalog, POS & Khata."

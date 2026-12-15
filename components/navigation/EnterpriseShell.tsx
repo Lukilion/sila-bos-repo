@@ -48,7 +48,7 @@ function ShellInner({ children }: { children: React.ReactNode }) {
 
         <main
           id="main-workspace-content"
-          className="flex-1 min-w-0 overflow-y-auto pb-24 md:pb-10 px-4 sm:px-6 lg:px-8 py-6 bg-[#F8F9FA] dark:bg-[#1B1C1F]"
+          className="flex-1 min-w-0 overflow-y-auto pb-24 lg:pb-10 px-4 sm:px-6 lg:px-8 py-6 bg-[#F8F9FA] dark:bg-[#1B1C1F]"
         >
           <div className="max-w-[1280px] mx-auto w-full">{children}</div>
         </main>

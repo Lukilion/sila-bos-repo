@@ -27,8 +27,8 @@ export default async function AdminDashboard({
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="g-card p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div className="space-y-1">
+      <div className="g-card p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div className="space-y-1 min-w-0">
           <div className="flex items-center gap-2">
             <span className="g-chip g-chip-blue font-mono">OPERATIONS CONSOLE</span>
             <span className="g-chip g-chip-green">Live Sync</span>
@@ -41,7 +41,7 @@ export default async function AdminDashboard({
           </p>
         </div>
 
-        <div className="flex items-center gap-2.5 shrink-0">
+        <div className="flex flex-wrap items-center gap-2.5 shrink-0">
           <Link href={`/${locale}/inventory`} className="g-btn-outlined">
             <NavIcon name="Warehouse" className="w-4 h-4" />
             <span>Manage Bins</span>

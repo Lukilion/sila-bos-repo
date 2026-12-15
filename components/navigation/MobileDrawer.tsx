@@ -44,7 +44,7 @@ export function MobileDrawer() {
   return (
     <div
       id="mobile-drawer-root"
-      className="md:hidden fixed inset-0 z-50 flex"
+      className="lg:hidden fixed inset-0 z-50 flex"
       role="dialog"
       aria-modal="true"
       aria-label="Mobile Navigation Drawer"

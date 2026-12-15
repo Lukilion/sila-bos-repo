@@ -98,8 +98,8 @@ export function OrdersView({ locale, activeTab }: OrdersViewProps) {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div id="orders-header" className="g-card p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div className="space-y-1">
+      <div id="orders-header" className="g-card p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div className="space-y-1 min-w-0">
           <div className="flex items-center gap-2">
             <span className="g-chip g-chip-blue font-mono">B2B DISPATCH & SALES</span>
             <span className="text-xs text-[#5F6368] dark:text-[#9AA0A6]">Order Management System</span>
@@ -114,7 +114,7 @@ export function OrdersView({ locale, activeTab }: OrdersViewProps) {
           </p>
         </div>
 
-        <div className="flex items-center gap-2.5 shrink-0">
+        <div className="flex flex-wrap items-center gap-2.5 shrink-0">
           <Link href={`/${locale}/checkout`} className="g-btn-outlined">
             <NavIcon name="ReceiptText" className="w-4 h-4" />
             <span>{isUrdu ? "ٹیکس انوائس" : "FBR Checkout"}</span>
@@ -165,58 +165,58 @@ export function OrdersView({ locale, activeTab }: OrdersViewProps) {
 
       {/* Tabbed Orders Container */}
       <div id="orders-table-card" className="g-card overflow-hidden">
-        <div className="px-6 pt-3 border-b border-[#E8EAED] dark:border-[#3C4043] flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-          <div className="flex items-center gap-5 overflow-x-auto">
-            {TABS.map((tab) => {
-              const isActive = activeTab === tab.key;
-              return (
-                <Link
-                  key={tab.key}
-                  href={`/${locale}${tab.href}`}
-                  className={`pb-3 text-sm font-display font-medium border-b-2 whitespace-nowrap transition-colors ${
-                    isActive
-                      ? "border-[#1A73E8] text-[#1A73E8] dark:border-[#8AB4F8] dark:text-[#8AB4F8]"
-                      : "border-transparent text-[#5F6368] dark:text-[#9AA0A6] hover:text-[#202124] dark:hover:text-[#E8EAED]"
-                  }`}
-                >
-                  {isUrdu ? tab.ur : tab.en}
-                </Link>
-              );
-            })}
-          </div>
+        <div className="px-6 pt-3 border-b border-[#E8EAED] dark:border-[#3C4043] flex items-center gap-6 overflow-x-auto no-scrollbar">
+          {TABS.map((tab) => {
+            const isActive = activeTab === tab.key;
+            return (
+              <Link
+                key={tab.key}
+                href={`/${locale}${tab.href}`}
+                className={`pb-3 text-sm font-display font-medium border-b-2 whitespace-nowrap shrink-0 transition-colors ${
+                  isActive
+                    ? "border-[#1A73E8] text-[#1A73E8] dark:border-[#8AB4F8] dark:text-[#8AB4F8]"
+                    : "border-transparent text-[#5F6368] dark:text-[#9AA0A6] hover:text-[#202124] dark:hover:text-[#E8EAED]"
+                }`}
+              >
+                {isUrdu ? tab.ur : tab.en}
+              </Link>
+            );
+          })}
+        </div>
 
-          {activeTab === "sales" && (
-            <div className="flex flex-wrap items-center gap-2 pb-2.5 lg:pb-2">
-              <div className="relative w-52">
-                <NavIcon
-                  name="Search"
-                  className="w-4 h-4 text-[#5F6368] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
-                />
-                <input
-                  type="text"
-                  value={search}
-                  onChange={(e) => setSearch(e.target.value)}
-                  placeholder="Search order or party..."
-                  className="g-input h-9 pl-9 text-xs"
-                />
-              </div>
+        {activeTab === "sales" && (
+          <div className="px-6 py-3 border-b border-[#E8EAED] dark:border-[#3C4043] bg-[#F8F9FA]/70 dark:bg-[#292A2D]/50 flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center gap-2">
               {["all", "Dispatched", "Approval Pending", "Delivered"].map((st) => (
                 <button
                   key={st}
                   type="button"
                   onClick={() => setStatusFilter(st)}
-                  className={`px-3 py-1 rounded-full text-xs font-display font-medium border cursor-pointer transition-colors ${
+                  className={`px-3 py-1 rounded-full text-xs font-display font-medium border cursor-pointer transition-colors whitespace-nowrap ${
                     statusFilter === st
                       ? "bg-[#E8F0FE] dark:bg-[#8AB4F8]/20 border-[#D2E3FC] text-[#1967D2] dark:text-[#8AB4F8]"
-                      : "border-[#DADCE0] dark:border-[#3C4043] text-[#5F6368] dark:text-[#9AA0A6] hover:bg-[#F1F3F4]"
+                      : "border-[#DADCE0] dark:border-[#3C4043] text-[#5F6368] dark:text-[#9AA0A6] hover:bg-[#F1F3F4] dark:hover:bg-[#303134]"
                   }`}
                 >
                   {st === "all" ? "All" : st}
                 </button>
               ))}
             </div>
-          )}
-        </div>
+            <div className="relative w-full md:w-72">
+              <NavIcon
+                name="Search"
+                className="w-4 h-4 text-[#5F6368] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+              />
+              <input
+                type="text"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder="Search order or party..."
+                className="g-input h-9 pl-9 text-xs"
+              />
+            </div>
+          </div>
+        )}
 
         {/* Tab 1: Bulk Sales Orders */}
         {activeTab === "sales" && (
@@ -263,12 +263,12 @@ export function OrdersView({ locale, activeTab }: OrdersViewProps) {
                         <span>{ord.rider}</span>
                       </div>
                     </td>
-                    <td className="py-3.5 px-6 text-end">
+                    <td className="py-3.5 px-6 text-end whitespace-nowrap">
                       {ord.status === "Approval Pending" ? (
                         <button
                           type="button"
                           onClick={() => handleApproveOrder(ord.id)}
-                          className="g-btn-tonal h-7 px-3 text-xs"
+                          className="g-btn-tonal h-7 px-3 text-xs whitespace-nowrap"
                         >
                           Approve & Dispatch
                         </button>

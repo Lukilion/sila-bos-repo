@@ -94,8 +94,8 @@ export default async function DashboardPage({
   return (
     <div className="space-y-6">
       {/* Page Header — Google Cloud / Workspace Overview Layout */}
-      <div className="g-card p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div className="space-y-1.5">
+      <div className="g-card p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div className="space-y-1.5 min-w-0">
           <div className="flex flex-wrap items-center gap-2">
             <span className="g-chip g-chip-blue font-mono">HUB: LHR-SA-01</span>
             <span className="inline-flex items-center gap-1.5 text-xs text-[#5F6368] dark:text-[#9AA0A6]">
@@ -164,9 +164,9 @@ export default async function DashboardPage({
             <div className="font-display text-2xl font-normal text-[#202124] dark:text-[#E8EAED] tabular-nums">
               {totalStock.toLocaleString()} <span className="text-sm text-[#5F6368]">units</span>
             </div>
-            <div className="mt-2 flex items-center gap-2 text-xs">
-              <span className="g-chip g-chip-blue">{godowns.length} Active Godowns</span>
-              <span className="text-[#5F6368] dark:text-[#9AA0A6]">98% available</span>
+            <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
+              <span className="g-chip g-chip-blue whitespace-nowrap">{godowns.length} Active Godowns</span>
+              <span className="text-[#5F6368] dark:text-[#9AA0A6] whitespace-nowrap">98% available</span>
             </div>
           </div>
         </div>
@@ -220,9 +220,9 @@ export default async function DashboardPage({
       </div>
 
       {/* Main Content Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Left 2 Columns */}
-        <div className="lg:col-span-2 space-y-6">
+        <div className="lg:col-span-7 xl:col-span-8 space-y-6">
           {/* Recent B2B Sales Orders Table */}
           <section id="dashboard-recent-orders-card" className="g-card overflow-hidden">
             <div className="px-6 py-4 border-b border-[#E8EAED] dark:border-[#3C4043] flex items-center justify-between gap-4">
@@ -335,7 +335,10 @@ export default async function DashboardPage({
                     </div>
 
                     <div className="flex items-center justify-between text-xs text-[#5F6368] dark:text-[#9AA0A6]">
-                      <span>{(g.bins || []).length} active bins</span>
+                      <span>
+                        {(g.bins || []).length}{" "}
+                        {(g.bins || []).length === 1 ? "active bin" : "active bins"}
+                      </span>
                       <span className="font-mono font-medium text-[#202124] dark:text-[#E8EAED] tabular-nums">
                         {warehouseStock.toLocaleString()} units
                       </span>
@@ -348,7 +351,7 @@ export default async function DashboardPage({
         </div>
 
         {/* Right 1 Column */}
-        <div className="space-y-6">
+        <div className="lg:col-span-5 xl:col-span-4 space-y-6">
           {/* Critical Stock Re-order */}
           <section id="dashboard-low-stock-card" className="g-card p-5 space-y-4">
             <div className="flex items-center justify-between">
@@ -447,22 +450,22 @@ export default async function DashboardPage({
           </section>
 
           {/* System Health & Quick Settings */}
-          <section id="dashboard-system-tray" className="g-card p-5 flex items-center justify-between gap-3">
-            <div className="flex items-center gap-3 min-w-0">
+          <section id="dashboard-system-tray" className="g-card p-5 flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-3 min-w-0 flex-1">
               <div className="w-10 h-10 rounded-full bg-[#E6F4EA] dark:bg-[#81C995]/15 text-[#137333] dark:text-[#81C995] flex items-center justify-center shrink-0">
                 <NavIcon name="CheckCircle2" className="w-5 h-5" />
               </div>
               <div className="min-w-0">
-                <p className="font-display text-sm font-medium text-[#202124] dark:text-[#E8EAED] truncate">
+                <p className="font-display text-sm font-medium text-[#202124] dark:text-[#E8EAED]">
                   FBR POS Sync Active
                 </p>
-                <p className="text-xs text-[#5F6368] dark:text-[#9AA0A6] truncate">
+                <p className="text-xs text-[#5F6368] dark:text-[#9AA0A6]">
                   All 18 digital invoices verified
                 </p>
               </div>
             </div>
 
-            <Link href={`/${locale}/settings`} className="g-btn-outlined h-9 px-3.5 text-xs shrink-0">
+            <Link href={`/${locale}/settings`} className="g-btn-outlined h-9 px-3.5 text-xs shrink-0 whitespace-nowrap">
               <NavIcon name="Settings" className="w-3.5 h-3.5" />
               <span>{isUrdu ? "سیٹنگز" : "Settings"}</span>
             </Link>

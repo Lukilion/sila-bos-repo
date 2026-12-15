@@ -87,7 +87,7 @@ export function DesktopSidebar() {
   return (
     <aside
       id="desktop-google-sidebar"
-      className={`hidden md:flex flex-col shrink-0 bg-white dark:bg-[#202124] border-e border-[#E8EAED] dark:border-[#3C4043] transition-[width] duration-200 ease-out relative z-20 ${
+      className={`hidden lg:flex flex-col shrink-0 bg-white dark:bg-[#202124] border-e border-[#E8EAED] dark:border-[#3C4043] transition-[width] duration-200 ease-out relative z-20 ${
         isSidebarCollapsed ? "w-[72px]" : "w-[260px]"
       }`}
       aria-label="Primary navigation"

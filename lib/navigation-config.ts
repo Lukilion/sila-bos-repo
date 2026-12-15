@@ -133,7 +133,7 @@ export const NAVIGATION_CONFIG: NavigationConfig = {
       key: "inventory",
       href: "/inventory",
       label: {
-        en: "Inventory & Godowns",
+        en: "Inventory",
         ur: "انوینٹری و گودام",
       },
       icon: "Warehouse",
@@ -188,7 +188,7 @@ export const NAVIGATION_CONFIG: NavigationConfig = {
       key: "orders",
       href: "/orders",
       label: {
-        en: "Orders & Dispatch",
+        en: "Orders",
         ur: "تھوک آرڈرز و ڈسپیچ",
       },
       icon: "ShoppingBag",
@@ -243,7 +243,7 @@ export const NAVIGATION_CONFIG: NavigationConfig = {
       key: "customers",
       href: "/customers",
       label: {
-        en: "Customers & Khata",
+        en: "Customers",
         ur: "گاہک کھاتہ و واجبات",
       },
       icon: "BookOpenCheck",
@@ -298,7 +298,7 @@ export const NAVIGATION_CONFIG: NavigationConfig = {
       key: "finance",
       href: "/finance",
       label: {
-        en: "Finance & Cash Flow",
+        en: "Finance",
         ur: "مالیات و کیش بک",
       },
       icon: "Coins",
@@ -349,7 +349,7 @@ export const NAVIGATION_CONFIG: NavigationConfig = {
       key: "sourcing",
       href: "/sourcing",
       label: {
-        en: "Market Sourcing Hub",
+        en: "Sourcing Hub",
         ur: "مارکیٹ مال آمد ہب",
       },
       icon: "PackageSearch",
@@ -362,7 +362,7 @@ export const NAVIGATION_CONFIG: NavigationConfig = {
       key: "catalog",
       href: "/catalog",
       label: {
-        en: "Product Catalog",
+        en: "Catalog",
         ur: "تھوک کیٹلاگ",
       },
       icon: "Grid",

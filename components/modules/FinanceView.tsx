@@ -37,8 +37,8 @@ export function FinanceView({ locale, activeTab }: FinanceViewProps) {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div id="finance-header" className="g-card p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div className="space-y-1">
+      <div id="finance-header" className="g-card p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div className="space-y-1 min-w-0">
           <div className="flex items-center gap-2">
             <span className="g-chip g-chip-blue font-mono">CASH FLOW & FISCAL</span>
             <span className="text-xs text-[#5F6368] dark:text-[#9AA0A6]">
@@ -102,25 +102,23 @@ export function FinanceView({ locale, activeTab }: FinanceViewProps) {
 
       {/* Tabbed Ledger Card */}
       <div id="finance-journal-card" className="g-card overflow-hidden">
-        <div className="px-6 pt-3 border-b border-[#E8EAED] dark:border-[#3C4043] flex items-center justify-between gap-4">
-          <div className="flex items-center gap-5 overflow-x-auto">
-            {TABS.map((tab) => {
-              const isActive = activeTab === tab.key;
-              return (
-                <Link
-                  key={tab.key}
-                  href={`/${locale}${tab.href}`}
-                  className={`pb-3 text-sm font-display font-medium border-b-2 whitespace-nowrap transition-colors ${
-                    isActive
-                      ? "border-[#1A73E8] text-[#1A73E8] dark:border-[#8AB4F8] dark:text-[#8AB4F8]"
-                      : "border-transparent text-[#5F6368] dark:text-[#9AA0A6] hover:text-[#202124] dark:hover:text-[#E8EAED]"
-                  }`}
-                >
-                  {isUrdu ? tab.ur : tab.en}
-                </Link>
-              );
-            })}
-          </div>
+        <div className="px-6 pt-3 border-b border-[#E8EAED] dark:border-[#3C4043] flex items-center gap-6 overflow-x-auto no-scrollbar">
+          {TABS.map((tab) => {
+            const isActive = activeTab === tab.key;
+            return (
+              <Link
+                key={tab.key}
+                href={`/${locale}${tab.href}`}
+                className={`pb-3 text-sm font-display font-medium border-b-2 whitespace-nowrap shrink-0 transition-colors ${
+                  isActive
+                    ? "border-[#1A73E8] text-[#1A73E8] dark:border-[#8AB4F8] dark:text-[#8AB4F8]"
+                    : "border-transparent text-[#5F6368] dark:text-[#9AA0A6] hover:text-[#202124] dark:hover:text-[#E8EAED]"
+                }`}
+              >
+                {isUrdu ? tab.ur : tab.en}
+              </Link>
+            );
+          })}
         </div>
 
         {/* Tab 1: Daily Cash Book */}

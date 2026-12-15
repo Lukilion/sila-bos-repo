@@ -77,12 +77,12 @@ export function TopGlobalHeader() {
     >
       {/* Left: Drawer Toggle + Google-style Product Lockup */}
       <div className="flex items-center gap-2 sm:gap-3 shrink-0 min-w-0">
-        {/* Mobile Hamburger */}
+        {/* Mobile & Tablet Hamburger */}
         <button
           type="button"
           id="mobile-drawer-toggle-btn"
           onClick={toggleMobileDrawer}
-          className="md:hidden w-10 h-10 rounded-full flex items-center justify-center text-[#5F6368] dark:text-[#BDC1C6] hover:bg-[#F1F3F4] dark:hover:bg-[#303134] transition-colors cursor-pointer"
+          className="lg:hidden w-10 h-10 rounded-full flex items-center justify-center text-[#5F6368] dark:text-[#BDC1C6] hover:bg-[#F1F3F4] dark:hover:bg-[#303134] transition-colors cursor-pointer"
           aria-label="Open navigation menu"
         >
           <NavIcon name="Menu" className="w-5 h-5" />
@@ -93,7 +93,7 @@ export function TopGlobalHeader() {
           type="button"
           id="header-sidebar-collapse-btn"
           onClick={toggleSidebar}
-          className="hidden md:flex w-10 h-10 rounded-full items-center justify-center text-[#5F6368] dark:text-[#BDC1C6] hover:bg-[#F1F3F4] dark:hover:bg-[#303134] transition-colors cursor-pointer"
+          className="hidden lg:flex w-10 h-10 rounded-full items-center justify-center text-[#5F6368] dark:text-[#BDC1C6] hover:bg-[#F1F3F4] dark:hover:bg-[#303134] transition-colors cursor-pointer"
           aria-label={isSidebarCollapsed ? "Expand navigation" : "Collapse navigation"}
           title={isSidebarCollapsed ? "Expand navigation" : "Collapse navigation"}
         >
@@ -127,7 +127,7 @@ export function TopGlobalHeader() {
       </div>
 
       {/* Center: Iconic Google Pill Search Bar */}
-      <div className="flex-1 max-w-2xl hidden sm:block">
+      <div className="flex-1 min-w-0 max-w-2xl hidden sm:block">
         <button
           type="button"
           id="global-search-trigger"

@@ -162,13 +162,11 @@ export function NavigationProvider({
   }, []);
 
   const toggleTheme = useCallback(() => {
-    setTheme((prev) => {
-      const next = prev === "dark" ? "light" : "dark";
-      localStorage.setItem("sila_google_theme", next);
-      document.documentElement.classList.toggle("dark", next === "dark");
-      return next;
-    });
-  }, []);
+    const next = theme === "dark" ? "light" : "dark";
+    localStorage.setItem("sila_google_theme", next);
+    document.documentElement.classList.toggle("dark", next === "dark");
+    setTheme(next);
+  }, [theme]);
 
   const setLocale = useCallback(
     (newLocale: "en-US" | "ur-PK") => {

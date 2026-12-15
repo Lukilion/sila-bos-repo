@@ -95,8 +95,8 @@ export function InventoryView({ locale, activeTab, products, godowns }: Inventor
   return (
     <div className="space-y-6">
       {/* Page Header */}
-      <div id="inventory-header" className="g-card p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div className="space-y-1">
+      <div id="inventory-header" className="g-card p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div className="space-y-1 min-w-0">
           <div className="flex items-center gap-2">
             <span className="g-chip g-chip-blue font-mono">GODOWN OPS</span>
             <span className="text-xs text-[#5F6368] dark:text-[#9AA0A6]">
@@ -160,8 +160,10 @@ export function InventoryView({ locale, activeTab, products, godowns }: Inventor
               </div>
 
               <div className="flex items-center justify-between text-xs text-[#5F6368] dark:text-[#9AA0A6]">
-                <span>Utilization: {capacityPercent}% ({g.binCount} bins)</span>
-                <span className="font-mono font-medium text-[#202124] dark:text-[#E8EAED] tabular-nums">
+                <span>
+                  Utilization: {capacityPercent}% ({g.binCount} {g.binCount === 1 ? "bin" : "bins"})
+                </span>
+                <span className="font-mono font-medium text-[#202124] dark:text-[#E8EAED] tabular-nums whitespace-nowrap">
                   {g.stockQty.toLocaleString()} units
                 </span>
               </div>
@@ -172,28 +174,31 @@ export function InventoryView({ locale, activeTab, products, godowns }: Inventor
 
       {/* Google Material Tabs Bar + Active Content Card */}
       <div id="inventory-table-card" className="g-card overflow-hidden">
-        <div className="px-6 pt-3 border-b border-[#E8EAED] dark:border-[#3C4043] flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-          <div className="flex items-center gap-5 overflow-x-auto">
-            {TABS.map((tab) => {
-              const isActive = activeTab === tab.key;
-              return (
-                <Link
-                  key={tab.key}
-                  href={`/${locale}${tab.href}`}
-                  className={`pb-3 text-sm font-display font-medium border-b-2 whitespace-nowrap transition-colors ${
-                    isActive
-                      ? "border-[#1A73E8] text-[#1A73E8] dark:border-[#8AB4F8] dark:text-[#8AB4F8]"
-                      : "border-transparent text-[#5F6368] dark:text-[#9AA0A6] hover:text-[#202124] dark:hover:text-[#E8EAED]"
-                  }`}
-                >
-                  {isUrdu ? tab.ur : tab.en}
-                </Link>
-              );
-            })}
-          </div>
+        <div className="px-6 pt-3 border-b border-[#E8EAED] dark:border-[#3C4043] flex items-center gap-6 overflow-x-auto no-scrollbar">
+          {TABS.map((tab) => {
+            const isActive = activeTab === tab.key;
+            return (
+              <Link
+                key={tab.key}
+                href={`/${locale}${tab.href}`}
+                className={`pb-3 text-sm font-display font-medium border-b-2 whitespace-nowrap shrink-0 transition-colors ${
+                  isActive
+                    ? "border-[#1A73E8] text-[#1A73E8] dark:border-[#8AB4F8] dark:text-[#8AB4F8]"
+                    : "border-transparent text-[#5F6368] dark:text-[#9AA0A6] hover:text-[#202124] dark:hover:text-[#E8EAED]"
+                }`}
+              >
+                {isUrdu ? tab.ur : tab.en}
+              </Link>
+            );
+          })}
+        </div>
 
-          {activeTab === "tracking" && (
-            <div className="pb-2.5 lg:pb-2 w-full lg:w-64 relative">
+        {activeTab === "tracking" && (
+          <div className="px-6 py-3 border-b border-[#E8EAED] dark:border-[#3C4043] bg-[#F8F9FA]/70 dark:bg-[#292A2D]/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <span className="text-xs font-display text-[#5F6368] dark:text-[#9AA0A6]">
+              Showing {filteredProducts.length} of {products.length} tracked SKUs
+            </span>
+            <div className="w-full sm:w-72 relative">
               <NavIcon
                 name="Search"
                 className="w-4 h-4 text-[#5F6368] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
@@ -206,8 +211,8 @@ export function InventoryView({ locale, activeTab, products, godowns }: Inventor
                 className="g-input h-9 pl-9 text-xs"
               />
             </div>
-          )}
-        </div>
+          </div>
+        )}
 
         {/* Tab 1: Stock Tracking & Bins */}
         {activeTab === "tracking" && (
@@ -247,12 +252,12 @@ export function InventoryView({ locale, activeTab, products, godowns }: Inventor
                           {p.primaryBin}
                         </div>
                       </td>
-                      <td className="py-3.5 px-4 text-end font-mono text-xs font-medium tabular-nums">
+                      <td className="py-3.5 px-4 text-end font-mono text-xs font-medium tabular-nums whitespace-nowrap">
                         <span className={isLow ? "text-[#B06000]" : "text-[#137333] dark:text-[#81C995]"}>
                           {p.stockQty.toLocaleString()} units
                         </span>
                       </td>
-                      <td className="py-3.5 px-4 text-end font-mono text-xs tabular-nums">
+                      <td className="py-3.5 px-4 text-end font-mono text-xs tabular-nums whitespace-nowrap">
                         <div className="font-medium text-[#202124] dark:text-[#E8EAED]">
                           PKR {p.bulkPrice.toLocaleString()}
                         </div>
@@ -260,15 +265,15 @@ export function InventoryView({ locale, activeTab, products, godowns }: Inventor
                           MSRP {p.salePrice.toLocaleString()}
                         </div>
                       </td>
-                      <td className="py-3.5 px-4">
+                      <td className="py-3.5 px-4 whitespace-nowrap">
                         <span className={`g-chip ${isLow ? "g-chip-amber" : "g-chip-green"}`}>
                           {isLow ? "Low Stock" : "In Stock"}
                         </span>
                       </td>
-                      <td className="py-3.5 px-6 text-end">
+                      <td className="py-3.5 px-6 text-end whitespace-nowrap">
                         <Link
                           href={`/${locale}/sourcing`}
-                          className="g-btn-tonal h-8 px-3 text-xs"
+                          className="g-btn-tonal h-8 px-3 text-xs whitespace-nowrap"
                         >
                           {isUrdu ? "مال منگوائیں" : "Re-order"}
                         </Link>

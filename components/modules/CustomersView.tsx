@@ -100,8 +100,8 @@ export function CustomersView({ locale, activeTab }: CustomersViewProps) {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div id="customers-header" className="g-card p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div className="space-y-1">
+      <div id="customers-header" className="g-card p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div className="space-y-1 min-w-0">
           <div className="flex items-center gap-2">
             <span className="g-chip g-chip-blue font-mono">KHATA & RECEIVABLES</span>
             <span className="text-xs text-[#5F6368] dark:text-[#9AA0A6]">
@@ -136,40 +136,41 @@ export function CustomersView({ locale, activeTab }: CustomersViewProps) {
 
       {/* Tabbed Card */}
       <div id="customers-table-card" className="g-card overflow-hidden">
-        <div className="px-6 pt-3 border-b border-[#E8EAED] dark:border-[#3C4043] flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-          <div className="flex items-center gap-5 overflow-x-auto">
-            {TABS.map((tab) => {
-              const isActive = activeTab === tab.key;
-              return (
-                <Link
-                  key={tab.key}
-                  href={`/${locale}${tab.href}`}
-                  className={`pb-3 text-sm font-display font-medium border-b-2 whitespace-nowrap transition-colors ${
-                    isActive
-                      ? "border-[#1A73E8] text-[#1A73E8] dark:border-[#8AB4F8] dark:text-[#8AB4F8]"
-                      : "border-transparent text-[#5F6368] dark:text-[#9AA0A6] hover:text-[#202124] dark:hover:text-[#E8EAED]"
-                  }`}
-                >
-                  {isUrdu ? tab.ur : tab.en}
-                </Link>
-              );
-            })}
-          </div>
+        <div className="px-6 pt-3 border-b border-[#E8EAED] dark:border-[#3C4043] flex items-center gap-6 overflow-x-auto no-scrollbar">
+          {TABS.map((tab) => {
+            const isActive = activeTab === tab.key;
+            return (
+              <Link
+                key={tab.key}
+                href={`/${locale}${tab.href}`}
+                className={`pb-3 text-sm font-display font-medium border-b-2 whitespace-nowrap shrink-0 transition-colors ${
+                  isActive
+                    ? "border-[#1A73E8] text-[#1A73E8] dark:border-[#8AB4F8] dark:text-[#8AB4F8]"
+                    : "border-transparent text-[#5F6368] dark:text-[#9AA0A6] hover:text-[#202124] dark:hover:text-[#E8EAED]"
+                }`}
+              >
+                {isUrdu ? tab.ur : tab.en}
+              </Link>
+            );
+          })}
+        </div>
 
-          <div className="pb-2.5 lg:pb-2 flex items-center gap-3">
-            <div className="relative w-56">
-              <NavIcon
-                name="Search"
-                className="w-4 h-4 text-[#5F6368] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
-              />
-              <input
-                type="text"
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search customer or NTN..."
-                className="g-input h-9 pl-9 text-xs"
-              />
-            </div>
+        <div className="px-6 py-3 border-b border-[#E8EAED] dark:border-[#3C4043] bg-[#F8F9FA]/70 dark:bg-[#292A2D]/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <span className="text-xs font-display text-[#5F6368] dark:text-[#9AA0A6]">
+            Showing {filtered.length} wholesale customer accounts
+          </span>
+          <div className="relative w-full sm:w-72">
+            <NavIcon
+              name="Search"
+              className="w-4 h-4 text-[#5F6368] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+            />
+            <input
+              type="text"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Search customer or NTN..."
+              className="g-input h-9 pl-9 text-xs"
+            />
           </div>
         </div>
 

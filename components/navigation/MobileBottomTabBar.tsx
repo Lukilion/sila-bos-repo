@@ -34,7 +34,7 @@ export function MobileBottomTabBar() {
   return (
     <nav
       id="mobile-bottom-tab-bar"
-      className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white dark:bg-[#202124] border-t border-[#DADCE0] dark:border-[#3C4043] px-2 pt-1.5 safe-area-pb"
+      className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white dark:bg-[#202124] border-t border-[#DADCE0] dark:border-[#3C4043] px-2 pt-1.5 safe-area-pb"
       role="navigation"
       aria-label="Mobile Navigation Bar"
     >

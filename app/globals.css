@@ -52,6 +52,8 @@
   --g-primary-ink: #1967d2;
 }
 
+:root.dark,
+html.dark,
 .dark {
   color-scheme: dark;
   --g-canvas: #1b1c1f;
@@ -387,6 +389,15 @@
 
   .tabular-nums {
     font-variant-numeric: tabular-nums;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
   }
 }
 
