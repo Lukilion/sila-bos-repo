@@ -1,5 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import React from "react";
 import { prisma } from "@/lib/prisma";
+import { InvestorDividendButton } from "@/components/modules/InvestorDividendButton";
 
 const formatLedgerType = (type: string) =>
   (type || "")
@@ -13,17 +15,19 @@ export default async function InvestorKhataPage({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
+  const isUrdu = locale === "ur-PK";
 
-  const transactions = await prisma.transactionLedger.findMany({
-    take: 15,
-    orderBy: { createdAt: "desc" },
-    include: { user: true, order: true },
-  });
-
-  const investments = await prisma.investment.findMany({
-    where: { active: true },
-    include: { investor: true },
-  });
+  const [transactions, investments] = await Promise.all([
+    prisma.transactionLedger.findMany({
+      take: 15,
+      orderBy: { createdAt: "desc" },
+      include: { user: true, order: true },
+    }),
+    prisma.investment.findMany({
+      where: { active: true },
+      include: { investor: true },
+    }),
+  ]);
 
   const inflowTypes: string[] = ["INVESTOR_POOL", "SELLER_INFLOW"];
   const outflowTypes: string[] = [
@@ -43,77 +47,96 @@ export default async function InvestorKhataPage({
   const netBalance = totalInflows - totalOutflows;
 
   return (
-    <div className="flex flex-col gap-6">
-      <div className="neu-card p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-        <div>
-          <h2 className="text-2xl font-bold bg-neu-accent-gradient bg-clip-text text-transparent">
-            {locale === "ur-PK" ? "کھاتہ اور انویسٹر پول" : "Triple-Entry Khata & Investor Pool"}
-          </h2>
-          <p className="text-neu-muted text-xs sm:text-sm mt-1">
-            {locale === "ur-PK"
+    <div className="space-y-6">
+      {/* Header */}
+      <div className="g-card p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="space-y-1">
+          <div className="flex items-center gap-2">
+            <span className="g-chip g-chip-blue font-mono">TRIPLE-ENTRY VAULT</span>
+            <span className="g-chip g-chip-green">Reconciled</span>
+          </div>
+          <h1 className="font-display text-2xl sm:text-[26px] font-normal text-[#202124] dark:text-[#E8EAED]">
+            {isUrdu ? "کھاتہ اور انویسٹر پول" : "Triple-Entry Khata & Investor Pool"}
+          </h1>
+          <p className="text-sm text-[#5F6368] dark:text-[#9AA0A6]">
+            {isUrdu
               ? "شاہ عالمی کاروباری کھاتہ، منافع کی تقسیم اور ڈیجیٹل آڈٹ ٹریل"
-              : "Immutable ledger trail, capital pools, and automated dividend distribution."}
+              : "Immutable ledger trail, working capital pools, and automated partner dividend distribution."}
           </p>
-        </div>
-        <div className="px-4 py-2 bg-neu-pressed rounded-xl shadow-neu-inset text-xs">
-          <span className="text-neu-muted">Vault Status: </span>
-          <span className="text-green-400 font-bold">RECONCILED</span>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-        <div className="neu-card p-5">
-          <span className="text-xs text-neu-muted">Total Inflow Deposits</span>
-          <p className="text-2xl font-bold text-green-400 mt-2">PKR {totalInflows.toLocaleString()}</p>
+      {/* KPI Summary */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div className="g-card-interactive p-5 space-y-1.5">
+          <span className="text-xs font-display font-medium text-[#5F6368] dark:text-[#9AA0A6]">
+            Total Inflow Deposits
+          </span>
+          <p className="font-display text-2xl font-normal text-[#137333] dark:text-[#81C995] tabular-nums">
+            PKR {totalInflows.toLocaleString()}
+          </p>
         </div>
 
-        <div className="neu-card p-5">
-          <span className="text-xs text-neu-muted">Total Procurement & OpEx Outflow</span>
-          <p className="text-2xl font-bold text-rose-400 mt-2">PKR {totalOutflows.toLocaleString()}</p>
+        <div className="g-card-interactive p-5 space-y-1.5">
+          <span className="text-xs font-display font-medium text-[#5F6368] dark:text-[#9AA0A6]">
+            Procurement & OpEx Outflow
+          </span>
+          <p className="font-display text-2xl font-normal text-[#C5221F] dark:text-[#F28B82] tabular-nums">
+            PKR {totalOutflows.toLocaleString()}
+          </p>
         </div>
 
-        <div className="neu-card p-5">
-          <span className="text-xs text-neu-muted">Net Vault Balance</span>
-          <p className="text-2xl font-bold text-neu-accent mt-2">PKR {netBalance.toLocaleString()}</p>
+        <div className="g-card-interactive p-5 space-y-1.5">
+          <span className="text-xs font-display font-medium text-[#5F6368] dark:text-[#9AA0A6]">
+            Net Vault Balance
+          </span>
+          <p className="font-display text-2xl font-normal text-[#1A73E8] dark:text-[#8AB4F8] tabular-nums">
+            PKR {netBalance.toLocaleString()}
+          </p>
         </div>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div className="neu-card p-6 lg:col-span-2">
-          <h3 className="text-base font-semibold text-neu-text mb-4">
-            {locale === "ur-PK" ? "حالیہ کھاتہ اندراجات" : "Recent Ledger Postings"}
-          </h3>
+        {/* Recent Ledger Postings */}
+        <div className="g-card overflow-hidden lg:col-span-2">
+          <div className="px-6 py-4 border-b border-[#E8EAED] dark:border-[#3C4043]">
+            <h2 className="font-display text-base font-medium text-[#202124] dark:text-[#E8EAED]">
+              {isUrdu ? "حالیہ کھاتہ اندراجات" : "Recent Ledger Postings"}
+            </h2>
+          </div>
 
           {transactions.length === 0 ? (
-            <div className="p-8 text-center text-neu-muted text-xs bg-neu-pressed rounded-xl shadow-neu-inset">
+            <div className="p-8 text-center text-sm text-[#5F6368]">
               No transactions recorded in this accounting cycle.
             </div>
           ) : (
             <div className="overflow-x-auto">
-              <table className="w-full text-xs text-start">
+              <table className="w-full text-sm text-start border-collapse">
                 <thead>
-                  <tr className="border-b border-neu-light/20 text-neu-muted">
-                    <th className="pb-3 text-start">Type</th>
-                    <th className="pb-3 text-start">Details</th>
-                    <th className="pb-3 text-end">Debit</th>
-                    <th className="pb-3 text-end">Credit</th>
-                    <th className="pb-3 text-end">Balance</th>
+                  <tr className="g-table-header">
+                    <th className="py-3 px-6 text-start">Type</th>
+                    <th className="py-3 px-4 text-start">Details</th>
+                    <th className="py-3 px-4 text-end">Debit</th>
+                    <th className="py-3 px-4 text-end">Credit</th>
+                    <th className="py-3 px-6 text-end">Balance</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-neu-light/10">
+                <tbody className="divide-y divide-[#E8EAED] dark:divide-[#3C4043]">
                   {transactions.map((tx: any) => (
-                    <tr key={tx.id} className="hover:bg-neu-pressed/40 transition">
-                      <td className="py-3 font-semibold text-neu-accent">{formatLedgerType(tx.type)}</td>
-                      <td className="py-3 text-neu-muted max-w-xs truncate">
+                    <tr key={tx.id} className="hover:bg-[#F8F9FA] dark:hover:bg-[#292A2D]">
+                      <td className="py-3.5 px-6">
+                        <span className="g-chip g-chip-blue">{formatLedgerType(tx.type)}</span>
+                      </td>
+                      <td className="py-3.5 px-4 text-xs text-[#5F6368] dark:text-[#9AA0A6] max-w-xs truncate">
                         {tx.description || tx.order?.orderNumber || tx.user?.fullName || "Ledger entry"}
                       </td>
-                      <td className="py-3 text-end text-rose-400 font-mono">
+                      <td className="py-3.5 px-4 text-end font-mono text-xs text-[#C5221F] dark:text-[#F28B82] tabular-nums whitespace-nowrap">
                         {Number(tx.debit || 0) > 0 ? `PKR ${Number(tx.debit).toLocaleString()}` : "—"}
                       </td>
-                      <td className="py-3 text-end text-green-400 font-mono">
+                      <td className="py-3.5 px-4 text-end font-mono text-xs text-[#137333] dark:text-[#81C995] tabular-nums whitespace-nowrap">
                         {Number(tx.credit || 0) > 0 ? `PKR ${Number(tx.credit).toLocaleString()}` : "—"}
                       </td>
-                      <td className="py-3 text-end font-bold text-neu-text font-mono">
+                      <td className="py-3.5 px-6 text-end font-mono text-xs font-medium text-[#202124] dark:text-[#E8EAED] tabular-nums whitespace-nowrap">
                         PKR {Number(tx.balance || 0).toLocaleString()}
                       </td>
                     </tr>
@@ -124,28 +147,31 @@ export default async function InvestorKhataPage({
           )}
         </div>
 
-        <div className="neu-card p-6 flex flex-col justify-between gap-4">
-          <div>
-            <h3 className="text-base font-semibold text-neu-text mb-3">
-              {locale === "ur-PK" ? "انویسٹر پارٹنر شپ پول" : "Active Investor Stakes"}
-            </h3>
+        {/* Active Investor Stakes */}
+        <div className="g-card p-6 flex flex-col justify-between gap-5">
+          <div className="space-y-4">
+            <h2 className="font-display text-base font-medium text-[#202124] dark:text-[#E8EAED]">
+              {isUrdu ? "انویسٹر پارٹنر شپ پول" : "Active Investor Stakes"}
+            </h2>
             {investments.length === 0 ? (
-              <p className="text-xs text-neu-muted">No investor stakes configured.</p>
+              <p className="text-sm text-[#5F6368]">No investor stakes configured.</p>
             ) : (
-              <div className="flex flex-col gap-3">
+              <div className="space-y-3">
                 {investments.map((inv: any) => (
                   <div
                     key={inv.id}
-                    className="p-3 bg-neu-pressed rounded-xl shadow-neu-inset flex justify-between items-center"
+                    className="p-4 rounded-xl bg-[#F8F9FA] dark:bg-[#292A2D] border border-[#E8EAED] dark:border-[#3C4043] flex items-center justify-between gap-3"
                   >
-                    <div>
-                      <div className="text-xs font-semibold text-neu-text">{inv.investor?.fullName || "Investor"}</div>
-                      <div className="text-[10px] text-neu-muted">
+                    <div className="min-w-0">
+                      <div className="font-display text-sm font-medium text-[#202124] dark:text-[#E8EAED] truncate">
+                        {inv.investor?.fullName || "Partner Investor"}
+                      </div>
+                      <div className="text-xs font-mono text-[#5F6368] dark:text-[#9AA0A6] mt-0.5">
                         Capital: PKR {Number(inv.amount || 0).toLocaleString()}
                       </div>
                     </div>
-                    <span className="text-xs font-bold text-neu-accent">
-                      {Number(inv.profitShare || 0)}% Share
+                    <span className="g-chip g-chip-blue font-mono shrink-0">
+                      {Number(inv.profitShare || 0)}%
                     </span>
                   </div>
                 ))}
@@ -153,9 +179,7 @@ export default async function InvestorKhataPage({
             )}
           </div>
 
-          <button className="neu-btn-primary w-full py-2.5 text-xs font-semibold text-white shadow-neu-accent-glow">
-            {locale === "ur-PK" ? "منافع تقسیم کریں" : "Execute Dividend Run"}
-          </button>
+          <InvestorDividendButton isUrdu={isUrdu} />
         </div>
       </div>
     </div>

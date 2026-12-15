@@ -34,12 +34,9 @@ export function MobileBottomTabBar() {
   return (
     <nav
       id="mobile-bottom-tab-bar"
-      className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#EDEBF8] px-3 py-2 safe-area-pb transition-all duration-200 select-none"
-      style={{
-        boxShadow: "0 -4px 12px #C5C3D8, 0 -2px 6px #FFFFFF",
-      }}
+      className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white dark:bg-[#202124] border-t border-[#DADCE0] dark:border-[#3C4043] px-2 pt-1.5 safe-area-pb"
       role="navigation"
-      aria-label="Mobile Bottom Tab Bar"
+      aria-label="Mobile Navigation Bar"
     >
       <div className="flex items-center justify-around gap-1">
         {tabs.map((tab) => {
@@ -52,36 +49,31 @@ export function MobileBottomTabBar() {
                 type="button"
                 id="mobile-tab-menu-btn"
                 onClick={toggleMobileDrawer}
-                className={`flex flex-col items-center justify-center py-1.5 px-3 min-w-[56px] min-h-[44px] rounded-2xl transition-all duration-200 ease-in-out cursor-pointer active:scale-95 ${
-                  active || isMobileDrawerOpen
-                    ? "text-[#007BFF] font-bold"
-                    : "text-[#7E8299] hover:text-[#6C7293]"
-                }`}
-                style={{
-                  boxShadow: active || isMobileDrawerOpen
-                    ? "inset 2px 2px 4px #C5C3D8, inset -2px -2px 4px #FFFFFF"
-                    : undefined,
-                }}
+                className="flex flex-col items-center justify-center py-1 min-w-[60px] cursor-pointer"
                 aria-label="Toggle navigation drawer"
                 aria-expanded={isMobileDrawerOpen}
               >
-                <div className="relative">
-                  <NavIcon
-                    name={isMobileDrawerOpen ? "X" : tab.icon}
-                    className={`w-5 h-5 text-[#007BFF] transition-transform duration-200 ${
-                      isMobileDrawerOpen ? "rotate-90" : ""
-                    }`}
-                  />
+                <div
+                  className={`relative w-14 h-7 rounded-full flex items-center justify-center transition-colors ${
+                    active || isMobileDrawerOpen
+                      ? "bg-[#E8F0FE] dark:bg-[#8AB4F8]/20 text-[#1967D2] dark:text-[#8AB4F8]"
+                      : "text-[#5F6368] dark:text-[#9AA0A6]"
+                  }`}
+                >
+                  <NavIcon name={isMobileDrawerOpen ? "X" : tab.icon} className="w-5 h-5" />
                   {unreadNotificationCount > 0 && !isMobileDrawerOpen && (
-                    <span className="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-rose-500 shadow-[0_0_6px_#f43f5e]" />
+                    <span className="absolute top-1 right-3.5 w-2 h-2 rounded-full bg-[#D93025]" />
                   )}
                 </div>
-                <span className="text-[10px] mt-1 tracking-tight">
+                <span
+                  className={`text-[11px] mt-1 font-display ${
+                    active || isMobileDrawerOpen
+                      ? "text-[#1967D2] dark:text-[#8AB4F8] font-medium"
+                      : "text-[#5F6368] dark:text-[#9AA0A6]"
+                  }`}
+                >
                   {isUrdu ? tab.label.ur : tab.label.en}
                 </span>
-                {(active || isMobileDrawerOpen) && (
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#007BFF] shadow-[0_0_6px_#007BFF] mt-0.5" />
-                )}
               </button>
             );
           }
@@ -91,27 +83,26 @@ export function MobileBottomTabBar() {
               key={tab.key}
               href={`/${locale}${tab.href}`}
               id={`mobile-tab-${tab.key}`}
-              className={`flex flex-col items-center justify-center py-1.5 px-3 min-w-[56px] min-h-[44px] rounded-2xl transition-all duration-200 ease-in-out ${
-                active
-                  ? "text-[#007BFF] font-bold"
-                  : "text-[#7E8299] hover:text-[#6C7293]"
-              }`}
-              style={{
-                boxShadow: active
-                  ? "-3px -3px 6px #FFFFFF, 3px 3px 6px #C5C3D8"
-                  : undefined,
-              }}
+              className="flex flex-col items-center justify-center py-1 min-w-[60px]"
             >
-              <NavIcon
-                name={tab.icon}
-                className={`w-5 h-5 ${active ? "text-[#007BFF]" : "text-[#7E8299]"}`}
-              />
-              <span className="text-[10px] mt-1 tracking-tight">
+              <div
+                className={`w-14 h-7 rounded-full flex items-center justify-center transition-colors ${
+                  active
+                    ? "bg-[#E8F0FE] dark:bg-[#8AB4F8]/20 text-[#1967D2] dark:text-[#8AB4F8]"
+                    : "text-[#5F6368] dark:text-[#9AA0A6]"
+                }`}
+              >
+                <NavIcon name={tab.icon} className="w-5 h-5" />
+              </div>
+              <span
+                className={`text-[11px] mt-1 font-display ${
+                  active
+                    ? "text-[#1967D2] dark:text-[#8AB4F8] font-medium"
+                    : "text-[#5F6368] dark:text-[#9AA0A6]"
+                }`}
+              >
                 {isUrdu ? tab.label.ur : tab.label.en}
               </span>
-              {active && (
-                <span className="w-1.5 h-1.5 rounded-full bg-[#007BFF] shadow-[0_0_6px_#007BFF] mt-0.5" />
-              )}
             </Link>
           );
         })}

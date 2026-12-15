@@ -1,7 +1,13 @@
 "use client";
 
 import React, { createContext, useContext, useState, useEffect, useCallback } from "react";
-import { UserRole, INITIAL_NOTIFICATIONS, INITIAL_APPROVAL_ALERTS, SystemNotification, ApprovalAlert } from "@/lib/navigation-config";
+import {
+  UserRole,
+  INITIAL_NOTIFICATIONS,
+  INITIAL_APPROVAL_ALERTS,
+  SystemNotification,
+  ApprovalAlert,
+} from "@/lib/navigation-config";
 import { useRouter, usePathname } from "next/navigation";
 
 export interface UserProfile {
@@ -28,16 +34,14 @@ interface NavigationContextType {
   isUrdu: boolean;
   theme: "dark" | "light";
   toggleTheme: () => void;
-  
-  // Layout toggles
+
   isSidebarCollapsed: boolean;
   setIsSidebarCollapsed: (collapsed: boolean | ((prev: boolean) => boolean)) => void;
   toggleSidebar: () => void;
   isMobileDrawerOpen: boolean;
   setIsMobileDrawerOpen: (open: boolean) => void;
   toggleMobileDrawer: () => void;
-  
-  // Dropdowns & Modals
+
   isSearchModalOpen: boolean;
   setIsSearchModalOpen: (open: boolean) => void;
   isQuickCreateOpen: boolean;
@@ -51,18 +55,16 @@ interface NavigationContextType {
   activeQuickAction: string | null;
   setActiveQuickAction: (action: string | null) => void;
 
-  // Real-time notification & approval state
   notifications: SystemNotification[];
   unreadNotificationCount: number;
   markNotificationAsRead: (id: string) => void;
   markAllNotificationsAsRead: () => void;
-  
+
   approvals: ApprovalAlert[];
   pendingApprovalCount: number;
   handleApprove: (id: string) => void;
   handleDismissApproval: (id: string) => void;
 
-  // Active user details
   user: UserProfile;
   activePath: string;
   closeAllDropdowns: () => void;
@@ -76,22 +78,22 @@ export const ROLE_INFO: Record<UserRole, { en: string; ur: string; badgeColor: s
   ADMIN: {
     en: "Admin / Owner",
     ur: "ایڈمن و مالک",
-    badgeColor: "bg-indigo-500/20 text-indigo-400 border-indigo-500/30",
+    badgeColor: "g-chip-blue",
   },
   WAREHOUSE_MANAGER: {
     en: "Warehouse Manager",
     ur: "گودام مینیجر",
-    badgeColor: "bg-amber-500/20 text-amber-400 border-amber-500/30",
+    badgeColor: "g-chip-amber",
   },
   SALES_REP: {
     en: "Sales & Orders Rep",
     ur: "سیلز و آرڈر نمائندہ",
-    badgeColor: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
+    badgeColor: "g-chip-green",
   },
   SUDO: {
     en: "Sudo Super-Admin",
     ur: "سوڈو ایڈمنسٹریٹر",
-    badgeColor: "bg-rose-500/20 text-rose-400 border-rose-500/30",
+    badgeColor: "g-chip-red",
   },
 };
 
@@ -108,13 +110,8 @@ export function NavigationProvider({
   const [locale, setLocaleState] = useState<"en-US" | "ur-PK">(currentLocale);
 
   const [activeRole, setActiveRoleState] = useState<UserRole>("ADMIN");
-  const [theme, setTheme] = useState<"dark" | "light">(() => {
-    if (typeof window !== "undefined") {
-      const saved = localStorage.getItem("sila_theme") as "dark" | "light" | null;
-      if (saved) return saved;
-    }
-    return "dark";
-  });
+  // Google standard clean light surface by default
+  const [theme, setTheme] = useState<"dark" | "light">("light");
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState<boolean>(false);
   const [isMobileDrawerOpen, setIsMobileDrawerOpen] = useState<boolean>(false);
   const [isSearchModalOpen, setIsSearchModalOpen] = useState<boolean>(false);
@@ -128,14 +125,22 @@ export function NavigationProvider({
   const [notifications, setNotifications] = useState<SystemNotification[]>(INITIAL_NOTIFICATIONS);
   const [approvals, setApprovals] = useState<ApprovalAlert[]>(INITIAL_APPROVAL_ALERTS);
 
-  // Sync theme class to html element
+  // Sync saved theme preference after mount without hydration mismatch
   useEffect(() => {
-    if (typeof window !== "undefined") {
-      document.documentElement.classList.toggle("dark", theme === "dark");
+    const saved = localStorage.getItem("sila_google_theme") as "dark" | "light" | null;
+    if (saved === "dark" || saved === "light") {
+      document.documentElement.classList.toggle("dark", saved === "dark");
+      queueMicrotask(() => setTheme(saved));
+    } else {
+      document.documentElement.classList.remove("dark");
     }
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle("dark", theme === "dark");
   }, [theme]);
 
-  // Handle Cmd+K keyboard shortcut
+  // Global Cmd+K / Ctrl+K shortcut & Escape
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
@@ -156,14 +161,11 @@ export function NavigationProvider({
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, []);
 
-
   const toggleTheme = useCallback(() => {
     setTheme((prev) => {
       const next = prev === "dark" ? "light" : "dark";
-      if (typeof window !== "undefined") {
-        localStorage.setItem("sila_theme", next);
-        document.documentElement.classList.toggle("dark", next === "dark");
-      }
+      localStorage.setItem("sila_google_theme", next);
+      document.documentElement.classList.toggle("dark", next === "dark");
       return next;
     });
   }, []);
@@ -187,7 +189,7 @@ export function NavigationProvider({
     setToastMessage(msg);
     setTimeout(() => {
       setToastMessage((current) => (current === msg ? null : current));
-    }, 4000);
+    }, 3500);
   }, []);
 
   const setActiveRole = useCallback(
@@ -196,7 +198,7 @@ export function NavigationProvider({
       showToast(
         locale === "ur-PK"
           ? `صارف کا رول تبدیل ہو گیا: ${ROLE_INFO[role].ur}`
-          : `Active RBAC Role switched to: ${ROLE_INFO[role].en}`
+          : `Switched workspace role to ${ROLE_INFO[role].en}`
       );
     },
     [locale, showToast]
@@ -229,7 +231,11 @@ export function NavigationProvider({
   const handleApprove = useCallback(
     (id: string) => {
       setApprovals((prev) => prev.filter((a) => a.id !== id));
-      showToast(locale === "ur-PK" ? "منظوری کامیابی سے درج کر لی گئی" : "Override approval committed to audit log");
+      showToast(
+        locale === "ur-PK"
+          ? "منظوری کامیابی سے درج کر لی گئی"
+          : "Approval committed to audit log"
+      );
     },
     [locale, showToast]
   );
@@ -237,7 +243,7 @@ export function NavigationProvider({
   const handleDismissApproval = useCallback(
     (id: string) => {
       setApprovals((prev) => prev.filter((a) => a.id !== id));
-      showToast(locale === "ur-PK" ? "الرٹ منسوخ کر دیا گیا" : "Alert dismissed");
+      showToast(locale === "ur-PK" ? "الرٹ منسوخ کر دیا گیا" : "Approval request dismissed");
     },
     [locale, showToast]
   );

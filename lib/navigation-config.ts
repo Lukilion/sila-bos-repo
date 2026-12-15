@@ -18,7 +18,7 @@ export interface NavItem {
     en: string;
     ur: string;
   };
-  icon: string; // Lucide icon name
+  icon: string;
   permittedRoles: UserRole[];
   badge?: {
     text: string | number;
@@ -106,13 +106,13 @@ export interface NavigationConfig {
 
 export const NAVIGATION_CONFIG: NavigationConfig = {
   brand: {
-    name: "SILA BOS",
+    name: "Sila",
     tagline: {
       en: "Shah Alami Wholesale Hub",
       ur: "شاہ عالمی مارکیٹ ہول سیل ہب",
     },
     hubCode: "LHR-SA-01",
-    logoText: "صلہ",
+    logoText: "S",
   },
   navItems: [
     // 1. Dashboard / Home
@@ -120,7 +120,7 @@ export const NAVIGATION_CONFIG: NavigationConfig = {
       key: "dashboard",
       href: "/dashboard",
       label: {
-        en: "Dashboard",
+        en: "Overview",
         ur: "کنٹرول پینل",
       },
       icon: "LayoutDashboard",
@@ -188,13 +188,13 @@ export const NAVIGATION_CONFIG: NavigationConfig = {
       key: "orders",
       href: "/orders",
       label: {
-        en: "B2B Orders & Dispatch",
+        en: "Orders & Dispatch",
         ur: "تھوک آرڈرز و ڈسپیچ",
       },
       icon: "ShoppingBag",
       permittedRoles: ["ADMIN", "SALES_REP", "WAREHOUSE_MANAGER", "SUDO"],
       badge: {
-        text: "12 New",
+        text: "12",
         variant: "accent",
       },
       section: "commercial",
@@ -226,6 +226,15 @@ export const NAVIGATION_CONFIG: NavigationConfig = {
           },
           permittedRoles: ["ADMIN", "WAREHOUSE_MANAGER", "SALES_REP", "SUDO"],
         },
+        {
+          key: "new_batch_order",
+          href: "/new-order",
+          label: {
+            en: "Batch Order Builder",
+            ur: "نیا بیچ آرڈر",
+          },
+          permittedRoles: ["ADMIN", "SALES_REP", "SUDO"],
+        },
       ],
     },
 
@@ -234,13 +243,13 @@ export const NAVIGATION_CONFIG: NavigationConfig = {
       key: "customers",
       href: "/customers",
       label: {
-        en: "Customers & Khata Ledger",
+        en: "Customers & Khata",
         ur: "گاہک کھاتہ و واجبات",
       },
       icon: "BookOpenCheck",
       permittedRoles: ["ADMIN", "SALES_REP", "SUDO"],
       badge: {
-        text: "PKR 2.8M",
+        text: "2.8M",
         variant: "danger",
       },
       section: "commercial",
@@ -335,7 +344,7 @@ export const NAVIGATION_CONFIG: NavigationConfig = {
       ],
     },
 
-    // 6. Sourcing & Lot Entry (Supplemental module)
+    // 6. Sourcing & Lot Entry
     {
       key: "sourcing",
       href: "/sourcing",
@@ -348,7 +357,7 @@ export const NAVIGATION_CONFIG: NavigationConfig = {
       section: "operations",
     },
 
-    // 7. Wholesale Catalog (Browse & Fast Order)
+    // 7. Wholesale Catalog
     {
       key: "catalog",
       href: "/catalog",
@@ -374,12 +383,25 @@ export const NAVIGATION_CONFIG: NavigationConfig = {
       section: "financial",
     },
 
-    // 9. Sudo & IAM Governance
+    // 9. Operations Admin
+    {
+      key: "admin",
+      href: "/admin",
+      label: {
+        en: "Operations Console",
+        ur: "ایڈمن کنسول",
+      },
+      icon: "Shield",
+      permittedRoles: ["ADMIN", "SUDO"],
+      section: "system",
+    },
+
+    // 10. Sudo & IAM Governance
     {
       key: "sudo",
       href: "/sudo",
       label: {
-        en: "IAM & System Governance",
+        en: "IAM & Governance",
         ur: "سوڈو و اجازت نامے",
       },
       icon: "ShieldAlert",
@@ -387,18 +409,31 @@ export const NAVIGATION_CONFIG: NavigationConfig = {
       section: "system",
     },
 
-    // 10. Neumorphic Design System (Soft UI Library)
+    // 11. Settings
+    {
+      key: "settings",
+      href: "/settings",
+      label: {
+        en: "Settings",
+        ur: "سیٹنگز",
+      },
+      icon: "Settings",
+      permittedRoles: ["ADMIN", "WAREHOUSE_MANAGER", "SALES_REP", "SUDO"],
+      section: "system",
+    },
+
+    // 12. Material Design System Showcase
     {
       key: "design_system",
       href: "/design-system",
       label: {
-        en: "Soft UI Design System",
-        ur: "نیومورفک ڈیزائن سسٹم",
+        en: "Design System",
+        ur: "ڈیزائن سسٹم",
       },
-      icon: "Sparkles",
+      icon: "Palette",
       badge: {
-        text: "Soft UI",
-        variant: "accent",
+        text: "M3",
+        variant: "neutral",
       },
       permittedRoles: ["ADMIN", "WAREHOUSE_MANAGER", "SALES_REP", "SUDO"],
       section: "core",
@@ -501,13 +536,13 @@ export const NAVIGATION_CONFIG: NavigationConfig = {
         ur: "ادائیگی یا وصولی اندراج",
       },
       description: {
-        en: "Post cash/cheque receipt to customer ledger",
+        en: "Post cash or cheque receipt to customer ledger",
         ur: "گاہک کے کھاتے میں نقد یا چیک وصولی جمع کریں",
       },
       icon: "ReceiptText",
       shortcut: "K",
       actionKey: "khata_entry",
-      href: "/customers/khata?action=payment",
+      href: "/customers/khata",
       permittedRoles: ["ADMIN", "SALES_REP", "SUDO"],
     },
     {
@@ -545,7 +580,6 @@ export const NAVIGATION_CONFIG: NavigationConfig = {
   ],
 };
 
-// Initial Mock Notifications
 export const INITIAL_NOTIFICATIONS: SystemNotification[] = [
   {
     id: "notif-1",
@@ -558,7 +592,7 @@ export const INITIAL_NOTIFICATIONS: SystemNotification[] = [
       en: "Haji Rafiq & Sons placed an order for 200 Fast Chargers (PKR 72,000).",
       ur: "حاجی رفیق اینڈ سنز نے 200 فاسٹ چارجرز کا آرڈر بک کروایا۔",
     },
-    time: "4 mins ago",
+    time: "4m ago",
     read: false,
     actionUrl: "/orders",
   },
@@ -573,7 +607,7 @@ export const INITIAL_NOTIFICATIONS: SystemNotification[] = [
       en: "Type-C 65W Braided Cable is below 20 units threshold in Rack-01.",
       ur: "ٹائپ سی 65 واٹ کیبل 20 یونٹس سے کم رہ گئی ہے۔",
     },
-    time: "28 mins ago",
+    time: "28m ago",
     read: false,
     actionUrl: "/inventory",
   },
@@ -588,7 +622,7 @@ export const INITIAL_NOTIFICATIONS: SystemNotification[] = [
       en: "PKR 50,000 received via Habib Bank cheque #48190.",
       ur: "50,000 روپے حبیب بینک چیک #48190 کے ذریعے موصول۔",
     },
-    time: "2 hours ago",
+    time: "2h ago",
     read: false,
     actionUrl: "/customers",
   },
@@ -609,7 +643,6 @@ export const INITIAL_NOTIFICATIONS: SystemNotification[] = [
   },
 ];
 
-// Initial Pending Approvals / Alert Badges
 export const INITIAL_APPROVAL_ALERTS: ApprovalAlert[] = [
   {
     id: "appr-1",
@@ -658,13 +691,12 @@ export const INITIAL_APPROVAL_ALERTS: ApprovalAlert[] = [
     },
     timestamp: "1h ago",
     urgency: "low",
-    amount: "PKR 13,500 Save",
+    amount: "PKR 13,500",
     entityId: "ORD-948110",
     permittedRoles: ["ADMIN", "SUDO"],
   },
 ];
 
-// Helper to filter nav items based on user role
 export function filterNavItemsByRole(items: NavItem[], role: UserRole): NavItem[] {
   return items
     .filter((item) => item.permittedRoles.includes(role))

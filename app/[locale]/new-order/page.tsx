@@ -119,14 +119,14 @@ function DraggableDeckCard({
         x,
         rotate,
         scale: cardScale,
-        boxShadow: "-8px -8px 20px #FFFFFF, 8px 8px 20px #C5C3D8",
+        boxShadow: "0 1px 2px 0 rgba(60, 64, 67, 0.12), 0 1px 3px 1px rgba(60, 64, 67, 0.08)",
       }}
       drag="x"
       dragConstraints={{ left: 0, right: 0 }}
       dragElastic={0.85}
       onDragEnd={handleDragEnd}
       whileTap={{ cursor: "grabbing" }}
-      className="absolute inset-0 rounded-3xl bg-[#EDEBF8] p-6 sm:p-8 flex flex-col justify-between cursor-grab select-none overflow-hidden touch-none"
+      className="absolute inset-0 rounded-3xl bg-white dark:bg-[#202124] border border-[#DADCE0] dark:border-[#3C4043] p-6 sm:p-8 flex flex-col justify-between cursor-grab overflow-hidden touch-none"
       initial={{ scale: 0.92, opacity: 0, y: 20 }}
       animate={{ scale: 1, opacity: 1, y: 0 }}
       exit={{ scale: 0.85, opacity: 0, transition: { duration: 0.2 } }}
@@ -135,7 +135,7 @@ function DraggableDeckCard({
       {/* Green Add Badge on Right Swipe */}
       <motion.div
         style={{ opacity: addOpacity }}
-        className="absolute top-6 left-6 z-20 px-4 py-2 rounded-2xl bg-emerald-500 text-white font-black text-sm tracking-wider border-2 border-emerald-300 shadow-lg pointer-events-none transform -rotate-12 flex items-center gap-1.5"
+        className="absolute top-6 left-6 z-20 px-4 py-2 rounded-2xl bg-emerald-500 text-white font-display font-medium text-sm tracking-wider border-2 border-emerald-300 shadow-lg pointer-events-none transform -rotate-12 flex items-center gap-1.5"
       >
         <NavIcon name="Plus" className="w-5 h-5" />
         <span>{isUrdu ? "شامل کریں (+ ADD)" : "+ ADD ITEM"}</span>
@@ -144,7 +144,7 @@ function DraggableDeckCard({
       {/* Red Skip Badge on Left Swipe */}
       <motion.div
         style={{ opacity: skipOpacity }}
-        className="absolute top-6 right-6 z-20 px-4 py-2 rounded-2xl bg-rose-500 text-white font-black text-sm tracking-wider border-2 border-rose-300 shadow-lg pointer-events-none transform rotate-12 flex items-center gap-1.5"
+        className="absolute top-6 right-6 z-20 px-4 py-2 rounded-2xl bg-rose-500 text-white font-display font-medium text-sm tracking-wider border-2 border-rose-300 shadow-lg pointer-events-none transform rotate-12 flex items-center gap-1.5"
       >
         <NavIcon name="X" className="w-5 h-5" />
         <span>{isUrdu ? "چھوڑ دیں (SKIP)" : "SKIP"}</span>
@@ -153,10 +153,10 @@ function DraggableDeckCard({
       {/* Top Details & Price */}
       <div className="space-y-4">
         <div className="flex items-center justify-between">
-          <span className="px-3 py-1 rounded-xl bg-[#E2E0EE] text-[#6C7293] font-mono text-xs font-bold shadow-inner">
+          <span className="px-3 py-1 rounded-xl bg-[#F1F3F4] dark:bg-[#292A2D] text-[#3C4043] dark:text-[#BDC1C6] font-mono text-xs font-bold shadow-inner">
             ITEM #{product.id}
           </span>
-          <span className="px-3.5 py-1.5 rounded-xl bg-[#007BFF]/10 text-[#007BFF] font-mono font-black text-sm shadow-sm">
+          <span className="px-3.5 py-1.5 rounded-xl bg-[#1A73E8]/10 text-[#1A73E8] font-mono font-display font-medium text-sm shadow-sm">
             PKR {product.price.toLocaleString()}
           </span>
         </div>
@@ -164,24 +164,24 @@ function DraggableDeckCard({
         {/* Product Visual Center */}
         <div className="text-center py-4 sm:py-6 space-y-2">
           <div
-            className="size-20 sm:size-24 mx-auto rounded-3xl bg-[#EDEBF8] flex items-center justify-center text-[#007BFF]"
+            className="size-20 sm:size-24 mx-auto rounded-3xl bg-white dark:bg-[#202124] border border-[#DADCE0] dark:border-[#3C4043] flex items-center justify-center text-[#1A73E8]"
             style={{
-              boxShadow: "inset 4px 4px 8px #C5C3D8, inset -4px -4px 8px #FFFFFF",
+              boxShadow: "none",
             }}
           >
             <NavIcon name="Package" className="w-10 h-10 sm:w-12 sm:h-12" />
           </div>
 
-          <h2 className="text-xl sm:text-2xl font-black text-[#3A3F58] leading-tight px-2">
+          <h2 className="text-xl sm:text-2xl font-display font-medium text-[#202124] dark:text-[#E8EAED] leading-tight px-2">
             {displayLang === "ur" ? product.nameUrdu : product.nameEn}
           </h2>
 
-          <p className="text-xs sm:text-sm text-[#7E8299] font-medium">
+          <p className="text-xs sm:text-sm text-[#5F6368] dark:text-[#9AA0A6] font-medium">
             {displayLang === "ur" ? product.nameEn : product.nameUrdu}
           </p>
 
           <div className="pt-1 flex items-center justify-center gap-2">
-            <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-[#E2E0EE] text-[#6C7293] font-mono">
+            <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-[#F1F3F4] dark:bg-[#292A2D] text-[#3C4043] dark:text-[#BDC1C6] font-mono">
               {product.category === "kashif" ? "Kashif Naeem List" : "Common Wholesale List"}
             </span>
             {currentQty > 0 && (
@@ -194,8 +194,8 @@ function DraggableDeckCard({
       </div>
 
       {/* Drag Tutorial & Action Buttons */}
-      <div className="space-y-4 pt-2 border-t border-[#C5C3D8]/30">
-        <div className="flex items-center justify-between text-[11px] font-bold text-[#7E8299] px-2">
+      <div className="space-y-4 pt-2 border-t border-[#DADCE0] dark:border-[#3C4043]/30">
+        <div className="flex items-center justify-between text-[11px] font-bold text-[#5F6368] dark:text-[#9AA0A6] px-2">
           <span className="flex items-center gap-1 text-rose-600">
             <span>👈</span> {isUrdu ? "بائیں سوائپ (Skip)" : "Swipe Left (Skip)"}
           </span>
@@ -209,9 +209,9 @@ function DraggableDeckCard({
           <button
             type="button"
             onClick={() => onSwipeSkip()}
-            className="py-3 px-3 rounded-2xl bg-[#EDEBF8] text-rose-600 font-bold text-xs flex items-center justify-center gap-1.5 transition active:scale-95 cursor-pointer hover:bg-rose-50/50"
+            className="py-3 px-3 rounded-2xl bg-white dark:bg-[#202124] border border-[#DADCE0] dark:border-[#3C4043] text-rose-600 font-bold text-xs flex items-center justify-center gap-1.5 transition active:scale-95 cursor-pointer hover:bg-rose-50/50"
             style={{
-              boxShadow: "-3px -3px 7px #FFFFFF, 3px 3px 7px #C5C3D8",
+              boxShadow: "0 1px 2px 0 rgba(60, 64, 67, 0.12), 0 1px 3px 1px rgba(60, 64, 67, 0.08)",
             }}
           >
             <NavIcon name="X" className="w-4 h-4" />
@@ -221,9 +221,9 @@ function DraggableDeckCard({
           <button
             type="button"
             onClick={() => onBulkAdd(5)}
-            className="py-3 px-3 rounded-2xl bg-[#EDEBF8] text-[#007BFF] font-bold text-xs flex items-center justify-center gap-1.5 transition active:scale-95 cursor-pointer hover:bg-[#007BFF]/5"
+            className="py-3 px-3 rounded-2xl bg-white dark:bg-[#202124] border border-[#DADCE0] dark:border-[#3C4043] text-[#1A73E8] font-bold text-xs flex items-center justify-center gap-1.5 transition active:scale-95 cursor-pointer hover:bg-[#1A73E8]/5"
             style={{
-              boxShadow: "-3px -3px 7px #FFFFFF, 3px 3px 7px #C5C3D8",
+              boxShadow: "0 1px 2px 0 rgba(60, 64, 67, 0.12), 0 1px 3px 1px rgba(60, 64, 67, 0.08)",
             }}
           >
             <NavIcon name="Zap" className="w-4 h-4" />
@@ -233,7 +233,7 @@ function DraggableDeckCard({
           <button
             type="button"
             onClick={() => onSwipeAdd(1)}
-            className="py-3 px-3 rounded-2xl bg-[#007BFF] text-white font-bold text-xs flex items-center justify-center gap-1.5 transition active:scale-95 cursor-pointer hover:bg-[#0A84FF] shadow-md"
+            className="py-3 px-3 rounded-2xl bg-[#1A73E8] text-white font-bold text-xs flex items-center justify-center gap-1.5 transition active:scale-95 cursor-pointer hover:bg-[#1765CC] shadow-md"
           >
             <NavIcon name="Plus" className="w-4 h-4" />
             <span>{isUrdu ? "+1 شامل" : "+1 Add"}</span>
@@ -289,14 +289,14 @@ function DraggableGridCard({
       dragElastic={0.65}
       onDragEnd={handleDragEnd}
       whileHover={{ y: -2 }}
-      className={`p-4 rounded-2xl bg-[#EDEBF8] flex flex-col justify-between transition-all duration-200 relative overflow-hidden select-none touch-none ${
-        isSelected ? "ring-2 ring-[#007BFF] ring-offset-2 ring-offset-[#EDEBF8]" : ""
+      className={`p-4 rounded-2xl bg-white dark:bg-[#202124] border border-[#DADCE0] dark:border-[#3C4043] flex flex-col justify-between transition-all duration-200 relative overflow-hidden touch-none ${
+        isSelected ? "ring-2 ring-[#1A73E8] ring-offset-2 ring-offset-white dark:ring-offset-[#202124]" : ""
       }`}
       style={{
         x,
         boxShadow: isSelected
-          ? "inset 3px 3px 7px #C5C3D8, inset -3px -3px 7px #FFFFFF"
-          : "-5px -5px 12px #FFFFFF, 5px 5px 12px #C5C3D8",
+          ? "inset 0 0 0 1px #1A73E8"
+          : "0 1px 2px 0 rgba(60, 64, 67, 0.14)",
       }}
     >
       {/* Visual Feedback Overlay */}
@@ -313,61 +313,61 @@ function DraggableGridCard({
       {/* Header Info */}
       <div>
         <div className="flex items-center justify-between mb-2">
-          <span className="text-[11px] font-mono font-bold text-[#7E8299] px-2 py-0.5 rounded-md bg-[#E2E0EE]/60">
+          <span className="text-[11px] font-mono font-bold text-[#5F6368] dark:text-[#9AA0A6] px-2 py-0.5 rounded-md bg-[#F1F3F4] dark:bg-[#292A2D]/60">
             #{product.id}
           </span>
-          <span className="text-xs font-black text-[#007BFF] font-mono">
+          <span className="text-xs font-display font-medium text-[#1A73E8] font-mono">
             PKR {product.price.toLocaleString()}
           </span>
         </div>
 
         {/* Product Names */}
         <div className="my-2 cursor-pointer" onClick={onToggle} title="Click to toggle selection">
-          <h3 className="text-sm font-black text-[#3A3F58] leading-snug">
+          <h3 className="text-sm font-display font-medium text-[#202124] dark:text-[#E8EAED] leading-snug">
             {displayLang === "ur" ? product.nameUrdu : product.nameEn}
           </h3>
-          <p className="text-[11px] text-[#7E8299] font-medium">
+          <p className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6] font-medium">
             {displayLang === "ur" ? product.nameEn : product.nameUrdu}
           </p>
         </div>
       </div>
 
       {/* Actions & Quantity Controls */}
-      <div className="pt-3 border-t border-[#C5C3D8]/30 space-y-2 mt-2">
+      <div className="pt-3 border-t border-[#DADCE0] dark:border-[#3C4043]/30 space-y-2 mt-2">
         {isSelected ? (
           <div className="space-y-2">
             <div
-              className="flex items-center justify-between p-1 rounded-xl bg-[#EDEBF8]"
+              className="flex items-center justify-between p-1 rounded-xl bg-white dark:bg-[#202124] border border-[#DADCE0] dark:border-[#3C4043]"
               style={{
-                boxShadow: "inset 2px 2px 4px #C5C3D8, inset -2px -2px 4px #FFFFFF",
+                boxShadow: "none",
               }}
             >
               <button
                 type="button"
                 onClick={onRemoveOne}
-                className="size-7 rounded-lg bg-[#EDEBF8] text-rose-600 flex items-center justify-center font-bold hover:bg-rose-50 transition active:scale-90 cursor-pointer"
+                className="size-7 rounded-lg bg-white dark:bg-[#202124] border border-[#DADCE0] dark:border-[#3C4043] text-rose-600 flex items-center justify-center font-bold hover:bg-rose-50 transition active:scale-90 cursor-pointer"
                 style={{
-                  boxShadow: "-1px -1px 3px #FFFFFF, 1px 1px 3px #C5C3D8",
+                  boxShadow: "0 1px 2px 0 rgba(60, 64, 67, 0.12), 0 1px 3px 1px rgba(60, 64, 67, 0.08)",
                 }}
               >
                 -
               </button>
-              <span className="font-mono font-bold text-xs text-[#3A3F58]">
+              <span className="font-mono font-bold text-xs text-[#202124] dark:text-[#E8EAED]">
                 {quantity} {isUrdu ? "عدد" : "qty"}
               </span>
               <button
                 type="button"
                 onClick={onAddOne}
-                className="size-7 rounded-lg bg-[#EDEBF8] text-emerald-600 flex items-center justify-center font-bold hover:bg-emerald-50 transition active:scale-90 cursor-pointer"
+                className="size-7 rounded-lg bg-white dark:bg-[#202124] border border-[#DADCE0] dark:border-[#3C4043] text-emerald-600 flex items-center justify-center font-bold hover:bg-emerald-50 transition active:scale-90 cursor-pointer"
                 style={{
-                  boxShadow: "-1px -1px 3px #FFFFFF, 1px 1px 3px #C5C3D8",
+                  boxShadow: "0 1px 2px 0 rgba(60, 64, 67, 0.12), 0 1px 3px 1px rgba(60, 64, 67, 0.08)",
                 }}
               >
                 +
               </button>
             </div>
 
-            <div className="text-[10px] text-center font-bold text-[#007BFF] font-mono">
+            <div className="text-[10px] text-center font-bold text-[#1A73E8] font-mono">
               PKR {(quantity * product.price).toLocaleString()}
             </div>
           </div>
@@ -376,7 +376,7 @@ function DraggableGridCard({
             <button
               type="button"
               onClick={onAddOne}
-              className="py-2 px-2 rounded-xl bg-[#007BFF] text-white font-bold text-xs flex items-center justify-center gap-1 hover:bg-[#0A84FF] transition active:scale-95 cursor-pointer shadow-sm"
+              className="py-2 px-2 rounded-xl bg-[#1A73E8] text-white font-bold text-xs flex items-center justify-center gap-1 hover:bg-[#1765CC] transition active:scale-95 cursor-pointer shadow-sm"
             >
               <NavIcon name="Plus" className="w-3.5 h-3.5" />
               <span>{isUrdu ? "شامل" : "Add"}</span>
@@ -384,9 +384,9 @@ function DraggableGridCard({
             <button
               type="button"
               onClick={onSkip}
-              className="py-2 px-2 rounded-xl bg-[#EDEBF8] text-[#7E8299] font-bold text-xs flex items-center justify-center transition active:scale-95 cursor-pointer hover:text-[#3A3F58]"
+              className="py-2 px-2 rounded-xl bg-white dark:bg-[#202124] border border-[#DADCE0] dark:border-[#3C4043] text-[#5F6368] dark:text-[#9AA0A6] font-bold text-xs flex items-center justify-center transition active:scale-95 cursor-pointer hover:text-[#202124] dark:text-[#E8EAED]"
               style={{
-                boxShadow: "-2px -2px 4px #FFFFFF, 2px 2px 4px #C5C3D8",
+                boxShadow: "0 1px 2px 0 rgba(60, 64, 67, 0.12), 0 1px 3px 1px rgba(60, 64, 67, 0.08)",
               }}
             >
               <span>{isUrdu ? "چھوڑیں" : "Skip"}</span>
@@ -394,7 +394,7 @@ function DraggableGridCard({
           </div>
         )}
 
-        <div className="text-[10px] text-center text-[#7E8299]/70 font-medium">
+        <div className="text-[10px] text-center text-[#5F6368] dark:text-[#9AA0A6]/70 font-medium">
           ↔ {isUrdu ? "سوائپ ڈریگ سپورٹ" : "Drag to swipe"}
         </div>
       </div>
@@ -712,26 +712,26 @@ ${itemsStr || "* کوئی آئٹم منتخب نہیں کی گئی\n"}----------
   };
 
   return (
-    <div className="space-y-6 pb-24 select-none max-w-5xl mx-auto">
+    <div className="space-y-6 pb-24 max-w-5xl mx-auto">
       {/* Header Banner */}
       <div
         id="new-order-header-banner"
-        className="p-5 sm:p-6 rounded-2xl bg-[#EDEBF8] flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+        className="p-5 sm:p-6 rounded-2xl bg-white dark:bg-[#202124] border border-[#DADCE0] dark:border-[#3C4043] flex flex-col sm:flex-row sm:items-center justify-between gap-4"
         style={{
-          boxShadow: "-8px -8px 18px #FFFFFF, 8px 8px 18px #C5C3D8",
+          boxShadow: "0 1px 2px 0 rgba(60, 64, 67, 0.12), 0 1px 3px 1px rgba(60, 64, 67, 0.08)",
         }}
       >
         <div className="space-y-1">
           <div className="flex items-center gap-2">
-            <span className="neu-pill-badge bg-[#EDEBF8] text-[#007BFF] font-mono">
+            <span className="g-chip g-chip-blue bg-white dark:bg-[#202124] border border-[#DADCE0] dark:border-[#3C4043] text-[#1A73E8] font-mono">
               TACTILE SWIPER & KHATA
             </span>
-            <span className="text-xs text-[#7E8299]">Batch Swiper • Khata Engine</span>
+            <span className="text-xs text-[#5F6368] dark:text-[#9AA0A6]">Batch Swiper • Khata Engine</span>
           </div>
-          <h1 className="text-xl sm:text-2xl font-black text-[#3A3F58] tracking-tight">
+          <h1 className="text-xl sm:text-2xl font-display font-medium text-[#202124] dark:text-[#E8EAED] tracking-tight">
             {isUrduInterface ? "+ نیا ہول سیل آرڈر بنائیں" : "+ Create New Wholesale Order"}
           </h1>
-          <p className="text-xs text-[#7E8299] max-w-xl">
+          <p className="text-xs text-[#5F6368] dark:text-[#9AA0A6] max-w-xl">
             {isUrduInterface
               ? "آئٹم سوائپر، ڈریگ اشارے، 5 آئٹم بنڈلز اور فوری کھاتہ حساب کتاب۔"
               : "Physics-based item swiping, drag gesture support, 5-item batch bundles, and live ledger balance."}
@@ -744,12 +744,12 @@ ${itemsStr || "* کوئی آئٹم منتخب نہیں کی گئی\n"}----------
             type="button"
             onClick={() => setSoundEnabled((v) => !v)}
             className={`size-10 rounded-2xl flex items-center justify-center transition cursor-pointer ${
-              soundEnabled ? "text-[#007BFF]" : "text-[#7E8299] opacity-60"
+              soundEnabled ? "text-[#1A73E8]" : "text-[#5F6368] dark:text-[#9AA0A6] opacity-60"
             }`}
             style={{
               boxShadow: soundEnabled
-                ? "inset 2px 2px 4px #C5C3D8, inset -2px -2px 4px #FFFFFF"
-                : "-3px -3px 6px #FFFFFF, 3px 3px 6px #C5C3D8",
+                ? "inset 0 0 0 1px #1A73E8"
+                : "0 1px 2px 0 rgba(60, 64, 67, 0.14)",
             }}
             title={soundEnabled ? "Sound Effects ON" : "Sound Effects OFF"}
           >
@@ -758,9 +758,9 @@ ${itemsStr || "* کوئی آئٹم منتخب نہیں کی گئی\n"}----------
 
           <Link
             href={`/${locale}/orders`}
-            className="h-10 px-4 rounded-2xl bg-[#EDEBF8] flex items-center gap-2 text-[#6C7293] hover:text-[#3A3F58] text-xs font-bold transition active:scale-95 cursor-pointer"
+            className="h-10 px-4 rounded-2xl bg-white dark:bg-[#202124] border border-[#DADCE0] dark:border-[#3C4043] flex items-center gap-2 text-[#3C4043] dark:text-[#BDC1C6] hover:text-[#202124] dark:text-[#E8EAED] text-xs font-bold transition active:scale-95 cursor-pointer"
             style={{
-              boxShadow: "-4px -4px 8px #FFFFFF, 4px 4px 8px #C5C3D8",
+              boxShadow: "0 1px 2px 0 rgba(60, 64, 67, 0.12), 0 1px 3px 1px rgba(60, 64, 67, 0.08)",
             }}
           >
             <NavIcon name="ArrowLeft" className="w-4 h-4" />
@@ -768,17 +768,17 @@ ${itemsStr || "* کوئی آئٹم منتخب نہیں کی گئی\n"}----------
           </Link>
 
           <div
-            className="h-10 px-3.5 rounded-2xl bg-[#EDEBF8] flex items-center gap-2 text-[#007BFF] font-mono text-xs font-bold"
+            className="h-10 px-3.5 rounded-2xl bg-white dark:bg-[#202124] border border-[#DADCE0] dark:border-[#3C4043] flex items-center gap-2 text-[#1A73E8] font-mono text-xs font-bold"
             style={{
-              boxShadow: "inset 2px 2px 4px #C5C3D8, inset -2px -2px 4px #FFFFFF",
+              boxShadow: "none",
             }}
           >
             <NavIcon name="ShoppingBag" className="w-4 h-4" />
             <span>
               {totalItemCount} {isUrduInterface ? "یونٹس" : "Items"}
             </span>
-            <span className="text-[#3A3F58]">|</span>
-            <span className="text-[#3A3F58]">PKR {currentBillTotal.toLocaleString()}</span>
+            <span className="text-[#202124] dark:text-[#E8EAED]">|</span>
+            <span className="text-[#202124] dark:text-[#E8EAED]">PKR {currentBillTotal.toLocaleString()}</span>
           </div>
         </div>
       </div>
@@ -786,9 +786,9 @@ ${itemsStr || "* کوئی آئٹم منتخب نہیں کی گئی\n"}----------
       {/* Stepper Navigation */}
       <div
         id="order-workflow-stepper"
-        className="p-3 sm:p-4 rounded-2xl bg-[#EDEBF8]"
+        className="p-3 sm:p-4 rounded-2xl bg-white dark:bg-[#202124] border border-[#DADCE0] dark:border-[#3C4043]"
         style={{
-          boxShadow: "-6px -6px 14px #FFFFFF, 6px 6px 14px #C5C3D8",
+          boxShadow: "0 1px 2px 0 rgba(60, 64, 67, 0.12), 0 1px 3px 1px rgba(60, 64, 67, 0.08)",
         }}
       >
         <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5">
@@ -837,33 +837,33 @@ ${itemsStr || "* کوئی آئٹم منتخب نہیں کی گئی\n"}----------
                 }}
                 className={`p-3 rounded-2xl text-left transition-all duration-200 cursor-pointer flex items-center gap-3 ${
                   isActive
-                    ? "bg-[#EDEBF8] text-[#007BFF]"
+                    ? "bg-white dark:bg-[#202124] border border-[#DADCE0] dark:border-[#3C4043] text-[#1A73E8]"
                     : isCompleted
-                    ? "bg-[#EDEBF8] text-emerald-600"
-                    : "bg-[#EDEBF8] text-[#7E8299] hover:text-[#3A3F58]"
+                    ? "bg-white dark:bg-[#202124] border border-[#DADCE0] dark:border-[#3C4043] text-emerald-600"
+                    : "bg-white dark:bg-[#202124] border border-[#DADCE0] dark:border-[#3C4043] text-[#5F6368] dark:text-[#9AA0A6] hover:text-[#202124] dark:text-[#E8EAED]"
                 }`}
                 style={
                   isActive
                     ? {
-                        boxShadow: "inset 3px 3px 6px #C5C3D8, inset -3px -3px 6px #FFFFFF",
+                        boxShadow: "none",
                       }
                     : {
-                        boxShadow: "-3px -3px 6px #FFFFFF, 3px 3px 6px #C5C3D8",
+                        boxShadow: "0 1px 2px 0 rgba(60, 64, 67, 0.12), 0 1px 3px 1px rgba(60, 64, 67, 0.08)",
                       }
                 }
               >
                 <div
                   className={`size-8 sm:size-9 rounded-xl flex items-center justify-center font-bold text-xs shrink-0 ${
                     isActive
-                      ? "bg-[#007BFF] text-white shadow-sm"
+                      ? "bg-[#1A73E8] text-white shadow-sm"
                       : isCompleted
                       ? "bg-emerald-500 text-white"
-                      : "bg-[#EDEBF8] text-[#7E8299]"
+                      : "bg-white dark:bg-[#202124] border border-[#DADCE0] dark:border-[#3C4043] text-[#5F6368] dark:text-[#9AA0A6]"
                   }`}
                   style={
                     !isActive && !isCompleted
                       ? {
-                          boxShadow: "inset 1px 1px 3px #C5C3D8, inset -1px -1px 3px #FFFFFF",
+                          boxShadow: "none",
                         }
                       : undefined
                   }
@@ -874,7 +874,7 @@ ${itemsStr || "* کوئی آئٹم منتخب نہیں کی گئی\n"}----------
                   <div className="text-xs font-bold truncate">
                     {isUrduInterface ? s.titleUr : s.titleEn}
                   </div>
-                  <div className="text-[11px] text-[#7E8299] truncate font-medium">
+                  <div className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6] truncate font-medium">
                     {isUrduInterface ? s.descUr : s.descEn}
                   </div>
                 </div>
@@ -888,25 +888,25 @@ ${itemsStr || "* کوئی آئٹم منتخب نہیں کی گئی\n"}----------
       {currentStep === 1 && (
         <div
           id="step-1-configuration-card"
-          className="p-6 rounded-2xl bg-[#EDEBF8] space-y-6"
+          className="p-6 rounded-2xl bg-white dark:bg-[#202124] border border-[#DADCE0] dark:border-[#3C4043] space-y-6"
           style={{
-            boxShadow: "-6px -6px 14px #FFFFFF, 6px 6px 14px #C5C3D8",
+            boxShadow: "0 1px 2px 0 rgba(60, 64, 67, 0.12), 0 1px 3px 1px rgba(60, 64, 67, 0.08)",
           }}
         >
-          <div className="border-b border-[#C5C3D8]/40 pb-3 flex items-center justify-between">
+          <div className="border-b border-[#DADCE0] dark:border-[#3C4043]/40 pb-3 flex items-center justify-between">
             <div>
-              <h2 className="text-base font-black text-[#3A3F58]">
+              <h2 className="text-base font-display font-medium text-[#202124] dark:text-[#E8EAED]">
                 {isUrduInterface
                   ? "مرحلہ 1: ترجیحات اور بنیادی تفصیلات"
                   : "Step 1: Preference Setup & Order Basics"}
               </h2>
-              <p className="text-xs text-[#7E8299]">
+              <p className="text-xs text-[#5F6368] dark:text-[#9AA0A6]">
                 {isUrduInterface
                   ? "کیٹلاگ کی زبان، فہرست اور گاہک کا نام منتخب کریں۔"
                   : "Select product display language, catalog list, and customer billing credentials."}
               </p>
             </div>
-            <span className="neu-pill-badge bg-[#EDEBF8] text-[#007BFF] font-mono">
+            <span className="g-chip g-chip-blue bg-white dark:bg-[#202124] border border-[#DADCE0] dark:border-[#3C4043] text-[#1A73E8] font-mono">
               SETUP CONFIG
             </span>
           </div>
@@ -914,7 +914,7 @@ ${itemsStr || "* کوئی آئٹم منتخب نہیں کی گئی\n"}----------
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {/* 1. Language Preference */}
             <div className="space-y-2">
-              <label className="text-xs font-bold uppercase tracking-wider text-[#6C7293] block">
+              <label className="text-xs font-bold uppercase tracking-wider text-[#3C4043] dark:text-[#BDC1C6] block">
                 {isUrduInterface ? "کیٹلاگ زبان (Display Language)" : "Catalog Language"}
               </label>
               <div className="grid grid-cols-2 gap-3">
@@ -923,16 +923,16 @@ ${itemsStr || "* کوئی آئٹم منتخب نہیں کی گئی\n"}----------
                   onClick={() => setDisplayLanguage("ur")}
                   className={`p-3 rounded-2xl text-center font-bold text-xs transition cursor-pointer flex items-center justify-center gap-2 ${
                     displayLanguage === "ur"
-                      ? "text-[#007BFF] bg-[#EDEBF8]"
-                      : "text-[#6C7293] hover:text-[#3A3F58]"
+                      ? "text-[#1A73E8] bg-white dark:bg-[#202124] border border-[#DADCE0] dark:border-[#3C4043]"
+                      : "text-[#3C4043] dark:text-[#BDC1C6] hover:text-[#202124] dark:text-[#E8EAED]"
                   }`}
                   style={
                     displayLanguage === "ur"
                       ? {
-                          boxShadow: "inset 3px 3px 6px #C5C3D8, inset -3px -3px 6px #FFFFFF",
+                          boxShadow: "none",
                         }
                       : {
-                          boxShadow: "-3px -3px 7px #FFFFFF, 3px 3px 7px #C5C3D8",
+                          boxShadow: "0 1px 2px 0 rgba(60, 64, 67, 0.12), 0 1px 3px 1px rgba(60, 64, 67, 0.08)",
                         }
                   }
                 >
@@ -945,16 +945,16 @@ ${itemsStr || "* کوئی آئٹم منتخب نہیں کی گئی\n"}----------
                   onClick={() => setDisplayLanguage("en")}
                   className={`p-3 rounded-2xl text-center font-bold text-xs transition cursor-pointer flex items-center justify-center gap-2 ${
                     displayLanguage === "en"
-                      ? "text-[#007BFF] bg-[#EDEBF8]"
-                      : "text-[#6C7293] hover:text-[#3A3F58]"
+                      ? "text-[#1A73E8] bg-white dark:bg-[#202124] border border-[#DADCE0] dark:border-[#3C4043]"
+                      : "text-[#3C4043] dark:text-[#BDC1C6] hover:text-[#202124] dark:text-[#E8EAED]"
                   }`}
                   style={
                     displayLanguage === "en"
                       ? {
-                          boxShadow: "inset 3px 3px 6px #C5C3D8, inset -3px -3px 6px #FFFFFF",
+                          boxShadow: "none",
                         }
                       : {
-                          boxShadow: "-3px -3px 7px #FFFFFF, 3px 3px 7px #C5C3D8",
+                          boxShadow: "0 1px 2px 0 rgba(60, 64, 67, 0.12), 0 1px 3px 1px rgba(60, 64, 67, 0.08)",
                         }
                   }
                 >
@@ -966,7 +966,7 @@ ${itemsStr || "* کوئی آئٹم منتخب نہیں کی گئی\n"}----------
 
             {/* 2. Catalog Choice */}
             <div className="space-y-2">
-              <label className="text-xs font-bold uppercase tracking-wider text-[#6C7293] block">
+              <label className="text-xs font-bold uppercase tracking-wider text-[#3C4043] dark:text-[#BDC1C6] block">
                 {isUrduInterface ? "کیٹلاگ لسٹ منتخب کریں (Catalog List)" : "Select Catalog List"}
               </label>
               <div className="grid grid-cols-2 gap-3">
@@ -979,26 +979,26 @@ ${itemsStr || "* کوئی آئٹم منتخب نہیں کی گئی\n"}----------
                   }}
                   className={`p-3 rounded-2xl text-start font-bold text-xs transition cursor-pointer ${
                     catalogChoice === "common"
-                      ? "text-[#007BFF] bg-[#EDEBF8]"
-                      : "text-[#6C7293] hover:text-[#3A3F58]"
+                      ? "text-[#1A73E8] bg-white dark:bg-[#202124] border border-[#DADCE0] dark:border-[#3C4043]"
+                      : "text-[#3C4043] dark:text-[#BDC1C6] hover:text-[#202124] dark:text-[#E8EAED]"
                   }`}
                   style={
                     catalogChoice === "common"
                       ? {
-                          boxShadow: "inset 3px 3px 6px #C5C3D8, inset -3px -3px 6px #FFFFFF",
+                          boxShadow: "none",
                         }
                       : {
-                          boxShadow: "-3px -3px 7px #FFFFFF, 3px 3px 7px #C5C3D8",
+                          boxShadow: "0 1px 2px 0 rgba(60, 64, 67, 0.12), 0 1px 3px 1px rgba(60, 64, 67, 0.08)",
                         }
                   }
                 >
                   <div className="flex items-center justify-between mb-1">
                     <span>{isUrduInterface ? "مشترکہ لسٹ" : "Common List"}</span>
-                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#007BFF]/10 text-[#007BFF]">
+                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#1A73E8]/10 text-[#1A73E8]">
                       57 Items
                     </span>
                   </div>
-                  <div className="text-[11px] text-[#7E8299] font-normal">
+                  <div className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6] font-normal">
                     {isUrduInterface ? "بنیادی جنرل ہول سیل اشیاء" : "Items 1 to 57"}
                   </div>
                 </button>
@@ -1012,16 +1012,16 @@ ${itemsStr || "* کوئی آئٹم منتخب نہیں کی گئی\n"}----------
                   }}
                   className={`p-3 rounded-2xl text-start font-bold text-xs transition cursor-pointer ${
                     catalogChoice === "kashif"
-                      ? "text-[#007BFF] bg-[#EDEBF8]"
-                      : "text-[#6C7293] hover:text-[#3A3F58]"
+                      ? "text-[#1A73E8] bg-white dark:bg-[#202124] border border-[#DADCE0] dark:border-[#3C4043]"
+                      : "text-[#3C4043] dark:text-[#BDC1C6] hover:text-[#202124] dark:text-[#E8EAED]"
                   }`}
                   style={
                     catalogChoice === "kashif"
                       ? {
-                          boxShadow: "inset 3px 3px 6px #C5C3D8, inset -3px -3px 6px #FFFFFF",
+                          boxShadow: "none",
                         }
                       : {
-                          boxShadow: "-3px -3px 7px #FFFFFF, 3px 3px 7px #C5C3D8",
+                          boxShadow: "0 1px 2px 0 rgba(60, 64, 67, 0.12), 0 1px 3px 1px rgba(60, 64, 67, 0.08)",
                         }
                   }
                 >
@@ -1031,7 +1031,7 @@ ${itemsStr || "* کوئی آئٹم منتخب نہیں کی گئی\n"}----------
                       72 Items
                     </span>
                   </div>
-                  <div className="text-[11px] text-[#7E8299] font-normal">
+                  <div className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6] font-normal">
                     {isUrduInterface ? "خصوصی اضافی اشیاء شامل" : "15 Unique + Base 57"}
                   </div>
                 </button>
@@ -1040,16 +1040,16 @@ ${itemsStr || "* کوئی آئٹم منتخب نہیں کی گئی\n"}----------
 
             {/* 3. Customer Name */}
             <div className="space-y-2">
-              <label className="text-xs font-bold uppercase tracking-wider text-[#6C7293] block">
+              <label className="text-xs font-bold uppercase tracking-wider text-[#3C4043] dark:text-[#BDC1C6] block">
                 {isUrduInterface ? "گاہک کا نام (Customer Name) *" : "Customer Name *"}
               </label>
               <div
-                className="rounded-2xl p-1 bg-[#EDEBF8] flex items-center"
+                className="rounded-2xl p-1 bg-white dark:bg-[#202124] border border-[#DADCE0] dark:border-[#3C4043] flex items-center"
                 style={{
-                  boxShadow: "inset 3px 3px 6px #C5C3D8, inset -3px -3px 6px #FFFFFF",
+                  boxShadow: "none",
                 }}
               >
-                <div className="pl-3 text-[#7E8299]">
+                <div className="pl-3 text-[#5F6368] dark:text-[#9AA0A6]">
                   <NavIcon name="User" className="w-4 h-4" />
                 </div>
                 <input
@@ -1057,23 +1057,23 @@ ${itemsStr || "* کوئی آئٹم منتخب نہیں کی گئی\n"}----------
                   value={customerName}
                   onChange={(e) => setCustomerName(e.target.value)}
                   placeholder={isUrduInterface ? "مثال: علی حیدر یا حاجی رفیق اینڈ سنز" : "e.g. Ali Haider / Haji Rafiq & Sons"}
-                  className="w-full bg-transparent px-3 py-2.5 text-xs text-[#3A3F58] font-bold focus:outline-none placeholder:text-[#7E8299]/70"
+                  className="w-full bg-transparent px-3 py-2.5 text-xs text-[#202124] dark:text-[#E8EAED] font-bold focus:outline-none placeholder:text-[#5F6368] dark:text-[#9AA0A6]/70"
                 />
               </div>
             </div>
 
             {/* 4. Order Date */}
             <div className="space-y-2">
-              <label className="text-xs font-bold uppercase tracking-wider text-[#6C7293] block">
+              <label className="text-xs font-bold uppercase tracking-wider text-[#3C4043] dark:text-[#BDC1C6] block">
                 {isUrduInterface ? "آرڈر کی تاریخ (Order Date)" : "Order Date"}
               </label>
               <div
-                className="rounded-2xl p-1 bg-[#EDEBF8] flex items-center"
+                className="rounded-2xl p-1 bg-white dark:bg-[#202124] border border-[#DADCE0] dark:border-[#3C4043] flex items-center"
                 style={{
-                  boxShadow: "inset 3px 3px 6px #C5C3D8, inset -3px -3px 6px #FFFFFF",
+                  boxShadow: "none",
                 }}
               >
-                <div className="pl-3 text-[#7E8299]">
+                <div className="pl-3 text-[#5F6368] dark:text-[#9AA0A6]">
                   <NavIcon name="Calendar" className="w-4 h-4" />
                 </div>
                 <input
@@ -1081,7 +1081,7 @@ ${itemsStr || "* کوئی آئٹم منتخب نہیں کی گئی\n"}----------
                   value={orderDate}
                   onChange={(e) => setOrderDate(e.target.value)}
                   placeholder="DD-MM-YYYY"
-                  className="w-full bg-transparent px-3 py-2.5 text-xs text-[#3A3F58] font-bold focus:outline-none placeholder:text-[#7E8299]/70"
+                  className="w-full bg-transparent px-3 py-2.5 text-xs text-[#202124] dark:text-[#E8EAED] font-bold focus:outline-none placeholder:text-[#5F6368] dark:text-[#9AA0A6]/70"
                 />
               </div>
             </div>
@@ -1098,7 +1098,7 @@ ${itemsStr || "* کوئی آئٹم منتخب نہیں کی گئی\n"}----------
                 }
                 setCurrentStep(2);
               }}
-              className="h-11 px-6 rounded-2xl bg-[#007BFF] text-white font-bold text-xs flex items-center gap-2 hover:bg-[#0A84FF] transition-all shadow-md active:scale-95 cursor-pointer"
+              className="h-11 px-6 rounded-2xl bg-[#1A73E8] text-white font-bold text-xs flex items-center gap-2 hover:bg-[#1765CC] transition-all shadow-md active:scale-95 cursor-pointer"
             >
               <span>{isUrduInterface ? "اشیاء سوائپر پر جائیں" : "Proceed to Item Swiper"}</span>
               <NavIcon name="ArrowRight" className="w-4 h-4" />
@@ -1113,23 +1113,23 @@ ${itemsStr || "* کوئی آئٹم منتخب نہیں کی گئی\n"}----------
           {/* Top Control Bar: Search + View Mode Switch + Batch Info */}
           <div
             id="batch-progress-header"
-            className="p-4 rounded-2xl bg-[#EDEBF8] flex flex-wrap items-center justify-between gap-4"
+            className="p-4 rounded-2xl bg-white dark:bg-[#202124] border border-[#DADCE0] dark:border-[#3C4043] flex flex-wrap items-center justify-between gap-4"
             style={{
-              boxShadow: "-6px -6px 14px #FFFFFF, 6px 6px 14px #C5C3D8",
+              boxShadow: "0 1px 2px 0 rgba(60, 64, 67, 0.12), 0 1px 3px 1px rgba(60, 64, 67, 0.08)",
             }}
           >
             {/* Batch Info */}
             <div className="flex items-center gap-3">
               <div
-                className="size-10 rounded-2xl bg-[#EDEBF8] flex items-center justify-center text-[#007BFF] font-bold font-mono text-xs"
+                className="size-10 rounded-2xl bg-white dark:bg-[#202124] border border-[#DADCE0] dark:border-[#3C4043] flex items-center justify-center text-[#1A73E8] font-bold font-mono text-xs"
                 style={{
-                  boxShadow: "inset 2px 2px 4px #C5C3D8, inset -2px -2px 4px #FFFFFF",
+                  boxShadow: "none",
                 }}
               >
                 {currentBatchIndex + 1}/{totalBatches}
               </div>
               <div>
-                <div className="text-xs font-bold text-[#3A3F58]">
+                <div className="text-xs font-bold text-[#202124] dark:text-[#E8EAED]">
                   {isUrduInterface
                     ? `بنڈل ${currentBatchIndex + 1} از ${totalBatches} (آئٹمز ${
                         currentBatchIndex * BATCH_SIZE + 1
@@ -1144,7 +1144,7 @@ ${itemsStr || "* کوئی آئٹم منتخب نہیں کی گئی\n"}----------
                         activeCatalogList.length
                       )})`}
                 </div>
-                <div className="text-[11px] text-[#7E8299]">
+                <div className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6]">
                   {isUrduInterface
                     ? "ماؤس یا ٹچ سے دائیں سوائپ کر کے شامل کریں، بائیں سوائپ چھوڑیں۔"
                     : "Drag or swipe cards right to add (+1), left to skip."}
@@ -1154,12 +1154,12 @@ ${itemsStr || "* کوئی آئٹم منتخب نہیں کی گئی\n"}----------
 
             {/* Quick Search */}
             <div
-              className="rounded-xl p-1 bg-[#EDEBF8] flex items-center w-full sm:w-64"
+              className="rounded-xl p-1 bg-white dark:bg-[#202124] border border-[#DADCE0] dark:border-[#3C4043] flex items-center w-full sm:w-64"
               style={{
-                boxShadow: "inset 2px 2px 5px #C5C3D8, inset -2px -2px 5px #FFFFFF",
+                boxShadow: "none",
               }}
             >
-              <div className="pl-2.5 text-[#7E8299]">
+              <div className="pl-2.5 text-[#5F6368] dark:text-[#9AA0A6]">
                 <NavIcon name="Search" className="w-3.5 h-3.5" />
               </div>
               <input
@@ -1171,13 +1171,13 @@ ${itemsStr || "* کوئی آئٹم منتخب نہیں کی گئی\n"}----------
                   setActiveDeckIndex(0);
                 }}
                 placeholder={isUrduInterface ? "تلاش کریں (نام یا نمبر)..." : "Search item / #ID..."}
-                className="w-full bg-transparent px-2.5 py-1 text-xs text-[#3A3F58] font-bold focus:outline-none placeholder:text-[#7E8299]/70"
+                className="w-full bg-transparent px-2.5 py-1 text-xs text-[#202124] dark:text-[#E8EAED] font-bold focus:outline-none placeholder:text-[#5F6368] dark:text-[#9AA0A6]/70"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery("")}
-                  className="pr-2 text-[#7E8299] hover:text-[#3A3F58] text-xs cursor-pointer"
+                  className="pr-2 text-[#5F6368] dark:text-[#9AA0A6] hover:text-[#202124] dark:text-[#E8EAED] text-xs cursor-pointer"
                 >
                   ✕
                 </button>
@@ -1187,16 +1187,16 @@ ${itemsStr || "* کوئی آئٹم منتخب نہیں کی گئی\n"}----------
             {/* View Mode Toggle (Deck vs Grid) & Review Button */}
             <div className="flex items-center gap-2.5">
               <div
-                className="p-1 rounded-xl bg-[#EDEBF8] flex items-center gap-1"
+                className="p-1 rounded-xl bg-white dark:bg-[#202124] border border-[#DADCE0] dark:border-[#3C4043] flex items-center gap-1"
                 style={{
-                  boxShadow: "inset 2px 2px 4px #C5C3D8, inset -2px -2px 4px #FFFFFF",
+                  boxShadow: "none",
                 }}
               >
                 <button
                   type="button"
                   onClick={() => setSwiperViewMode("deck")}
                   className={`px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 cursor-pointer ${
-                    swiperViewMode === "deck" ? "bg-[#007BFF] text-white shadow-sm" : "text-[#7E8299]"
+                    swiperViewMode === "deck" ? "bg-[#1A73E8] text-white shadow-sm" : "text-[#5F6368] dark:text-[#9AA0A6]"
                   }`}
                 >
                   <NavIcon name="Layers" className="w-3.5 h-3.5" />
@@ -1207,7 +1207,7 @@ ${itemsStr || "* کوئی آئٹم منتخب نہیں کی گئی\n"}----------
                   type="button"
                   onClick={() => setSwiperViewMode("grid")}
                   className={`px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 cursor-pointer ${
-                    swiperViewMode === "grid" ? "bg-[#007BFF] text-white shadow-sm" : "text-[#7E8299]"
+                    swiperViewMode === "grid" ? "bg-[#1A73E8] text-white shadow-sm" : "text-[#5F6368] dark:text-[#9AA0A6]"
                   }`}
                 >
                   <NavIcon name="Grid" className="w-3.5 h-3.5" />
@@ -1237,9 +1237,9 @@ ${itemsStr || "* کوئی آئٹم منتخب نہیں کی گئی\n"}----------
               <div className="relative w-full max-w-md mx-auto h-[440px] sm:h-[460px]">
                 {/* Background Shadow / Deck Depth Effect */}
                 <div
-                  className="absolute inset-x-4 inset-y-2 rounded-3xl bg-[#E2E0EE]/50 transform scale-95 translate-y-3 pointer-events-none"
+                  className="absolute inset-x-4 inset-y-2 rounded-3xl bg-[#F1F3F4] dark:bg-[#292A2D]/50 transform scale-95 translate-y-3 pointer-events-none"
                   style={{
-                    boxShadow: "-4px -4px 10px #FFFFFF, 4px 4px 10px #C5C3D8",
+                    boxShadow: "0 1px 2px 0 rgba(60, 64, 67, 0.12), 0 1px 3px 1px rgba(60, 64, 67, 0.08)",
                   }}
                 />
 
@@ -1265,9 +1265,9 @@ ${itemsStr || "* کوئی آئٹم منتخب نہیں کی گئی\n"}----------
                   type="button"
                   onClick={handleUndo}
                   disabled={historyStack.length === 0}
-                  className="h-8 px-3 rounded-xl bg-[#EDEBF8] text-[#6C7293] font-bold text-[11px] flex items-center gap-1.5 transition active:scale-90 disabled:opacity-30 cursor-pointer"
+                  className="h-8 px-3 rounded-xl bg-white dark:bg-[#202124] border border-[#DADCE0] dark:border-[#3C4043] text-[#3C4043] dark:text-[#BDC1C6] font-bold text-[11px] flex items-center gap-1.5 transition active:scale-90 disabled:opacity-30 cursor-pointer"
                   style={{
-                    boxShadow: "-2px -2px 5px #FFFFFF, 2px 2px 5px #C5C3D8",
+                    boxShadow: "0 1px 2px 0 rgba(60, 64, 67, 0.12), 0 1px 3px 1px rgba(60, 64, 67, 0.08)",
                   }}
                   title="Undo last swipe (Z / Backspace)"
                 >
@@ -1275,7 +1275,7 @@ ${itemsStr || "* کوئی آئٹم منتخب نہیں کی گئی\n"}----------
                   <span>{isUrduInterface ? "واپس (Undo)" : "Undo"}</span>
                 </button>
 
-                <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#EDEBF8] shadow-inner">
+                <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-[#202124] border border-[#DADCE0] dark:border-[#3C4043] shadow-inner">
                   {currentBatchItems.map((item, idx) => {
                     const isSelected = !!selectedItemsMap[item.id];
                     return (
@@ -1285,10 +1285,10 @@ ${itemsStr || "* کوئی آئٹم منتخب نہیں کی گئی\n"}----------
                         onClick={() => setActiveDeckIndex(idx)}
                         className={`size-3 rounded-full transition-all cursor-pointer ${
                           activeDeckIndex === idx
-                            ? "bg-[#007BFF] w-6"
+                            ? "bg-[#1A73E8] w-6"
                             : isSelected
                             ? "bg-emerald-500"
-                            : "bg-[#C5C3D8]"
+                            : "bg-[#DADCE0] dark:bg-[#5F6368]"
                         }`}
                         title={displayLanguage === "ur" ? item.nameUrdu : item.nameEn}
                       />
@@ -1296,7 +1296,7 @@ ${itemsStr || "* کوئی آئٹم منتخب نہیں کی گئی\n"}----------
                   })}
                 </div>
 
-                <span className="text-[11px] font-mono font-bold text-[#7E8299]">
+                <span className="text-[11px] font-mono font-bold text-[#5F6368] dark:text-[#9AA0A6]">
                   Card {activeDeckIndex + 1} of {currentBatchItems.length}
                 </span>
               </div>
@@ -1325,9 +1325,9 @@ ${itemsStr || "* کوئی آئٹم منتخب نہیں کی گئی\n"}----------
           {/* Sticky Bottom Controls for Batch Jumping */}
           <div
             id="bundle-bottom-controls"
-            className="sticky bottom-4 z-30 p-4 rounded-2xl bg-[#EDEBF8] flex flex-wrap items-center justify-between gap-3"
+            className="sticky bottom-4 z-30 p-4 rounded-2xl bg-white dark:bg-[#202124] border border-[#DADCE0] dark:border-[#3C4043] flex flex-wrap items-center justify-between gap-3"
             style={{
-              boxShadow: "-8px -8px 20px #FFFFFF, 8px 8px 20px #C5C3D8",
+              boxShadow: "0 1px 2px 0 rgba(60, 64, 67, 0.12), 0 1px 3px 1px rgba(60, 64, 67, 0.08)",
             }}
           >
             {/* Previous Batch */}
@@ -1338,9 +1338,9 @@ ${itemsStr || "* کوئی آئٹم منتخب نہیں کی گئی\n"}----------
                 setCurrentBatchIndex((prev) => Math.max(0, prev - 1));
                 setActiveDeckIndex(0);
               }}
-              className="h-10 px-4 rounded-xl bg-[#EDEBF8] text-[#3A3F58] font-bold text-xs flex items-center gap-2 transition active:scale-95 disabled:opacity-40 cursor-pointer"
+              className="h-10 px-4 rounded-xl bg-white dark:bg-[#202124] border border-[#DADCE0] dark:border-[#3C4043] text-[#202124] dark:text-[#E8EAED] font-bold text-xs flex items-center gap-2 transition active:scale-95 disabled:opacity-40 cursor-pointer"
               style={{
-                boxShadow: "-3px -3px 7px #FFFFFF, 3px 3px 7px #C5C3D8",
+                boxShadow: "0 1px 2px 0 rgba(60, 64, 67, 0.12), 0 1px 3px 1px rgba(60, 64, 67, 0.08)",
               }}
             >
               <NavIcon name="ArrowLeft" className="w-4 h-4" />
@@ -1359,8 +1359,8 @@ ${itemsStr || "* کوئی آئٹم منتخب نہیں کی گئی\n"}----------
                   }}
                   className={`size-2.5 rounded-full transition-all cursor-pointer ${
                     currentBatchIndex === idx
-                      ? "bg-[#007BFF] w-6"
-                      : "bg-[#C5C3D8] hover:bg-[#7E8299]"
+                      ? "bg-[#1A73E8] w-6"
+                      : "bg-[#DADCE0] dark:bg-[#5F6368] hover:bg-[#9AA0A6]"
                   }`}
                   title={`Batch ${idx + 1}`}
                 />
@@ -1376,7 +1376,7 @@ ${itemsStr || "* کوئی آئٹم منتخب نہیں کی گئی\n"}----------
                     setCurrentBatchIndex((prev) => prev + 1);
                     setActiveDeckIndex(0);
                   }}
-                  className="h-10 px-5 rounded-xl bg-[#007BFF] text-white font-bold text-xs flex items-center gap-2 hover:bg-[#0A84FF] transition shadow-md active:scale-95 cursor-pointer"
+                  className="h-10 px-5 rounded-xl bg-[#1A73E8] text-white font-bold text-xs flex items-center gap-2 hover:bg-[#1765CC] transition shadow-md active:scale-95 cursor-pointer"
                 >
                   <span>{isUrduInterface ? "اگلا بنڈل" : "Next Batch"}</span>
                   <NavIcon name="ArrowRight" className="w-4 h-4" />
@@ -1400,25 +1400,25 @@ ${itemsStr || "* کوئی آئٹم منتخب نہیں کی گئی\n"}----------
       {currentStep === 3 && (
         <div
           id="step-3-khata-card"
-          className="p-6 rounded-2xl bg-[#EDEBF8] space-y-6"
+          className="p-6 rounded-2xl bg-white dark:bg-[#202124] border border-[#DADCE0] dark:border-[#3C4043] space-y-6"
           style={{
-            boxShadow: "-6px -6px 14px #FFFFFF, 6px 6px 14px #C5C3D8",
+            boxShadow: "0 1px 2px 0 rgba(60, 64, 67, 0.12), 0 1px 3px 1px rgba(60, 64, 67, 0.08)",
           }}
         >
-          <div className="border-b border-[#C5C3D8]/40 pb-3 flex items-center justify-between">
+          <div className="border-b border-[#DADCE0] dark:border-[#3C4043]/40 pb-3 flex items-center justify-between">
             <div>
-              <h2 className="text-base font-black text-[#3A3F58]">
+              <h2 className="text-base font-display font-medium text-[#202124] dark:text-[#E8EAED]">
                 {isUrduInterface
                   ? "مرحلہ 3: کھاتہ حساب اور ادائیگی ایڈجسٹمنٹ"
                   : "Step 3: Khata Ledger & Payment Adjustments"}
               </h2>
-              <p className="text-xs text-[#7E8299]">
+              <p className="text-xs text-[#5F6368] dark:text-[#9AA0A6]">
                 {isUrduInterface
                   ? "موجودہ وصول شدہ رقم اور سابقہ بقایا کھاتہ درج کریں۔"
                   : "Enter upfront cash collected and customer's previous ledger balance for automatic calculation."}
               </p>
             </div>
-            <span className="neu-pill-badge bg-[#EDEBF8] text-emerald-600 font-mono">
+            <span className="g-chip g-chip-blue bg-white dark:bg-[#202124] border border-[#DADCE0] dark:border-[#3C4043] text-emerald-600 font-mono">
               KHATA LEDGER
             </span>
           </div>
@@ -1426,14 +1426,14 @@ ${itemsStr || "* کوئی آئٹم منتخب نہیں کی گئی\n"}----------
           {/* Selected Items Summary Table */}
           <div className="space-y-3">
             <div className="flex items-center justify-between">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-[#6C7293]">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-[#3C4043] dark:text-[#BDC1C6]">
                 {isUrduInterface ? "منتخب کردہ اشیاء کی تفصیل" : "Selected Items Breakdown"} (
                 {selectedList.length} Unique Items / {totalItemCount} Units)
               </h3>
               <button
                 type="button"
                 onClick={() => setCurrentStep(2)}
-                className="text-xs font-bold text-[#007BFF] hover:underline cursor-pointer flex items-center gap-1"
+                className="text-xs font-bold text-[#1A73E8] hover:underline cursor-pointer flex items-center gap-1"
               >
                 <NavIcon name="Plus" className="w-3.5 h-3.5" />
                 <span>{isUrduInterface ? "+ مزید اشیاء شامل کریں" : "+ Add More Items"}</span>
@@ -1441,14 +1441,14 @@ ${itemsStr || "* کوئی آئٹم منتخب نہیں کی گئی\n"}----------
             </div>
 
             <div
-              className="rounded-2xl p-2 bg-[#EDEBF8] overflow-x-auto max-h-60 overflow-y-auto"
+              className="rounded-2xl p-2 bg-white dark:bg-[#202124] border border-[#DADCE0] dark:border-[#3C4043] overflow-x-auto max-h-60 overflow-y-auto"
               style={{
-                boxShadow: "inset 3px 3px 6px #C5C3D8, inset -3px -3px 6px #FFFFFF",
+                boxShadow: "none",
               }}
             >
               <table className="w-full text-xs text-start">
                 <thead>
-                  <tr className="text-[#7E8299] text-[11px] font-semibold border-b border-[#C5C3D8]/50">
+                  <tr className="text-[#5F6368] dark:text-[#9AA0A6] text-[11px] font-semibold border-b border-[#DADCE0] dark:border-[#3C4043]/50">
                     <th className="py-2 px-3 text-start">#</th>
                     <th className="py-2 px-3 text-start">
                       {isUrduInterface ? "آئٹم کا نام" : "Product Item"}
@@ -1467,23 +1467,23 @@ ${itemsStr || "* کوئی آئٹم منتخب نہیں کی گئی\n"}----------
                     </th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#C5C3D8]/30">
+                <tbody className="divide-y divide-[#E8EAED] dark:divide-[#3C4043]/30">
                   {selectedList.map((item) => (
-                    <tr key={item.product.id} className="hover:bg-[#E2E0EE]/40">
-                      <td className="py-2 px-3 font-mono text-[#7E8299]">#{item.product.id}</td>
-                      <td className="py-2 px-3 font-bold text-[#3A3F58]">
+                    <tr key={item.product.id} className="hover:bg-[#F1F3F4] dark:bg-[#292A2D]/40">
+                      <td className="py-2 px-3 font-mono text-[#5F6368] dark:text-[#9AA0A6]">#{item.product.id}</td>
+                      <td className="py-2 px-3 font-bold text-[#202124] dark:text-[#E8EAED]">
                         {displayLanguage === "ur" ? item.product.nameUrdu : item.product.nameEn}
-                        <span className="text-[10px] text-[#7E8299] block">
+                        <span className="text-[10px] text-[#5F6368] dark:text-[#9AA0A6] block">
                           {displayLanguage === "ur" ? item.product.nameEn : item.product.nameUrdu}
                         </span>
                       </td>
-                      <td className="py-2 px-3 font-mono text-[#6C7293]">
+                      <td className="py-2 px-3 font-mono text-[#3C4043] dark:text-[#BDC1C6]">
                         PKR {item.product.price}
                       </td>
-                      <td className="py-2 px-3 font-mono font-bold text-[#3A3F58]">
+                      <td className="py-2 px-3 font-mono font-bold text-[#202124] dark:text-[#E8EAED]">
                         {item.quantity}
                       </td>
-                      <td className="py-2 px-3 font-mono font-bold text-[#007BFF]">
+                      <td className="py-2 px-3 font-mono font-bold text-[#1A73E8]">
                         PKR {(item.quantity * item.product.price).toLocaleString()}
                       </td>
                       <td className="py-2 px-3 text-end">
@@ -1499,7 +1499,7 @@ ${itemsStr || "* کوئی آئٹم منتخب نہیں کی گئی\n"}----------
                   ))}
                   {selectedList.length === 0 && (
                     <tr>
-                      <td colSpan={6} className="py-4 text-center text-[#7E8299] font-medium">
+                      <td colSpan={6} className="py-4 text-center text-[#5F6368] dark:text-[#9AA0A6] font-medium">
                         {isUrduInterface ? "کوئی آئٹم منتخب نہیں کی گئی۔" : "No items selected."}
                       </td>
                     </tr>
@@ -1513,13 +1513,13 @@ ${itemsStr || "* کوئی آئٹم منتخب نہیں کی گئی\n"}----------
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5 pt-2">
             {/* Current Bill Total (Read-only) */}
             <div className="space-y-1.5">
-              <label className="text-xs font-bold uppercase tracking-wider text-[#6C7293]">
+              <label className="text-xs font-bold uppercase tracking-wider text-[#3C4043] dark:text-[#BDC1C6]">
                 {isUrduInterface ? "موجودہ بل (Current Bill)" : "Current Bill (PKR)"}
               </label>
               <div
-                className="p-3 rounded-2xl bg-[#EDEBF8] text-base font-mono font-black text-[#007BFF]"
+                className="p-3 rounded-2xl bg-white dark:bg-[#202124] border border-[#DADCE0] dark:border-[#3C4043] text-base font-mono font-display font-medium text-[#1A73E8]"
                 style={{
-                  boxShadow: "inset 2px 2px 5px #C5C3D8, inset -2px -2px 5px #FFFFFF",
+                  boxShadow: "none",
                 }}
               >
                 PKR {currentBillTotal.toLocaleString()}
@@ -1532,9 +1532,9 @@ ${itemsStr || "* کوئی آئٹم منتخب نہیں کی گئی\n"}----------
                 {isUrduInterface ? "وصول شدہ رقم (Paid / Received)" : "Cash Received / Paid (PKR)"}
               </label>
               <div
-                className="p-1 rounded-2xl bg-[#EDEBF8] flex items-center"
+                className="p-1 rounded-2xl bg-white dark:bg-[#202124] border border-[#DADCE0] dark:border-[#3C4043] flex items-center"
                 style={{
-                  boxShadow: "inset 3px 3px 6px #C5C3D8, inset -3px -3px 6px #FFFFFF",
+                  boxShadow: "none",
                 }}
               >
                 <input
@@ -1543,7 +1543,7 @@ ${itemsStr || "* کوئی آئٹم منتخب نہیں کی گئی\n"}----------
                   value={paidAmount || ""}
                   onChange={(e) => setPaidAmount(Number(e.target.value) || 0)}
                   placeholder="0"
-                  className="w-full bg-transparent px-3 py-2 text-sm text-emerald-700 font-mono font-bold focus:outline-none placeholder:text-[#7E8299]"
+                  className="w-full bg-transparent px-3 py-2 text-sm text-emerald-700 font-mono font-bold focus:outline-none placeholder:text-[#5F6368] dark:text-[#9AA0A6]"
                 />
               </div>
             </div>
@@ -1554,9 +1554,9 @@ ${itemsStr || "* کوئی آئٹم منتخب نہیں کی گئی\n"}----------
                 {isUrduInterface ? "سابقہ بقایا (Previous Khata)" : "Previous Ledger Balance (PKR)"}
               </label>
               <div
-                className="p-1 rounded-2xl bg-[#EDEBF8] flex items-center"
+                className="p-1 rounded-2xl bg-white dark:bg-[#202124] border border-[#DADCE0] dark:border-[#3C4043] flex items-center"
                 style={{
-                  boxShadow: "inset 3px 3px 6px #C5C3D8, inset -3px -3px 6px #FFFFFF",
+                  boxShadow: "none",
                 }}
               >
                 <input
@@ -1565,7 +1565,7 @@ ${itemsStr || "* کوئی آئٹم منتخب نہیں کی گئی\n"}----------
                   value={previousBalance || ""}
                   onChange={(e) => setPreviousBalance(Number(e.target.value) || 0)}
                   placeholder="0"
-                  className="w-full bg-transparent px-3 py-2 text-sm text-rose-700 font-mono font-bold focus:outline-none placeholder:text-[#7E8299]"
+                  className="w-full bg-transparent px-3 py-2 text-sm text-rose-700 font-mono font-bold focus:outline-none placeholder:text-[#5F6368] dark:text-[#9AA0A6]"
                 />
               </div>
             </div>
@@ -1573,29 +1573,29 @@ ${itemsStr || "* کوئی آئٹم منتخب نہیں کی گئی\n"}----------
 
           {/* Real-time Ledger Balance Display Card */}
           <div
-            className="p-4 rounded-2xl bg-[#EDEBF8] grid grid-cols-2 sm:grid-cols-4 gap-4"
+            className="p-4 rounded-2xl bg-white dark:bg-[#202124] border border-[#DADCE0] dark:border-[#3C4043] grid grid-cols-2 sm:grid-cols-4 gap-4"
             style={{
-              boxShadow: "-4px -4px 10px #FFFFFF, 4px 4px 10px #C5C3D8",
+              boxShadow: "0 1px 2px 0 rgba(60, 64, 67, 0.12), 0 1px 3px 1px rgba(60, 64, 67, 0.08)",
             }}
           >
             <div>
-              <div className="text-[11px] text-[#7E8299] font-bold">
+              <div className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6] font-bold">
                 {isUrduInterface ? "باقی رقم (Current Bal)" : "Current Balance"}
               </div>
-              <div className="text-sm font-mono font-bold text-[#3A3F58]">
+              <div className="text-sm font-mono font-bold text-[#202124] dark:text-[#E8EAED]">
                 PKR {currentBalance.toLocaleString()}
               </div>
             </div>
             <div>
-              <div className="text-[11px] text-[#7E8299] font-bold">
+              <div className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6] font-bold">
                 {isUrduInterface ? "مجموعی بل (Total Khata)" : "Total Khata"}
               </div>
-              <div className="text-sm font-mono font-bold text-[#3A3F58]">
+              <div className="text-sm font-mono font-bold text-[#202124] dark:text-[#E8EAED]">
                 PKR {totalKhataPayable.toLocaleString()}
               </div>
             </div>
             <div>
-              <div className="text-[11px] text-[#7E8299] font-bold">
+              <div className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6] font-bold">
                 {isUrduInterface ? "مجموعی جمع (Total Paid)" : "Total Paid"}
               </div>
               <div className="text-sm font-mono font-bold text-emerald-600">
@@ -1606,7 +1606,7 @@ ${itemsStr || "* کوئی آئٹم منتخب نہیں کی گئی\n"}----------
               <div className="text-[11px] text-rose-600 font-bold">
                 {isUrduInterface ? "حتمی واجب الادا (Net Outstanding)" : "Net Outstanding"}
               </div>
-              <div className="text-sm font-mono font-black text-rose-600">
+              <div className="text-sm font-mono font-display font-medium text-rose-600">
                 PKR {totalOutstanding.toLocaleString()}
               </div>
             </div>
@@ -1617,9 +1617,9 @@ ${itemsStr || "* کوئی آئٹم منتخب نہیں کی گئی\n"}----------
             <button
               type="button"
               onClick={() => setCurrentStep(2)}
-              className="h-10 px-4 rounded-xl bg-[#EDEBF8] text-[#6C7293] hover:text-[#3A3F58] font-bold text-xs flex items-center gap-2 transition active:scale-95 cursor-pointer"
+              className="h-10 px-4 rounded-xl bg-white dark:bg-[#202124] border border-[#DADCE0] dark:border-[#3C4043] text-[#3C4043] dark:text-[#BDC1C6] hover:text-[#202124] dark:text-[#E8EAED] font-bold text-xs flex items-center gap-2 transition active:scale-95 cursor-pointer"
               style={{
-                boxShadow: "-3px -3px 7px #FFFFFF, 3px 3px 7px #C5C3D8",
+                boxShadow: "0 1px 2px 0 rgba(60, 64, 67, 0.12), 0 1px 3px 1px rgba(60, 64, 67, 0.08)",
               }}
             >
               <NavIcon name="ArrowLeft" className="w-4 h-4" />
@@ -1645,26 +1645,26 @@ ${itemsStr || "* کوئی آئٹم منتخب نہیں کی گئی\n"}----------
       {currentStep === 4 && (
         <div
           id="step-4-export-card"
-          className="p-6 rounded-2xl bg-[#EDEBF8] space-y-6"
+          className="p-6 rounded-2xl bg-white dark:bg-[#202124] border border-[#DADCE0] dark:border-[#3C4043] space-y-6"
           style={{
-            boxShadow: "-6px -6px 14px #FFFFFF, 6px 6px 14px #C5C3D8",
+            boxShadow: "0 1px 2px 0 rgba(60, 64, 67, 0.12), 0 1px 3px 1px rgba(60, 64, 67, 0.08)",
           }}
         >
-          <div className="border-b border-[#C5C3D8]/40 pb-3 flex flex-wrap items-center justify-between gap-3">
+          <div className="border-b border-[#DADCE0] dark:border-[#3C4043]/40 pb-3 flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 className="text-base font-black text-[#3A3F58]">
+              <h2 className="text-base font-display font-medium text-[#202124] dark:text-[#E8EAED]">
                 {isUrduInterface
                   ? "مرحلہ 4: حتمی خلاصہ اور ایکسپورٹ انجن"
                   : "Step 4: Order Export & Ledger Summary"}
               </h2>
-              <p className="text-xs text-[#7E8299]">
+              <p className="text-xs text-[#5F6368] dark:text-[#9AA0A6]">
                 {isUrduInterface
                   ? "واٹس ایپ شیئرنگ کے لیے مکمل اردو متن اور پرنٹ/ایکسل کے لیے سی ایس وی ڈاؤن لوڈ کریں۔"
                   : "Formatted text output tagged with asterisk (*) for instant WhatsApp dispatch and CSV ledger download."}
               </p>
             </div>
             <div className="flex items-center gap-2">
-              <span className="neu-pill-badge bg-emerald-50 text-emerald-600 font-mono">
+              <span className="g-chip g-chip-blue bg-emerald-50 text-emerald-600 font-mono">
                 ✓ ORDER READY
               </span>
             </div>
@@ -1676,7 +1676,7 @@ ${itemsStr || "* کوئی آئٹم منتخب نہیں کی گئی\n"}----------
               type="button"
               id="copy-text-summary-btn"
               onClick={handleCopySummary}
-              className="h-10 px-5 rounded-2xl bg-[#007BFF] text-white font-bold text-xs flex items-center gap-2 hover:bg-[#0A84FF] transition shadow-md active:scale-95 cursor-pointer"
+              className="h-10 px-5 rounded-2xl bg-[#1A73E8] text-white font-bold text-xs flex items-center gap-2 hover:bg-[#1765CC] transition shadow-md active:scale-95 cursor-pointer"
             >
               <NavIcon name="Copy" className="w-4 h-4" />
               <span>
@@ -1694,9 +1694,9 @@ ${itemsStr || "* کوئی آئٹم منتخب نہیں کی گئی\n"}----------
               type="button"
               id="download-csv-btn"
               onClick={handleDownloadCSV}
-              className="h-10 px-5 rounded-2xl bg-[#EDEBF8] text-[#3A3F58] hover:text-[#007BFF] font-bold text-xs flex items-center gap-2 transition active:scale-95 cursor-pointer"
+              className="h-10 px-5 rounded-2xl bg-white dark:bg-[#202124] border border-[#DADCE0] dark:border-[#3C4043] text-[#202124] dark:text-[#E8EAED] hover:text-[#1A73E8] font-bold text-xs flex items-center gap-2 transition active:scale-95 cursor-pointer"
               style={{
-                boxShadow: "-4px -4px 8px #FFFFFF, 4px 4px 8px #C5C3D8",
+                boxShadow: "0 1px 2px 0 rgba(60, 64, 67, 0.12), 0 1px 3px 1px rgba(60, 64, 67, 0.08)",
               }}
             >
               <NavIcon name="Download" className="w-4 h-4 text-emerald-600" />
@@ -1719,10 +1719,10 @@ ${itemsStr || "* کوئی آئٹم منتخب نہیں کی گئی\n"}----------
           {/* Editable Formatted Text Area */}
           <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <label className="text-xs font-bold uppercase tracking-wider text-[#6C7293]">
+              <label className="text-xs font-bold uppercase tracking-wider text-[#3C4043] dark:text-[#BDC1C6]">
                 {isUrduInterface ? "فارمیٹڈ کھاتہ متن (Editable Text Output)" : "Formatted Text Output"}
               </label>
-              <span className="text-[11px] text-[#7E8299]">
+              <span className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6]">
                 {isUrduInterface ? "آپ ضرورت کے مطابق اس متن میں ترمیم کر سکتے ہیں۔" : "You can directly edit this text."}
               </span>
             </div>
@@ -1730,21 +1730,21 @@ ${itemsStr || "* کوئی آئٹم منتخب نہیں کی گئی\n"}----------
             <textarea
               rows={14}
               defaultValue={textSummary}
-              className="w-full p-4 rounded-2xl bg-[#EDEBF8] text-[#3A3F58] font-mono text-xs leading-relaxed focus:outline-none resize-y"
+              className="w-full p-4 rounded-2xl bg-white dark:bg-[#202124] border border-[#DADCE0] dark:border-[#3C4043] text-[#202124] dark:text-[#E8EAED] font-mono text-xs leading-relaxed focus:outline-none resize-y"
               style={{
-                boxShadow: "inset 3px 3px 8px #C5C3D8, inset -3px -3px 8px #FFFFFF",
+                boxShadow: "none",
               }}
             />
           </div>
 
           {/* Bottom Actions */}
-          <div className="pt-4 border-t border-[#C5C3D8]/30 flex flex-wrap items-center justify-between gap-3">
+          <div className="pt-4 border-t border-[#DADCE0] dark:border-[#3C4043]/30 flex flex-wrap items-center justify-between gap-3">
             <button
               type="button"
               onClick={() => setCurrentStep(3)}
-              className="h-10 px-4 rounded-xl bg-[#EDEBF8] text-[#6C7293] hover:text-[#3A3F58] font-bold text-xs flex items-center gap-2 transition active:scale-95 cursor-pointer"
+              className="h-10 px-4 rounded-xl bg-white dark:bg-[#202124] border border-[#DADCE0] dark:border-[#3C4043] text-[#3C4043] dark:text-[#BDC1C6] hover:text-[#202124] dark:text-[#E8EAED] font-bold text-xs flex items-center gap-2 transition active:scale-95 cursor-pointer"
               style={{
-                boxShadow: "-3px -3px 7px #FFFFFF, 3px 3px 7px #C5C3D8",
+                boxShadow: "0 1px 2px 0 rgba(60, 64, 67, 0.12), 0 1px 3px 1px rgba(60, 64, 67, 0.08)",
               }}
             >
               <NavIcon name="ArrowLeft" className="w-4 h-4" />
@@ -1763,9 +1763,9 @@ ${itemsStr || "* کوئی آئٹم منتخب نہیں کی گئی\n"}----------
                   setPreviousBalance(0);
                   setCurrentStep(1);
                 }}
-                className="h-10 px-4 rounded-xl bg-[#EDEBF8] text-rose-600 font-bold text-xs transition active:scale-95 cursor-pointer"
+                className="h-10 px-4 rounded-xl bg-white dark:bg-[#202124] border border-[#DADCE0] dark:border-[#3C4043] text-rose-600 font-bold text-xs transition active:scale-95 cursor-pointer"
                 style={{
-                  boxShadow: "-3px -3px 7px #FFFFFF, 3px 3px 7px #C5C3D8",
+                  boxShadow: "0 1px 2px 0 rgba(60, 64, 67, 0.12), 0 1px 3px 1px rgba(60, 64, 67, 0.08)",
                 }}
               >
                 {isUrduInterface ? "نیا آرڈر شروع کریں" : "Start Another Order"}
@@ -1773,7 +1773,7 @@ ${itemsStr || "* کوئی آئٹم منتخب نہیں کی گئی\n"}----------
 
               <Link
                 href={`/${locale}/orders`}
-                className="h-10 px-5 rounded-xl bg-[#007BFF] text-white font-bold text-xs flex items-center gap-2 hover:bg-[#0A84FF] transition shadow-md active:scale-95 cursor-pointer"
+                className="h-10 px-5 rounded-xl bg-[#1A73E8] text-white font-bold text-xs flex items-center gap-2 hover:bg-[#1765CC] transition shadow-md active:scale-95 cursor-pointer"
               >
                 <NavIcon name="Check" className="w-4 h-4" />
                 <span>{isUrduInterface ? "آرڈرز پر واپس جائیں" : "Go to Orders List"}</span>

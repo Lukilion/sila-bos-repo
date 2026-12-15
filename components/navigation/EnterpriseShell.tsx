@@ -22,7 +22,7 @@ function ShellInner({ children }: { children: React.ReactNode }) {
     return (
       <div
         id="enterprise-bos-auth-shell"
-        className={`min-h-screen bg-[#DFDCF0] ${
+        className={`min-h-screen bg-[#F0F4F9] dark:bg-[#1B1C1F] text-[#202124] dark:text-[#E8EAED] ${
           isUrdu ? "font-nastaleeq" : "font-sans"
         }`}
       >
@@ -35,40 +35,32 @@ function ShellInner({ children }: { children: React.ReactNode }) {
   return (
     <div
       id="enterprise-bos-shell"
-      className={`min-h-screen flex flex-col bg-[#EDEBF8] text-[#6C7293] antialiased ${
+      className={`min-h-screen flex flex-col bg-[#F8F9FA] dark:bg-[#1B1C1F] text-[#202124] dark:text-[#E8EAED] antialiased ${
         isUrdu ? "font-nastaleeq" : "font-sans"
       }`}
     >
-      {/* 1. Top Control Bar (Horizontal Utility Header) */}
+      {/* Google Workspace Standard Top App Bar */}
       <TopGlobalHeader />
 
-      {/* 2. Main Workspace Layout with Left Tactile Sidebar + Scrollable Viewport */}
-      <div className="flex-1 flex w-full relative overflow-hidden bg-[#EDEBF8]">
-        {/* Left Desktop Collapsible Tactile Sidebar */}
+      {/* Main Layout: Navigation Drawer + Clean Centered Container */}
+      <div className="flex-1 flex w-full relative min-h-[calc(100vh-64px)]">
         <DesktopSidebar />
 
-        {/* Central Workspace Page Content */}
         <main
           id="main-workspace-content"
-          className="flex-1 overflow-y-auto min-h-[calc(100vh-60px)] pb-24 md:pb-8 p-3 sm:p-5 lg:p-6 bg-[#EDEBF8]"
+          className="flex-1 min-w-0 overflow-y-auto pb-24 md:pb-10 px-4 sm:px-6 lg:px-8 py-6 bg-[#F8F9FA] dark:bg-[#1B1C1F]"
         >
-          <div className="max-w-7xl mx-auto w-full">{children}</div>
+          <div className="max-w-[1280px] mx-auto w-full">{children}</div>
         </main>
       </div>
 
-      {/* 3. Mobile Fixed Bottom Tab Bar (< 768px) */}
+      {/* Mobile Navigation Bar & Slide-over Drawer */}
       <MobileBottomTabBar />
-
-      {/* 4. Mobile Full Slide-over Drawer */}
       <MobileDrawer />
 
-      {/* 5. Cmd+K Global Search Modal */}
+      {/* Global Overlays */}
       <GlobalSearchModal />
-
-      {/* 6. Quick Create Action Dialog */}
       <QuickCreateModal />
-
-      {/* 7. Tactile Toast Alerts */}
       <NavigationToast />
     </div>
   );

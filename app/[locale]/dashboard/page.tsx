@@ -12,7 +12,6 @@ export default async function DashboardPage({
   const { locale } = await params;
   const isUrdu = locale === "ur-PK";
 
-  // Fetch live products, warehouses, orders from database proxy
   const [products, godowns] = await Promise.all([
     prisma.product.findMany({
       include: {
@@ -36,531 +35,438 @@ export default async function DashboardPage({
       acc + (p.inventoryBins || []).reduce((sum: number, b: any) => sum + (b.quantity || 0), 0),
     0
   );
-  const lowStockCount = products.filter((p: any) => {
-    const stock = (p.inventoryBins || []).reduce((sum: number, b: any) => sum + (b.quantity || 0), 0);
-    return stock < (p.minStockAlert || 30);
-  }).length;
+  const lowStockItems = products
+    .map((p: any) => ({
+      ...p,
+      stockQty: (p.inventoryBins || []).reduce((sum: number, b: any) => sum + (b.quantity || 0), 0),
+    }))
+    .filter((p: any) => p.stockQty < (p.minStockAlert || 30));
+
+  const recentOrders = [
+    {
+      id: "ORD-948104",
+      party: "Haji Rafiq & Sons (Shah Alami)",
+      items: "200x Fast Chargers (Lot #CHG-65W)",
+      amount: "PKR 72,000",
+      status: "Dispatched",
+      chipClass: "g-chip-green",
+    },
+    {
+      id: "ORD-948102",
+      party: "Lahore Tech Plaza Distribution",
+      items: "50x OLED Displays",
+      amount: "PKR 84,960",
+      status: "Override Pending",
+      chipClass: "g-chip-amber",
+    },
+    {
+      id: "ORD-948098",
+      party: "Faisalabad Electronics Retail",
+      items: "500x Type-C Cables",
+      amount: "PKR 140,000",
+      status: "Khata Clear",
+      chipClass: "g-chip-blue",
+    },
+    {
+      id: "ORD-948095",
+      party: "Rawalpindi Mobile Hub",
+      items: "100x ANC Earbuds (Lot #TWS-53)",
+      amount: "PKR 210,000",
+      status: "Delivered",
+      chipClass: "g-chip-green",
+    },
+  ];
+
+  const reorderWatchlist =
+    lowStockItems.length > 0
+      ? lowStockItems.slice(0, 3)
+      : products
+          .map((p: any) => ({
+            ...p,
+            stockQty: (p.inventoryBins || []).reduce(
+              (sum: number, b: any) => sum + (b.quantity || 0),
+              0
+            ),
+          }))
+          .sort((a: any, b: any) => a.stockQty - b.stockQty)
+          .slice(0, 3);
 
   return (
-    <div className="space-y-6 select-none">
-      {/* 1. Top Banner / Wholesale Command Center Bar (Neumorphic Raised Card) */}
-      <div
-        id="dashboard-top-banner"
-        className="p-5 sm:p-6 rounded-2xl bg-[#EDEBF8] flex flex-col md:flex-row items-start md:items-center justify-between gap-4 transition-all duration-200"
-        style={{
-          boxShadow: "-8px -8px 18px #FFFFFF, 8px 8px 18px #C5C3D8",
-        }}
-      >
+    <div className="space-y-6">
+      {/* Page Header — Google Cloud / Workspace Overview Layout */}
+      <div className="g-card p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="space-y-1.5">
-          <div className="flex items-center gap-2">
-            <span
-              className="neu-pill-badge bg-[#EDEBF8] text-[#007BFF] font-mono"
-            >
-              HUB: LHR-SA-01
-            </span>
-            <span className="text-label-12 text-[#7E8299]">
-              ● {isUrdu ? "شاہ عالمی مارکیٹ ہب" : "Shah Alami Realtime Hub"}
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="g-chip g-chip-blue font-mono">HUB: LHR-SA-01</span>
+            <span className="inline-flex items-center gap-1.5 text-xs text-[#5F6368] dark:text-[#9AA0A6]">
+              <span className="w-2 h-2 rounded-full bg-[#1E8E3E]" />
+              {isUrdu ? "شاہ عالمی مارکیٹ ریئل ٹائم ہب" : "Shah Alami Realtime Operations Hub"}
             </span>
           </div>
-          <h1 className="text-xl sm:text-2xl font-black text-[#3A3F58] tracking-tight">
-            {isUrdu ? "شاہ عالمی ہول سیل کنٹرول پینل" : "Shah Alami Wholesale Operations"}
+          <h1 className="font-display text-2xl sm:text-[28px] font-normal text-[#202124] dark:text-[#E8EAED] tracking-tight">
+            {isUrdu ? "شاہ عالمی ہول سیل کنٹرول پینل" : "Wholesale Operations Overview"}
           </h1>
-          <p className="text-xs text-[#7E8299] max-w-xl text-copy-14">
+          <p className="text-sm text-[#5F6368] dark:text-[#9AA0A6] max-w-2xl">
             {isUrdu
               ? "روزانہ تھوک آرڈرز، ملٹی گودام انوینٹری، گاہک ادھار کھاتہ اور ایف بی آر ڈیجیٹل انوائسز کا مرکزی کنٹرول۔"
-              : "Unified Business Operating System for high-velocity wholesale trading, multi-godown stock transfers, B2B Khata credit limits, and FBR fiscalization."}
+              : "Unified B2B operations for high-velocity wholesale orders, multi-godown stock allocation, Khata credit ledgers, and FBR POS fiscalization."}
           </p>
         </div>
 
-        {/* Action Controls */}
-        <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 shrink-0">
-          <Link
-            href={`/${locale}/orders`}
-            id="dashboard-new-order-btn"
-            className="neu-btn-primary h-10 px-4 rounded-2xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer active:scale-95"
-          >
-            <NavIcon name="ShoppingBag" className="w-4 h-4" />
-            <span className="whitespace-nowrap">{isUrdu ? "نیا آرڈر درج کریں" : "New Sales Order"}</span>
+        <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+          <Link href={`/${locale}/inventory`} id="dashboard-stock-audit-btn" className="g-btn-outlined">
+            <NavIcon name="Warehouse" className="w-4 h-4" />
+            <span>{isUrdu ? "گودام آڈٹ" : "Stock Audit"}</span>
           </Link>
-
-          <Link
-            href={`/${locale}/inventory`}
-            id="dashboard-stock-audit-btn"
-            className="neu-btn h-10 px-3.5 rounded-2xl text-xs font-semibold text-[#6C7293] hover:text-[#007BFF] transition-all flex items-center gap-2 cursor-pointer active:scale-95"
-            style={{
-              boxShadow: "-4px -4px 8px #FFFFFF, 4px 4px 8px #C5C3D8",
-            }}
-          >
-            <NavIcon name="Warehouse" className="w-4 h-4 text-[#007BFF]" />
-            <span className="whitespace-nowrap">{isUrdu ? "گودام آڈٹ" : "Stock Audit"}</span>
+          <Link href={`/${locale}/new-order`} id="dashboard-new-order-btn" className="g-btn-primary">
+            <NavIcon name="Plus" className="w-4 h-4" />
+            <span>{isUrdu ? "نیا آرڈر درج کریں" : "New Sales Order"}</span>
           </Link>
         </div>
       </div>
 
-      {/* 2. KPI Metrics Grid (Neumorphic Raised Cards) */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        {/* KPI 1: Today's Sales */}
-        <div
-          id="kpi-today-sales"
-          className="p-5 rounded-2xl bg-[#EDEBF8] flex flex-col justify-between transition-all min-h-[120px]"
-          style={{
-            boxShadow: "-5px -5px 10px #FFFFFF, 5px 5px 10px #C5C3D8",
-          }}
-        >
-          <div className="flex items-center justify-between text-[#7E8299]">
-            <span className="text-label-14 text-[#7E8299]">{isUrdu ? "آج کی تھوک سیلز" : "Today's B2B Sales"}</span>
-            <div
-              className="size-8 rounded-2xl bg-[#EDEBF8] flex items-center justify-center text-[#007BFF]"
-              style={{
-                boxShadow: "inset 2px 2px 4px #C5C3D8, inset -2px -2px 4px #FFFFFF",
-              }}
-            >
-              <NavIcon name="Coins" className="w-4 h-4" />
-            </div>
-          </div>
-          <div className="mt-3">
-            <span className="text-xl sm:text-2xl font-black font-mono text-[#3A3F58]">PKR 1,480,000</span>
-            <div className="mt-1 flex items-center gap-1.5 text-[11px] text-emerald-600 font-bold">
-              <span>↑ +14.2%</span>
-              <span className="text-[#7E8299] font-normal">{isUrdu ? "گزشتہ روز سے زیادہ" : "vs yesterday volume"}</span>
-            </div>
-          </div>
-        </div>
-
-        {/* KPI 2: Godown Stock */}
-        <div
-          id="kpi-godown-stock"
-          className="p-5 rounded-2xl bg-[#EDEBF8] flex flex-col justify-between transition-all min-h-[120px]"
-          style={{
-            boxShadow: "-5px -5px 10px #FFFFFF, 5px 5px 10px #C5C3D8",
-          }}
-        >
-          <div className="flex items-center justify-between text-[#7E8299]">
-            <span className="text-label-14 text-[#7E8299]">{isUrdu ? "کل گودام اسٹاک" : "Total Godown Stock"}</span>
-            <div
-              className="size-8 rounded-2xl bg-[#EDEBF8] flex items-center justify-center text-[#007BFF]"
-              style={{
-                boxShadow: "inset 2px 2px 4px #C5C3D8, inset -2px -2px 4px #FFFFFF",
-              }}
-            >
-              <NavIcon name="Warehouse" className="w-4 h-4" />
-            </div>
-          </div>
-          <div className="mt-3">
-            <span className="text-xl sm:text-2xl font-black font-mono text-[#3A3F58]">
-              {totalStock.toLocaleString()} Units
+      {/* KPI Summary Grid */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+        {/* KPI 1 */}
+        <div id="kpi-today-sales" className="g-card-interactive p-5 flex flex-col justify-between gap-4">
+          <div className="flex items-center justify-between">
+            <span className="text-[13px] font-display font-medium text-[#5F6368] dark:text-[#9AA0A6]">
+              {isUrdu ? "آج کی تھوک سیلز" : "Today's B2B Sales"}
             </span>
-            <div className="mt-1 flex items-center gap-1.5 text-[11px] text-[#7E8299]">
-              <span className="font-semibold text-[#007BFF]">{godowns.length} Active Godowns</span>
-              <span>• 98% in stock</span>
+            <div className="w-9 h-9 rounded-full bg-[#E8F0FE] dark:bg-[#8AB4F8]/15 text-[#1967D2] dark:text-[#8AB4F8] flex items-center justify-center">
+              <NavIcon name="Coins" className="w-[18px] h-[18px]" />
+            </div>
+          </div>
+          <div>
+            <div className="font-display text-2xl font-normal text-[#202124] dark:text-[#E8EAED] tabular-nums">
+              PKR 1,480,000
+            </div>
+            <div className="mt-2 flex items-center gap-2 text-xs">
+              <span className="g-chip g-chip-green">+14.2%</span>
+              <span className="text-[#5F6368] dark:text-[#9AA0A6]">
+                {isUrdu ? "گزشتہ روز سے زیادہ" : "vs yesterday"}
+              </span>
             </div>
           </div>
         </div>
 
-        {/* KPI 3: Khata Receivables */}
-        <div
-          id="kpi-khata-receivables"
-          className="p-5 rounded-2xl bg-[#EDEBF8] flex flex-col justify-between transition-all min-h-[120px]"
-          style={{
-            boxShadow: "-5px -5px 10px #FFFFFF, 5px 5px 10px #C5C3D8",
-          }}
-        >
-          <div className="flex items-center justify-between text-[#7E8299]">
-            <span className="text-label-14 text-[#7E8299]">{isUrdu ? "کھاتہ واجبات (ادھار)" : "Khata Receivables"}</span>
-            <div
-              className="size-8 rounded-2xl bg-[#EDEBF8] flex items-center justify-center text-rose-500"
-              style={{
-                boxShadow: "inset 2px 2px 4px #C5C3D8, inset -2px -2px 4px #FFFFFF",
-              }}
-            >
-              <NavIcon name="BookOpenCheck" className="w-4 h-4" />
-            </div>
-          </div>
-          <div className="mt-3">
-            <span className="text-xl sm:text-2xl font-black font-mono text-rose-600">PKR 2,840,000</span>
-            <div className="mt-1 flex items-center gap-1.5 text-[11px] text-amber-600 font-medium">
-              <span>18 Active Parties</span>
-              <span className="text-[#7E8299]">• 2 Over limit</span>
-            </div>
-          </div>
-        </div>
-
-        {/* KPI 4: Low Stock Warnings */}
-        <div
-          id="kpi-low-stock"
-          className="p-5 rounded-2xl bg-[#EDEBF8] flex flex-col justify-between transition-all min-h-[120px]"
-          style={{
-            boxShadow: "-5px -5px 10px #FFFFFF, 5px 5px 10px #C5C3D8",
-          }}
-        >
-          <div className="flex items-center justify-between text-[#7E8299]">
-            <span className="text-label-14 text-[#7E8299]">{isUrdu ? "کم اسٹاک الرٹس" : "Low Stock Warnings"}</span>
-            <div
-              className="size-8 rounded-2xl bg-[#EDEBF8] flex items-center justify-center text-amber-500"
-              style={{
-                boxShadow: "inset 2px 2px 4px #C5C3D8, inset -2px -2px 4px #FFFFFF",
-              }}
-            >
-              <NavIcon name="AlertTriangle" className="w-4 h-4" />
-            </div>
-          </div>
-          <div className="mt-3">
-            <span className="text-xl sm:text-2xl font-black font-mono text-amber-600">
-              {lowStockCount || 3} SKUs
+        {/* KPI 2 */}
+        <div id="kpi-godown-stock" className="g-card-interactive p-5 flex flex-col justify-between gap-4">
+          <div className="flex items-center justify-between">
+            <span className="text-[13px] font-display font-medium text-[#5F6368] dark:text-[#9AA0A6]">
+              {isUrdu ? "کل گودام اسٹاک" : "Total Godown Stock"}
             </span>
-            <div className="mt-1 flex items-center gap-1.5 text-[11px] text-[#007BFF]">
-              <Link href={`/${locale}/inventory`} className="hover:underline font-semibold">
-                {isUrdu ? "فوری آرڈر کریں →" : "Re-order inward lots →"}
+            <div className="w-9 h-9 rounded-full bg-[#E6F4EA] dark:bg-[#81C995]/15 text-[#137333] dark:text-[#81C995] flex items-center justify-center">
+              <NavIcon name="Warehouse" className="w-[18px] h-[18px]" />
+            </div>
+          </div>
+          <div>
+            <div className="font-display text-2xl font-normal text-[#202124] dark:text-[#E8EAED] tabular-nums">
+              {totalStock.toLocaleString()} <span className="text-sm text-[#5F6368]">units</span>
+            </div>
+            <div className="mt-2 flex items-center gap-2 text-xs">
+              <span className="g-chip g-chip-blue">{godowns.length} Active Godowns</span>
+              <span className="text-[#5F6368] dark:text-[#9AA0A6]">98% available</span>
+            </div>
+          </div>
+        </div>
+
+        {/* KPI 3 */}
+        <div id="kpi-khata-receivables" className="g-card-interactive p-5 flex flex-col justify-between gap-4">
+          <div className="flex items-center justify-between">
+            <span className="text-[13px] font-display font-medium text-[#5F6368] dark:text-[#9AA0A6]">
+              {isUrdu ? "کھاتہ واجبات (ادھار)" : "Khata Receivables"}
+            </span>
+            <div className="w-9 h-9 rounded-full bg-[#FCE8E6] dark:bg-[#F28B82]/15 text-[#C5221F] dark:text-[#F28B82] flex items-center justify-center">
+              <NavIcon name="BookOpenCheck" className="w-[18px] h-[18px]" />
+            </div>
+          </div>
+          <div>
+            <div className="font-display text-2xl font-normal text-[#202124] dark:text-[#E8EAED] tabular-nums">
+              PKR 2,840,000
+            </div>
+            <div className="mt-2 flex items-center gap-2 text-xs">
+              <span className="g-chip g-chip-amber">2 Over Limit</span>
+              <span className="text-[#5F6368] dark:text-[#9AA0A6]">18 active parties</span>
+            </div>
+          </div>
+        </div>
+
+        {/* KPI 4 */}
+        <div id="kpi-low-stock" className="g-card-interactive p-5 flex flex-col justify-between gap-4">
+          <div className="flex items-center justify-between">
+            <span className="text-[13px] font-display font-medium text-[#5F6368] dark:text-[#9AA0A6]">
+              {isUrdu ? "کم اسٹاک الرٹس" : "Low Stock Alerts"}
+            </span>
+            <div className="w-9 h-9 rounded-full bg-[#FEF7E0] dark:bg-[#FDD663]/15 text-[#B06000] dark:text-[#FDD663] flex items-center justify-center">
+              <NavIcon name="AlertTriangle" className="w-[18px] h-[18px]" />
+            </div>
+          </div>
+          <div>
+            <div className="font-display text-2xl font-normal text-[#202124] dark:text-[#E8EAED] tabular-nums">
+              {lowStockItems.length || 3} <span className="text-sm text-[#5F6368]">SKUs</span>
+            </div>
+            <div className="mt-2">
+              <Link
+                href={`/${locale}/inventory`}
+                className="inline-flex items-center gap-1 text-xs font-display font-medium text-[#1A73E8] dark:text-[#8AB4F8] hover:underline"
+              >
+                <span>{isUrdu ? "فوری آرڈر کریں" : "Review stock levels"}</span>
+                <NavIcon name="ArrowRight" className="w-3.5 h-3.5" />
               </Link>
             </div>
           </div>
         </div>
       </div>
 
-      {/* 3. Main Operations Matrix (2 Columns Grid) */}
+      {/* Main Content Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Left 2 Cols: Live Orders & Dispatch Activity */}
+        {/* Left 2 Columns */}
         <div className="lg:col-span-2 space-y-6">
-          {/* Recent B2B Sales Orders Card */}
-          <div
-            id="dashboard-recent-orders-card"
-            className="p-5 sm:p-6 rounded-2xl bg-[#EDEBF8] space-y-4"
-            style={{
-              boxShadow: "-6px -6px 14px #FFFFFF, 6px 6px 14px #C5C3D8",
-            }}
-          >
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2.5">
-                <div
-                  className="size-8 rounded-xl bg-[#EDEBF8] flex items-center justify-center text-[#007BFF]"
-                  style={{
-                    boxShadow: "-2px -2px 5px #FFFFFF, 2px 2px 5px #C5C3D8",
-                  }}
-                >
-                  <NavIcon name="ShoppingBag" className="w-4 h-4" />
-                </div>
-                <h2 className="text-heading-14 text-[#3A3F58]">
-                  {isUrdu ? "حالیہ تھوک آرڈرز" : "Recent B2B Wholesale Sales Orders"}
+          {/* Recent B2B Sales Orders Table */}
+          <section id="dashboard-recent-orders-card" className="g-card overflow-hidden">
+            <div className="px-6 py-4 border-b border-[#E8EAED] dark:border-[#3C4043] flex items-center justify-between gap-4">
+              <div>
+                <h2 className="font-display text-base font-medium text-[#202124] dark:text-[#E8EAED]">
+                  {isUrdu ? "حالیہ تھوک آرڈرز" : "Recent B2B Sales Orders"}
                 </h2>
+                <p className="text-xs text-[#5F6368] dark:text-[#9AA0A6] mt-0.5">
+                  {isUrdu ? "آج کے فعال تھوک آرڈرز اور ترسیل" : "Live wholesale order book and dispatch status"}
+                </p>
               </div>
               <Link
                 href={`/${locale}/orders`}
-                className="text-xs text-[#007BFF] hover:underline font-bold"
+                className="text-xs font-display font-medium text-[#1A73E8] dark:text-[#8AB4F8] hover:underline shrink-0"
               >
-                {isUrdu ? "تمام آرڈرز →" : "View All Orders →"}
+                {isUrdu ? "تمام آرڈرز دیکھیں" : "View all orders"}
               </Link>
             </div>
 
-            {/* Inset Table Well */}
-            <div
-              className="rounded-2xl p-2 bg-[#EDEBF8] overflow-x-auto"
-              style={{
-                boxShadow: "inset 3px 3px 6px #C5C3D8, inset -3px -3px 6px #FFFFFF",
-              }}
-            >
-              <table className="w-full text-xs text-start">
+            <div className="overflow-x-auto">
+              <table className="w-full text-sm text-start border-collapse">
                 <thead>
-                  <tr className="text-[#7E8299] text-[11px] font-semibold border-b border-[#C5C3D8]/50">
-                    <th className="py-2.5 px-3 text-start">Order #</th>
-                    <th className="py-2.5 px-3 text-start">Customer / Party</th>
-                    <th className="py-2.5 px-3 text-start">Lots & Items</th>
-                    <th className="py-2.5 px-3 text-start">Amount</th>
-                    <th className="py-2.5 px-3 text-start">Status</th>
+                  <tr className="g-table-header">
+                    <th className="py-3 px-6 text-start">Order ID</th>
+                    <th className="py-3 px-4 text-start">Customer / Party</th>
+                    <th className="py-3 px-4 text-start">Items</th>
+                    <th className="py-3 px-4 text-end">Amount</th>
+                    <th className="py-3 px-6 text-end">Status</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#C5C3D8]/30">
-                  <tr className="hover:bg-[#E2E0EE]/40 transition">
-                    <td className="py-3 px-3 font-mono font-bold text-[#007BFF]">ORD-948104</td>
-                    <td className="py-3 px-3 font-semibold text-[#3A3F58]">Haji Rafiq & Sons (Shah Alami)</td>
-                    <td className="py-3 px-3 text-[#7E8299]">200x Fast Chargers (Lot #CHG-65W)</td>
-                    <td className="py-3 px-3 font-mono font-bold text-[#3A3F58]">PKR 72,000</td>
-                    <td className="py-3 px-3">
-                      <span
-                        className="neu-pill-badge bg-[#EDEBF8] text-emerald-600"
-                        style={{
-                          boxShadow: "inset 1px 1px 3px #C5C3D8, inset -1px -1px 3px #FFFFFF",
-                        }}
-                      >
-                        Dispatched
-                      </span>
-                    </td>
-                  </tr>
-                  <tr className="hover:bg-[#E2E0EE]/40 transition">
-                    <td className="py-3 px-3 font-mono font-bold text-[#007BFF]">ORD-948102</td>
-                    <td className="py-3 px-3 font-semibold text-[#3A3F58]">Lahore Tech Plaza Distribution</td>
-                    <td className="py-3 px-3 text-[#7E8299]">50x OLED Displays</td>
-                    <td className="py-3 px-3 font-mono font-bold text-[#3A3F58]">PKR 84,960</td>
-                    <td className="py-3 px-3">
-                      <span
-                        className="neu-pill-badge bg-[#EDEBF8] text-amber-600"
-                        style={{
-                          boxShadow: "inset 1px 1px 3px #C5C3D8, inset -1px -1px 3px #FFFFFF",
-                        }}
-                      >
-                        Override Pending
-                      </span>
-                    </td>
-                  </tr>
-                  <tr className="hover:bg-[#E2E0EE]/40 transition">
-                    <td className="py-3 px-3 font-mono font-bold text-[#007BFF]">ORD-948098</td>
-                    <td className="py-3 px-3 font-semibold text-[#3A3F58]">Faisalabad Electronics Retail</td>
-                    <td className="py-3 px-3 text-[#7E8299]">500x Type-C Cables</td>
-                    <td className="py-3 px-3 font-mono font-bold text-[#3A3F58]">PKR 140,000</td>
-                    <td className="py-3 px-3">
-                      <span
-                        className="neu-pill-badge bg-[#EDEBF8] text-[#007BFF]"
-                        style={{
-                          boxShadow: "inset 1px 1px 3px #C5C3D8, inset -1px -1px 3px #FFFFFF",
-                        }}
-                      >
-                        Khata Clear
-                      </span>
-                    </td>
-                  </tr>
+                <tbody className="divide-y divide-[#E8EAED] dark:divide-[#3C4043]">
+                  {recentOrders.map((ord) => (
+                    <tr
+                      key={ord.id}
+                      className="hover:bg-[#F8F9FA] dark:hover:bg-[#292A2D] transition-colors"
+                    >
+                      <td className="py-3.5 px-6 font-mono text-xs font-medium text-[#1A73E8] dark:text-[#8AB4F8] whitespace-nowrap">
+                        {ord.id}
+                      </td>
+                      <td className="py-3.5 px-4 font-medium text-[#202124] dark:text-[#E8EAED]">
+                        {ord.party}
+                      </td>
+                      <td className="py-3.5 px-4 text-xs text-[#5F6368] dark:text-[#9AA0A6]">
+                        {ord.items}
+                      </td>
+                      <td className="py-3.5 px-4 text-end font-mono text-xs font-medium text-[#202124] dark:text-[#E8EAED] whitespace-nowrap tabular-nums">
+                        {ord.amount}
+                      </td>
+                      <td className="py-3.5 px-6 text-end">
+                        <span className={`g-chip ${ord.chipClass}`}>{ord.status}</span>
+                      </td>
+                    </tr>
+                  ))}
                 </tbody>
               </table>
             </div>
-          </div>
+          </section>
 
-          {/* Godown Stock & Bin Allocation Card */}
-          <div
-            id="dashboard-godowns-card"
-            className="p-5 sm:p-6 rounded-2xl bg-[#EDEBF8] space-y-4"
-            style={{
-              boxShadow: "-6px -6px 14px #FFFFFF, 6px 6px 14px #C5C3D8",
-            }}
-          >
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2.5">
-                <div
-                  className="size-8 rounded-xl bg-[#EDEBF8] flex items-center justify-center text-[#007BFF]"
-                  style={{
-                    boxShadow: "-2px -2px 5px #FFFFFF, 2px 2px 5px #C5C3D8",
-                  }}
-                >
-                  <NavIcon name="Warehouse" className="w-4 h-4" />
-                </div>
-                <h2 className="text-heading-14 text-[#3A3F58]">
-                  {isUrdu ? "گودام اسٹاک و ریکس کی صورتحال" : "Godown Capacity & Real-Time Bin Status"}
+          {/* Godown Capacity & Bin Status */}
+          <section id="dashboard-godowns-card" className="g-card p-6 space-y-4">
+            <div className="flex items-center justify-between gap-4">
+              <div>
+                <h2 className="font-display text-base font-medium text-[#202124] dark:text-[#E8EAED]">
+                  {isUrdu ? "گودام اسٹاک و ریکس کی صورتحال" : "Godown Capacity & Bin Status"}
                 </h2>
+                <p className="text-xs text-[#5F6368] dark:text-[#9AA0A6] mt-0.5">
+                  {isUrdu ? "ملٹی گودام گنجائش اور فعال ریکس" : "Real-time storage utilization across Shah Alami depots"}
+                </p>
               </div>
               <Link
-                href={`/${locale}/inventory`}
-                className="text-xs text-[#007BFF] hover:underline font-bold"
+                href={`/${locale}/inventory/transfers`}
+                className="text-xs font-display font-medium text-[#1A73E8] dark:text-[#8AB4F8] hover:underline shrink-0"
               >
-                {isUrdu ? "اسٹاک ٹرانسفر →" : "Multi-Godown Transfer →"}
+                {isUrdu ? "اسٹاک ٹرانسفر" : "Transfer stock"}
               </Link>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {godowns.map((g: any) => {
-                const warehouseStock = (g.bins || []).reduce((sum: number, b: any) => sum + (b.quantity || 0), 0);
-                const capacityPercent = Math.min(Math.round((warehouseStock / 2000) * 100) || 75, 100);
+                const warehouseStock = (g.bins || []).reduce(
+                  (sum: number, b: any) => sum + (b.quantity || 0),
+                  0
+                );
+                const capacityPercent = Math.min(Math.round((warehouseStock / 2500) * 100) || 45, 100);
                 return (
                   <div
                     key={g.id}
-                    className="p-4 rounded-2xl bg-[#EDEBF8] space-y-3"
-                    style={{
-                      boxShadow: "-3px -3px 6px #FFFFFF, 3px 3px 6px #C5C3D8",
-                    }}
+                    className="p-4 rounded-xl bg-[#F8F9FA] dark:bg-[#292A2D] border border-[#E8EAED] dark:border-[#3C4043] space-y-3"
                   >
-                    <div className="flex items-center justify-between">
-                      <div>
-                        <h3 className="text-xs font-bold text-[#3A3F58]">{g.name}</h3>
-                        <span className="text-[11px] text-[#7E8299]">{g.location || "Shah Alami Gate 2"}</span>
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="min-w-0">
+                        <h3 className="font-display text-sm font-medium text-[#202124] dark:text-[#E8EAED] truncate">
+                          {g.name}
+                        </h3>
+                        <p className="text-xs text-[#5F6368] dark:text-[#9AA0A6] truncate mt-0.5">
+                          {g.location || "Shah Alami Gate 2"}
+                        </p>
                       </div>
-                      <span
-                        className="neu-pill-badge bg-[#EDEBF8] text-emerald-600 font-mono"
-                        style={{
-                          boxShadow: "inset 1px 1px 3px #C5C3D8, inset -1px -1px 3px #FFFFFF",
-                        }}
-                      >
-                        {capacityPercent}% Utilized
+                      <span className="g-chip g-chip-blue font-mono shrink-0">
+                        {capacityPercent}%
                       </span>
                     </div>
 
-                    {/* Progress Bar Track */}
-                    <div
-                      className="w-full h-2.5 rounded-full p-0.5 bg-[#EDEBF8] overflow-hidden"
-                      style={{
-                        boxShadow: "inset 2px 2px 4px #C5C3D8, inset -2px -2px 4px #FFFFFF",
-                      }}
-                    >
+                    {/* Google Material Linear Progress Bar */}
+                    <div className="w-full h-1.5 rounded-full bg-[#E8F0FE] dark:bg-[#3C4043] overflow-hidden">
                       <div
-                        className="bg-[#007BFF] h-full rounded-full transition-all duration-300"
+                        className="h-full rounded-full bg-[#1A73E8] dark:bg-[#8AB4F8] transition-all duration-300"
                         style={{ width: `${capacityPercent}%` }}
                       />
                     </div>
 
-                    <div className="flex items-center justify-between text-[11px] text-[#7E8299] pt-1">
-                      <span>Bins: {(g.bins || []).length} active</span>
-                      <span className="font-mono text-[#3A3F58] font-bold">{warehouseStock.toLocaleString()} Units Stored</span>
+                    <div className="flex items-center justify-between text-xs text-[#5F6368] dark:text-[#9AA0A6]">
+                      <span>{(g.bins || []).length} active bins</span>
+                      <span className="font-mono font-medium text-[#202124] dark:text-[#E8EAED] tabular-nums">
+                        {warehouseStock.toLocaleString()} units
+                      </span>
                     </div>
                   </div>
                 );
               })}
             </div>
-          </div>
+          </section>
         </div>
 
-        {/* Right 1 Col: Quick Khata Ledger & Critical Alerts */}
+        {/* Right 1 Column */}
         <div className="space-y-6">
-          {/* Critical Low Stock SKUs Card */}
-          <div
-            id="dashboard-low-stock-card"
-            className="p-5 sm:p-6 rounded-2xl bg-[#EDEBF8] space-y-4"
-            style={{
-              boxShadow: "-6px -6px 14px #FFFFFF, 6px 6px 14px #C5C3D8",
-            }}
-          >
+          {/* Critical Stock Re-order */}
+          <section id="dashboard-low-stock-card" className="g-card p-5 space-y-4">
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2.5">
-                <div
-                  className="size-8 rounded-xl bg-[#EDEBF8] flex items-center justify-center text-amber-500"
-                  style={{
-                    boxShadow: "-2px -2px 5px #FFFFFF, 2px 2px 5px #C5C3D8",
-                  }}
-                >
-                  <NavIcon name="AlertTriangle" className="w-4 h-4" />
-                </div>
-                <h2 className="text-heading-14 text-[#3A3F58]">
-                  {isUrdu ? "فوری خریداری (کم اسٹاک)" : "Critical Stock Re-order"}
-                </h2>
-              </div>
+              <h2 className="font-display text-base font-medium text-[#202124] dark:text-[#E8EAED]">
+                {isUrdu ? "فوری خریداری (کم اسٹاک)" : "Stock Re-order Watch"}
+              </h2>
+              <span className="g-chip g-chip-amber">{reorderWatchlist.length} SKUs</span>
             </div>
 
-            <div className="space-y-3">
-              {products
-                .map((p: any) => ({
-                  ...p,
-                  stockQty: (p.inventoryBins || []).reduce((sum: number, b: any) => sum + (b.quantity || 0), 0),
-                }))
-                .filter((p: any) => p.stockQty < (p.minStockAlert || 40))
-                .slice(0, 3)
-                .map((p: any) => (
-                  <div
-                    key={p.id}
-                    className="p-3.5 rounded-2xl bg-[#EDEBF8] flex items-center justify-between gap-3"
-                    style={{
-                      boxShadow: "-3px -3px 6px #FFFFFF, 3px 3px 6px #C5C3D8",
-                    }}
-                  >
-                    <div>
-                      <h4 className="text-xs font-bold text-[#3A3F58]">{isUrdu ? p.nameUr : p.nameEn}</h4>
-                      <span className="text-[11px] text-amber-600 font-mono font-bold">
-                        Only {p.stockQty} units remaining!
-                      </span>
-                    </div>
-                    <Link
-                      href={`/${locale}/sourcing`}
-                      className="px-3 py-1.5 rounded-xl bg-[#007BFF] text-white text-[11px] font-bold shrink-0 shadow-sm hover:bg-[#0A84FF] transition cursor-pointer"
-                    >
-                      {isUrdu ? "لاٹ بنائیں" : "Order PO"}
-                    </Link>
+            <div className="space-y-2.5">
+              {reorderWatchlist.map((p: any) => (
+                <div
+                  key={p.id}
+                  className="p-3.5 rounded-xl bg-[#F8F9FA] dark:bg-[#292A2D] border border-[#E8EAED] dark:border-[#3C4043] flex items-center justify-between gap-3"
+                >
+                  <div className="min-w-0">
+                    <h4 className="font-display text-[13px] font-medium text-[#202124] dark:text-[#E8EAED] truncate">
+                      {isUrdu ? p.nameUr : p.nameEn}
+                    </h4>
+                    <p className="text-xs font-mono text-[#B06000] dark:text-[#FDD663] mt-0.5">
+                      {p.stockQty.toLocaleString()} units remaining
+                    </p>
                   </div>
-                ))}
-            </div>
-          </div>
-
-          {/* Quick Khata Summary Card */}
-          <div
-            id="dashboard-khata-summary-card"
-            className="p-5 sm:p-6 rounded-2xl bg-[#EDEBF8] space-y-4"
-            style={{
-              boxShadow: "-6px -6px 14px #FFFFFF, 6px 6px 14px #C5C3D8",
-            }}
-          >
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2.5">
-                <div
-                  className="size-8 rounded-xl bg-[#EDEBF8] flex items-center justify-center text-[#007BFF]"
-                  style={{
-                    boxShadow: "-2px -2px 5px #FFFFFF, 2px 2px 5px #C5C3D8",
-                  }}
-                >
-                  <NavIcon name="BookOpenCheck" className="w-4 h-4" />
+                  <Link
+                    href={`/${locale}/sourcing`}
+                    className="g-btn-tonal h-8 px-3 text-xs shrink-0"
+                  >
+                    {isUrdu ? "لاٹ بنائیں" : "Order PO"}
+                  </Link>
                 </div>
-                <h2 className="text-heading-14 text-[#3A3F58]">
-                  {isUrdu ? "گاہک کھاتہ و واجبات سمری" : "Khata Receivables Watchlist"}
-                </h2>
-              </div>
+              ))}
+            </div>
+          </section>
+
+          {/* Khata Receivables Watchlist */}
+          <section id="dashboard-khata-summary-card" className="g-card p-5 space-y-4">
+            <div className="flex items-center justify-between">
+              <h2 className="font-display text-base font-medium text-[#202124] dark:text-[#E8EAED]">
+                {isUrdu ? "گاہک کھاتہ واجبات" : "Khata Watchlist"}
+              </h2>
               <Link
-                href={`/${locale}/customers`}
-                className="text-xs text-[#007BFF] hover:underline font-bold"
+                href={`/${locale}/customers/khata`}
+                className="text-xs font-display font-medium text-[#1A73E8] dark:text-[#8AB4F8] hover:underline"
               >
-                {isUrdu ? "کھاتہ دیکھیں →" : "View Khata →"}
+                {isUrdu ? "مکمل کھاتہ" : "Open ledger"}
               </Link>
             </div>
 
-            <div className="space-y-3">
-              <div
-                className="p-3.5 rounded-2xl bg-[#EDEBF8] flex items-center justify-between"
-                style={{
-                  boxShadow: "-3px -3px 6px #FFFFFF, 3px 3px 6px #C5C3D8",
-                }}
-              >
-                <div>
-                  <h4 className="text-xs font-bold text-[#3A3F58]">Haji Rafiq & Sons</h4>
-                  <span className="text-[10px] text-[#7E8299]">Limit: PKR 250,000</span>
+            <div className="space-y-2.5">
+              <div className="p-3.5 rounded-xl bg-[#F8F9FA] dark:bg-[#292A2D] border border-[#E8EAED] dark:border-[#3C4043] space-y-2">
+                <div className="flex items-center justify-between gap-2">
+                  <div>
+                    <h4 className="font-display text-[13px] font-medium text-[#202124] dark:text-[#E8EAED]">
+                      Haji Rafiq & Sons
+                    </h4>
+                    <span className="text-xs text-[#5F6368] dark:text-[#9AA0A6]">
+                      Limit: PKR 250,000
+                    </span>
+                  </div>
+                  <div className="text-end">
+                    <span className="font-mono text-xs font-medium text-[#137333] dark:text-[#81C995]">
+                      PKR 184,000
+                    </span>
+                    <div className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6]">73% used</div>
+                  </div>
                 </div>
-                <div className="text-end">
-                  <span className="text-xs font-mono font-bold text-emerald-600">PKR 184,000</span>
-                  <div className="text-[10px] text-[#7E8299]">73% limit used</div>
+                <div className="w-full h-1.5 rounded-full bg-[#E8EAED] dark:bg-[#3C4043] overflow-hidden">
+                  <div className="h-full rounded-full bg-[#1E8E3E]" style={{ width: "73%" }} />
                 </div>
               </div>
 
-              <div
-                className="p-3.5 rounded-2xl bg-[#EDEBF8] flex items-center justify-between"
-                style={{
-                  boxShadow: "-3px -3px 6px #FFFFFF, 3px 3px 6px #C5C3D8",
-                }}
-              >
-                <div>
-                  <h4 className="text-xs font-bold text-[#3A3F58]">Lahore Tech Plaza</h4>
-                  <span className="text-[10px] text-rose-500 font-bold">EXCEEDED (Limit: 250k)</span>
+              <div className="p-3.5 rounded-xl bg-[#FCE8E6]/40 dark:bg-[#F28B82]/10 border border-[#FAD2CF] dark:border-[#F28B82]/30 space-y-2">
+                <div className="flex items-center justify-between gap-2">
+                  <div>
+                    <h4 className="font-display text-[13px] font-medium text-[#202124] dark:text-[#E8EAED]">
+                      Lahore Tech Plaza
+                    </h4>
+                    <span className="text-xs text-[#C5221F] dark:text-[#F28B82] font-medium">
+                      Exceeded (Limit: 250k)
+                    </span>
+                  </div>
+                  <div className="text-end">
+                    <span className="font-mono text-xs font-medium text-[#C5221F] dark:text-[#F28B82]">
+                      PKR 312,000
+                    </span>
+                    <div className="text-[11px] text-[#C5221F] dark:text-[#F28B82]">
+                      Approval needed
+                    </div>
+                  </div>
                 </div>
-                <div className="text-end">
-                  <span className="text-xs font-mono font-bold text-rose-600">PKR 312,000</span>
-                  <div className="text-[10px] text-rose-500">Approval Required</div>
+                <div className="w-full h-1.5 rounded-full bg-[#FAD2CF] dark:bg-[#3C4043] overflow-hidden">
+                  <div className="h-full rounded-full bg-[#D93025]" style={{ width: "100%" }} />
                 </div>
               </div>
             </div>
-          </div>
+          </section>
 
-          {/* Quick System Governance & Active Status Tray */}
-          <div
-            id="dashboard-system-tray"
-            className="p-5 rounded-2xl bg-[#EDEBF8] flex items-center justify-between gap-3"
-            style={{
-              boxShadow: "-5px -5px 10px #FFFFFF, 5px 5px 10px #C5C3D8",
-            }}
-          >
-            <div className="flex items-center gap-2.5">
-              <div
-                className="size-8 rounded-full bg-[#EDEBF8] flex items-center justify-center text-[#007BFF] font-bold text-xs"
-                style={{
-                  boxShadow: "inset 2px 2px 4px #C5C3D8, inset -2px -2px 4px #FFFFFF",
-                }}
-              >
-                SA
+          {/* System Health & Quick Settings */}
+          <section id="dashboard-system-tray" className="g-card p-5 flex items-center justify-between gap-3">
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="w-10 h-10 rounded-full bg-[#E6F4EA] dark:bg-[#81C995]/15 text-[#137333] dark:text-[#81C995] flex items-center justify-center shrink-0">
+                <NavIcon name="CheckCircle2" className="w-5 h-5" />
               </div>
-              <div className="text-start">
-                <p className="text-xs font-extrabold text-[#3A3F58]">Shah Alami Admin</p>
-                <p className="text-[10px] text-[#7E8299]">Session: Protected JWT</p>
+              <div className="min-w-0">
+                <p className="font-display text-sm font-medium text-[#202124] dark:text-[#E8EAED] truncate">
+                  FBR POS Sync Active
+                </p>
+                <p className="text-xs text-[#5F6368] dark:text-[#9AA0A6] truncate">
+                  All 18 digital invoices verified
+                </p>
               </div>
             </div>
 
-            <Link
-              href={`/${locale}/settings`}
-              className="h-8 px-3.5 rounded-full bg-[#EDEBF8] text-[#007BFF] hover:text-[#0056b3] text-xs font-bold inline-flex items-center gap-1.5 transition-all cursor-pointer active:scale-95"
-              style={{
-                boxShadow: "-2px -2px 4px #FFFFFF, 2px 2px 4px #C5C3D8",
-              }}
-            >
+            <Link href={`/${locale}/settings`} className="g-btn-outlined h-9 px-3.5 text-xs shrink-0">
               <NavIcon name="Settings" className="w-3.5 h-3.5" />
               <span>{isUrdu ? "سیٹنگز" : "Settings"}</span>
             </Link>
-          </div>
+          </section>
         </div>
       </div>
     </div>

@@ -1,334 +1,426 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  /* Google Standard Typography */
+  --font-display: var(--font-display), "Google Sans", "Product Sans", Roboto, Arial, sans-serif;
+  --font-sans: var(--font-sans), Roboto, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  --font-mono: var(--font-mono), "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-nastaleeq: var(--font-nastaleeq), "Noto Nastaliq Urdu", serif;
+
+  /* Google Material 3 Palette Tokens */
+  --color-g-blue: #1a73e8;
+  --color-g-blue-hover: #1765cc;
+  --color-g-blue-soft: #e8f0fe;
+  --color-g-blue-ink: #1967d2;
+  --color-g-green: #137333;
+  --color-g-green-soft: #e6f4ea;
+  --color-g-amber: #b06000;
+  --color-g-amber-soft: #fef7e0;
+  --color-g-red: #c5221f;
+  --color-g-red-soft: #fce8e6;
+
+  --color-g-canvas: var(--g-canvas);
+  --color-g-surface: var(--g-surface);
+  --color-g-surface-alt: var(--g-surface-alt);
+  --color-g-border: var(--g-border);
+  --color-g-divider: var(--g-divider);
+  --color-g-ink: var(--g-ink);
+  --color-g-ink-secondary: var(--g-ink-secondary);
+  --color-g-ink-muted: var(--g-ink-muted);
+
+  /* Google Elevation Shadows */
+  --shadow-google-sm: 0 1px 2px 0 rgba(60, 64, 67, 0.3), 0 1px 3px 1px rgba(60, 64, 67, 0.15);
+  --shadow-google-md: 0 1px 3px 0 rgba(60, 64, 67, 0.3), 0 4px 8px 3px rgba(60, 64, 67, 0.15);
+  --shadow-google-lg: 0 2px 6px 2px rgba(60, 64, 67, 0.15), 0 8px 24px 4px rgba(60, 64, 67, 0.14);
+}
+
+:root {
+  color-scheme: light;
+  --g-canvas: #f8f9fa;
+  --g-surface: #ffffff;
+  --g-surface-alt: #f1f3f4;
+  --g-surface-hover: #f1f3f4;
+  --g-border: #dadce0;
+  --g-divider: #e8eaed;
+  --g-ink: #202124;
+  --g-ink-secondary: #5f6368;
+  --g-ink-muted: #80868b;
+  --g-primary: #1a73e8;
+  --g-primary-hover: #1765cc;
+  --g-primary-soft: #e8f0fe;
+  --g-primary-ink: #1967d2;
+}
+
+.dark {
+  color-scheme: dark;
+  --g-canvas: #1b1c1f;
+  --g-surface: #202124;
+  --g-surface-alt: #292a2d;
+  --g-surface-hover: #303134;
+  --g-border: #3c4043;
+  --g-divider: #35373b;
+  --g-ink: #e8eaed;
+  --g-ink-secondary: #9aa0a6;
+  --g-ink-muted: #80868b;
+  --g-primary: #8ab4f8;
+  --g-primary-hover: #aecbfa;
+  --g-primary-soft: rgba(138, 180, 248, 0.14);
+  --g-primary-ink: #8ab4f8;
+}
 
 @layer base {
-  :root {
-    /* Base Neumorphic Canvas & Surfaces */
-    --bg: #EDEBF8;              /* Soft desaturated lavender-grey */
-    --surface: #EDEBF8;         /* Elevated monochromatic base */
-    --surface-pressed: #E7E6F2; /* Recessed track surface */
-    --surface-sunken: #E2E0EE;  /* Deep sunken track */
-
-    /* Accent & Brand Colors */
-    --accent: #007BFF;          /* Vivid electric blue */
-    --accent-2: #0A84FF;        /* Hover blue */
-    --accent-sky: #15a0fa;      /* Vibrant Sky Blue (#15a0fa) */
-    --nav-icon-color: #15a0fa;  /* Nav bar icon highlight */
-    --accent-gradient: linear-gradient(135deg, #0A84FF 0%, #007BFF 100%);
-    --on-accent: #FFFFFF;
-
-    /* Typographic Palette */
-    --text-primary: #3A3F58;    /* High-contrast Slate */
-    --text: #6C7293;            /* Primary slate / purple-grey */
-    --muted: #7E8299;           /* Secondary muted text */
-    --disabled: #B8BAC7;        /* Disabled state text */
-
-    /* Dual Light-Source Physics (Top-Left 45°) */
-    --highlight: #FFFFFF;
-    --shadow-light: #FFFFFF;
-    --shadow-dark: #C5C3D8;
-    --shadow-soft: rgba(209, 207, 226, 0.6);
-    --shadow-glow: rgba(0, 123, 255, 0.35);
-
-    /* Layout & Structural Scale Variables */
-    --header-height: 60px;
-    --footer-height: 79px;
-    --header-zindex: 30;
-    --raw-sidebar-width: 256px;
-    --raw-omniagent-panel-width: 420px;
-    --geist-page-margin: 24px;
-    --geist-gap-half: 8px;
-    --geist-radius: 12px;
-    --omniagent-block-padding: 16px;
-    --omniagent-panel-padding: 24px;
-    --ds-size-medium: 40px;
-    --ds-focus-ring: 0 0 0 2px #FFFFFF, 0 0 0 4px #007BFF;
-
-    /* Mathematical Spacing Scale */
-    --space-xs: 0.375rem;
-    --space-sm: 0.5rem;
-    --space-md: 0.75rem;
-    --space-lg: 1rem;
-    --space-xl: 1.5rem;
-  }
-
   html {
-    color-scheme: light;
-    font-size: 14px;
+    font-size: 16px;
+    scroll-behavior: smooth;
   }
 
   body {
-    background-color: var(--bg);
-    color: var(--text);
-    font-size: 0.875rem; /* 14px normal body font size */
+    background-color: var(--g-canvas);
+    color: var(--g-ink);
+    font-family: var(--font-sans), Roboto, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    font-size: 0.875rem;
     line-height: 1.5;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    font-family: var(--font-sans), var(--font-inter), Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
   }
 
-  /* Custom Selection */
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display), "Google Sans", Roboto, Arial, sans-serif;
+    letter-spacing: -0.01em;
+  }
+
   ::selection {
-    background: rgba(0, 123, 255, 0.2);
-    color: #007BFF;
+    background: #d2e3fc;
+    color: #174ea6;
   }
 
-  /* Native Checkbox & Radio Accent */
+  .dark ::selection {
+    background: rgba(138, 180, 248, 0.28);
+    color: #e8eaed;
+  }
+
   input[type="checkbox"],
   input[type="radio"] {
-    accent-color: var(--accent);
+    accent-color: #1a73e8;
   }
 }
 
 @layer components {
-  /* Neumorphic shadow utilities matching standalone HTML */
-  .neu-card {
-    background: #EDEBF8;
-    box-shadow: -10px -10px 24px #FFFFFF, 10px 10px 24px #C5C3D8;
-  }
-  .neu-inset {
-    background: #EDEBF8;
-    box-shadow: inset 2px 2px 5px #C5C3D8, inset -2px -2px 5px #FFFFFF;
-  }
-  .neu-inset-tab {
-    background: #EDEBF8;
-    box-shadow: inset 3px 3px 6px #C5C3D8, inset -3px -3px 6px #FFFFFF;
-  }
-  .neu-btn {
-    background: #EDEBF8;
-    box-shadow: -3px -3px 7px #FFFFFF, 3px 3px 7px #C5C3D8;
-  }
-  .neu-btn-sm {
-    background: #EDEBF8;
-    box-shadow: -2px -2px 5px #FFFFFF, 2px 2px 5px #C5C3D8;
-  }
-  .neu-btn-primary {
-    background: #007BFF;
-    box-shadow: -3px -3px 8px rgba(255, 255, 255, 0.8), 3px 3px 8px rgba(0, 123, 255, 0.35);
-  }
-  .neu-btn-primary:hover {
-    background: #0069d9;
-  }
-  .neu-pill-badge {
-    box-shadow: inset 1px 1px 3px #C5C3D8, inset -1px -1px 3px #FFFFFF;
-  }
-  .neu-error-banner {
-    box-shadow: inset 2px 2px 5px #E0B4B4, inset -2px -2px 5px #FFFFFF;
-  }
-  .neu-success-banner {
-    box-shadow: inset 2px 2px 5px #B8DCC0, inset -2px -2px 5px #FFFFFF;
+  /* Google Material 3 Card Containers */
+  .g-card {
+    background-color: var(--g-surface);
+    border: 1px solid var(--g-border);
+    border-radius: 12px;
+    transition: box-shadow 0.2s cubic-bezier(0.2, 0, 0, 1), border-color 0.2s ease;
   }
 
-  /* Soft / Sunken Surface */
-  .neu-card--soft {
-    background: var(--surface-pressed);
-    box-shadow: inset 5px 5px 10px var(--shadow-dark), inset -5px -5px 10px var(--highlight);
-    border-radius: 16px;
-    border: 0;
+  .g-card-interactive {
+    background-color: var(--g-surface);
+    border: 1px solid var(--g-border);
+    border-radius: 12px;
+    transition: box-shadow 0.2s cubic-bezier(0.2, 0, 0, 1), border-color 0.2s ease, transform 0.2s ease;
   }
 
-  /* Inset Form Input */
-  .neu-input {
-    background: var(--surface);
-    box-shadow: inset 4px 4px 8px var(--shadow-dark), inset -4px -4px 8px var(--highlight);
-    border-radius: 14px;
-    border: 0;
+  .g-card-interactive:hover {
+    border-color: #c6cacf;
+    box-shadow: 0 1px 2px 0 rgba(60, 64, 67, 0.28), 0 1px 3px 1px rgba(60, 64, 67, 0.14);
+  }
+
+  .dark .g-card-interactive:hover {
+    border-color: #5f6368;
+    box-shadow: 0 2px 6px 2px rgba(0, 0, 0, 0.4);
+  }
+
+  .g-surface-tonal {
+    background-color: var(--g-surface-alt);
+    border: 1px solid var(--g-divider);
+    border-radius: 12px;
+  }
+
+  /* Google Material 3 Buttons */
+  .g-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    height: 40px;
+    padding: 0 1.25rem;
+    border-radius: 9999px;
+    background-color: #1a73e8;
+    color: #ffffff;
+    font-family: var(--font-display), "Google Sans", Roboto, sans-serif;
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+    transition: background-color 0.15s ease, box-shadow 0.15s ease, transform 0.1s ease;
+  }
+
+  .g-btn-primary:hover {
+    background-color: #1765cc;
+    box-shadow: 0 1px 2px 0 rgba(60, 64, 67, 0.3), 0 1px 3px 1px rgba(60, 64, 67, 0.15);
+  }
+
+  .g-btn-primary:active {
+    transform: scale(0.985);
+  }
+
+  .g-btn-primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+
+  .dark .g-btn-primary {
+    background-color: #8ab4f8;
+    color: #202124;
+  }
+
+  .dark .g-btn-primary:hover {
+    background-color: #aecbfa;
+  }
+
+  .g-btn-outlined {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    height: 40px;
+    padding: 0 1.125rem;
+    border-radius: 9999px;
+    background-color: var(--g-surface);
+    border: 1px solid var(--g-border);
+    color: var(--g-primary-ink);
+    font-family: var(--font-display), "Google Sans", Roboto, sans-serif;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .g-btn-outlined:hover {
+    background-color: var(--g-primary-soft);
+    border-color: #d2e3fc;
+  }
+
+  .dark .g-btn-outlined:hover {
+    border-color: rgba(138, 180, 248, 0.4);
+  }
+
+  .g-btn-tonal {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    height: 40px;
+    padding: 0 1.125rem;
+    border-radius: 9999px;
+    background-color: var(--g-primary-soft);
+    color: var(--g-primary-ink);
+    font-family: var(--font-display), "Google Sans", Roboto, sans-serif;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .g-btn-tonal:hover {
+    filter: brightness(0.97);
+  }
+
+  .g-btn-neutral {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    height: 40px;
+    padding: 0 1rem;
+    border-radius: 9999px;
+    background-color: var(--g-surface);
+    border: 1px solid var(--g-border);
+    color: var(--g-ink);
+    font-family: var(--font-display), "Google Sans", Roboto, sans-serif;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+  }
+
+  .g-btn-neutral:hover {
+    background-color: var(--g-surface-alt);
+  }
+
+  /* Google Material Outlined Input */
+  .g-input {
+    width: 100%;
+    height: 42px;
+    padding: 0 0.875rem;
+    border-radius: 8px;
+    background-color: var(--g-surface);
+    border: 1px solid var(--g-border);
+    color: var(--g-ink);
+    font-size: 0.875rem;
     outline: none;
-    color: var(--text);
-    padding: 0.65rem 1rem;
-    font-size: 0.95rem;
-    line-height: 1.3;
-    transition: all 0.2s ease-in-out;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
   }
 
-  .neu-input:focus {
-    box-shadow: inset 5px 5px 10px var(--shadow-dark), inset -5px -5px 10px var(--highlight);
+  .g-input::placeholder {
+    color: var(--g-ink-muted);
   }
 
-  /* Subtle Elevated Surface */
-  .neu-subtle {
-    background: var(--surface);
-    box-shadow: -4px -4px 10px var(--highlight), 4px 4px 10px var(--shadow-dark);
-    border-radius: 14px;
-    border: 0;
+  .g-input:hover {
+    border-color: #9aa0a6;
   }
 
-  /* Raised Accent / Action Button */
-  .neu-btn-primary {
-    background: var(--accent-gradient);
-    box-shadow: -4px -4px 12px var(--highlight), 4px 4px 14px var(--shadow-glow);
-    color: var(--on-accent);
-    border-radius: 14px;
-    border: 0;
-    padding: 0.7rem 1.25rem;
-    min-height: 44px;
+  .g-input:focus {
+    border-color: #1a73e8;
+    box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.16);
+  }
+
+  .dark .g-input:focus {
+    border-color: #8ab4f8;
+    box-shadow: 0 0 0 3px rgba(138, 180, 248, 0.2);
+  }
+
+  /* Google Status & Metadata Chips */
+  .g-chip {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    font-weight: 600;
-    letter-spacing: 0.025em;
-    cursor: pointer;
-    transition: all 0.2s ease-in-out;
+    gap: 0.375rem;
+    padding: 0.1875rem 0.625rem;
+    border-radius: 9999px;
+    font-family: var(--font-display), "Google Sans", Roboto, sans-serif;
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.25rem;
+    white-space: nowrap;
   }
 
-  .neu-btn-primary:active {
-    box-shadow: inset 3px 3px 6px rgba(0, 0, 0, 0.2), inset -3px -3px 6px rgba(255, 255, 255, 0.2);
-    transform: scale(0.98);
+  .g-chip-blue {
+    background-color: #e8f0fe;
+    color: #1967d2;
+  }
+  .dark .g-chip-blue {
+    background-color: rgba(138, 180, 248, 0.16);
+    color: #8ab4f8;
   }
 
-  /* Standard Tactile Button */
-  .neu-btn {
-    background: var(--surface);
-    color: var(--text);
-    box-shadow: -6px -6px 12px var(--highlight), 6px 6px 12px var(--shadow-dark);
-    border-radius: 14px;
-    border: 0;
-    padding: 0.6rem 1rem;
-    min-height: 40px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.2s ease-in-out;
+  .g-chip-green {
+    background-color: #e6f4ea;
+    color: #137333;
+  }
+  .dark .g-chip-green {
+    background-color: rgba(129, 201, 149, 0.16);
+    color: #81c995;
   }
 
-  .neu-btn:hover {
-    color: var(--accent);
+  .g-chip-amber {
+    background-color: #fef7e0;
+    color: #b06000;
+  }
+  .dark .g-chip-amber {
+    background-color: rgba(253, 214, 99, 0.16);
+    color: #fdd663;
   }
 
-  .neu-btn:active,
-  .neu-card--pressed,
-  .neu-subtle:active {
-    box-shadow: inset 4px 4px 8px var(--shadow-dark), inset -4px -4px 8px var(--shadow-light);
-    color: var(--accent);
+  .g-chip-red {
+    background-color: #fce8e6;
+    color: #c5221f;
+  }
+  .dark .g-chip-red {
+    background-color: rgba(242, 139, 130, 0.16);
+    color: #f28b82;
+  }
+
+  .g-chip-neutral {
+    background-color: var(--g-surface-alt);
+    color: var(--g-ink-secondary);
+  }
+
+  /* Google Data Table Container */
+  .g-table-header {
+    background-color: #f8f9fa;
+    border-bottom: 1px solid #e8eaed;
+    color: #5f6368;
+    font-family: var(--font-display), "Google Sans", Roboto, sans-serif;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+
+  .dark .g-table-header {
+    background-color: #292a2d;
+    border-bottom-color: #3c4043;
+    color: #9aa0a6;
+  }
+
+  /* Clean Popover / Floating Menu Elevation (Google Workspace Standard) */
+  .g-popover {
+    background-color: var(--g-surface);
+    border: 1px solid var(--g-border);
+    border-radius: 16px;
+    box-shadow: 0 1px 3px 0 rgba(60, 64, 67, 0.3), 0 4px 8px 3px rgba(60, 64, 67, 0.15);
+  }
+
+  .dark .g-popover {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55);
   }
 }
 
 @layer utilities {
-  /* Safe Area Padding for Mobile Bottom Bar */
   .safe-area-pb {
     padding-bottom: max(env(safe-area-inset-bottom, 0.5rem), 0.5rem);
   }
 
-  .form-gap-normal > * + * {
-    margin-top: var(--space-md);
+  .font-display {
+    font-family: var(--font-display), "Google Sans", Roboto, Arial, sans-serif;
   }
 
-  /* Specific Typography Utility Classes */
-  .text-label-12 {
-    font-size: 12px;
-    line-height: 1.25;
-  }
-  .text-heading-14 {
-    font-size: 14px;
-    line-height: 1.4;
-    font-weight: 700;
-  }
-  .text-copy-14 {
-    font-size: 14px;
-    line-height: 24px;
-  }
-  .text-label-14 {
-    font-size: 14px;
-    line-height: 1.3;
-    font-weight: 600;
-  }
-  .text-label-20 {
-    font-size: 20px;
-    line-height: 1.3;
-    font-weight: 700;
+  .font-nastaleeq {
+    font-family: var(--font-nastaleeq), "Noto Nastaliq Urdu", serif;
   }
 
-  /* Tactile Pill Badges */
-  .neu-pill-badge {
-    height: 20px;
-    padding-left: 0.5rem;
-    padding-right: 0.5rem;
-    border-radius: 9999px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 11px;
-    line-height: 20px;
-    letter-spacing: 0.2px;
-    font-weight: 700;
-    box-shadow: inset 1px 1px 3px var(--shadow-dark), inset -1px -1px 3px var(--highlight);
-  }
-
-  /* Skeleton Loaders */
-  .neu-skeleton-circle {
-    border-radius: 9999px;
-    background: var(--surface-pressed);
-    box-shadow: inset 2px 2px 4px var(--shadow-dark), inset -2px -2px 4px var(--highlight);
-    position: relative;
-    overflow: hidden;
-  }
-
-  .neu-skeleton-bar {
-    border-radius: 5px;
-    background: var(--surface-pressed);
-    box-shadow: inset 2px 2px 4px var(--shadow-dark), inset -2px -2px 4px var(--highlight);
-    position: relative;
-    overflow: hidden;
-  }
-
-  .neu-skeleton-bar::after,
-  .neu-skeleton-circle::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    transform: translateX(-100%);
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
-    animation: neu-shimmer 1.5s infinite;
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
   }
 }
 
-@keyframes neu-shimmer {
-  100% {
-    transform: translateX(100%);
-  }
-}
-
-/* Custom Soft Scrollbar */
+/* Google-style minimal scrollbar */
 ::-webkit-scrollbar {
-  width: 7px;
-  height: 7px;
+  width: 8px;
+  height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--bg);
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--shadow-dark);
+  background: #dadce0;
   border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--muted);
+  background: #bdc1c6;
+  border: 2px solid transparent;
+  background-clip: content-box;
 }
 
-/* Responsive Mobile Adjustments */
-@media (max-width: 640px) {
-  .neu-card {
-    padding: var(--space-lg);
-    border-radius: 16px;
-  }
-  .neu-btn-primary {
-    min-height: 40px;
-    padding: 0.55rem 0.9rem;
-  }
-  .neu-btn {
-    min-height: 36px;
-    padding: 0.45rem 0.75rem;
-  }
-  .neu-input,
-  select,
-  textarea {
-    padding: 0.5rem 0.75rem;
-    font-size: 0.9rem;
-  }
+.dark ::-webkit-scrollbar-thumb {
+  background: #5f6368;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #80868b;
+  border: 2px solid transparent;
+  background-clip: content-box;
 }

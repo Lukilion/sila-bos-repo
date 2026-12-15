@@ -26,10 +26,9 @@ export function DashboardLogoutButton({
   const handleLogout = async () => {
     try {
       setIsPending(true);
-      showToast(isUrdu ? "لاگ آؤٹ ہو رہا ہے..." : "Logging out...");
+      showToast(isUrdu ? "لاگ آؤٹ ہو رہا ہے..." : "Signing out...");
       await logoutAction(locale);
     } catch (err) {
-      // In Next.js, redirect throws a NEXT_REDIRECT error which is normal
       if (
         err &&
         typeof err === "object" &&
@@ -39,7 +38,6 @@ export function DashboardLogoutButton({
       ) {
         return;
       }
-      // Fallback manual redirect if error
       router.push(`/${locale}/login`);
     } finally {
       setIsPending(false);
@@ -53,32 +51,11 @@ export function DashboardLogoutButton({
         id="dashboard-logout-compact-btn"
         onClick={handleLogout}
         disabled={isPending}
-        className={`size-9 rounded-2xl bg-[#EDEBF8] text-rose-600 hover:text-rose-700 flex items-center justify-center transition-all duration-200 ease-in-out cursor-pointer active:scale-95 disabled:opacity-50 ${className}`}
-        style={{
-          boxShadow: "-3px -3px 6px #FFFFFF, 3px 3px 6px #C5C3D8",
-        }}
-        title={isUrdu ? "سسٹم سے لاگ آؤٹ کریں" : "Sign out from BOS"}
-        aria-label="Logout"
+        className={`w-9 h-9 rounded-full border border-[#DADCE0] dark:border-[#3C4043] bg-white dark:bg-[#202124] text-[#C5221F] hover:bg-[#FCE8E6] flex items-center justify-center transition-colors cursor-pointer disabled:opacity-50 ${className}`}
+        title={isUrdu ? "سسٹم سے لاگ آؤٹ کریں" : "Sign out"}
+        aria-label="Sign out"
       >
-        <NavIcon name="LogOut" className="w-4 h-4 text-rose-600" />
-      </button>
-    );
-  }
-
-  if (variant === "pill") {
-    return (
-      <button
-        type="button"
-        id="dashboard-logout-pill-btn"
-        onClick={handleLogout}
-        disabled={isPending}
-        className={`h-8 px-3 rounded-full bg-[#EDEBF8] text-rose-600 hover:text-rose-700 text-xs font-bold inline-flex items-center gap-1.5 transition-all duration-200 ease-in-out cursor-pointer active:scale-95 disabled:opacity-50 ${className}`}
-        style={{
-          boxShadow: "-3px -3px 6px #FFFFFF, 3px 3px 6px #C5C3D8",
-        }}
-      >
-        <NavIcon name="LogOut" className="w-3.5 h-3.5 text-rose-600" />
-        <span>{isUrdu ? "لاگ آؤٹ" : "Logout"}</span>
+        <NavIcon name="LogOut" className="w-4 h-4" />
       </button>
     );
   }
@@ -86,17 +63,13 @@ export function DashboardLogoutButton({
   return (
     <button
       type="button"
-      id="dashboard-header-logout-btn"
+      id={variant === "pill" ? "dashboard-logout-pill-btn" : "dashboard-header-logout-btn"}
       onClick={handleLogout}
       disabled={isPending}
-      className={`px-3.5 py-2 rounded-2xl bg-[#EDEBF8] text-rose-600 hover:text-rose-700 text-xs font-bold transition-all duration-200 ease-in-out flex items-center gap-2 cursor-pointer active:scale-95 disabled:opacity-50 ${className}`}
-      style={{
-        boxShadow: "-4px -4px 8px #FFFFFF, 4px 4px 8px #C5C3D8",
-      }}
-      title={isUrdu ? "سسٹم سے لاگ آؤٹ کریں" : "Sign out from BOS"}
+      className={`h-9 px-4 rounded-full border border-[#DADCE0] dark:border-[#3C4043] bg-white dark:bg-[#202124] text-[#C5221F] hover:bg-[#FCE8E6] text-xs font-display font-medium inline-flex items-center gap-2 transition-colors cursor-pointer disabled:opacity-50 ${className}`}
     >
-      <NavIcon name="LogOut" className="w-4 h-4 text-rose-600" />
-      <span className="whitespace-nowrap">{isUrdu ? "لاگ آؤٹ" : "Log Out"}</span>
+      <NavIcon name="LogOut" className="w-4 h-4" />
+      <span className="whitespace-nowrap">{isUrdu ? "لاگ آؤٹ" : "Sign out"}</span>
     </button>
   );
 }

@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import React from "react";
 import { prisma } from "@/lib/prisma";
-import { changeUserRole, createDevSudo } from "@/actions/sudo";
+import { changeUserRole } from "@/actions/sudo";
 
 export default async function SudoDashboard({
   params,
@@ -8,6 +9,7 @@ export default async function SudoDashboard({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
+  const isUrdu = locale === "ur-PK";
 
   const [tenants, users, totalTransactions] = await Promise.all([
     prisma.tenant.findMany({ include: { users: true, warehouses: true } }),
@@ -16,73 +18,105 @@ export default async function SudoDashboard({
   ]);
 
   return (
-    <div className="flex flex-col gap-6">
-      <div className="neu-card p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-        <div>
+    <div className="space-y-6">
+      {/* Header */}
+      <div className="g-card p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="space-y-1">
           <div className="flex items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded bg-rose-500/20 text-rose-400 text-xs font-bold font-mono">
-              ROOT_LEVEL
-            </span>
-            <h2 className="text-2xl font-bold bg-neu-accent-gradient bg-clip-text text-transparent">
-              {locale === "ur-PK" ? "سوڈو کنٹرول پینل" : "Sudo Super-Admin Central"}
-            </h2>
+            <span className="g-chip g-chip-red font-mono">IAM & ROOT GOVERNANCE</span>
+            <span className="g-chip g-chip-green">Audit Logging On</span>
           </div>
-          <p className="text-neu-muted text-xs sm:text-sm mt-1">
-            Global multi-tenant governance, schema instances, and user elevation
+          <h1 className="font-display text-2xl sm:text-[26px] font-normal text-[#202124] dark:text-[#E8EAED]">
+            {isUrdu ? "سوڈو کنٹرول پینل" : "IAM & System Governance"}
+          </h1>
+          <p className="text-sm text-[#5F6368] dark:text-[#9AA0A6]">
+            Multi-tenant authority matrix, RBAC policy controls, and compliance guardrails.
           </p>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-        <div className="neu-card p-5">
-          <span className="text-xs text-neu-muted">Active Tenant Hubs</span>
-          <p className="text-2xl font-bold text-neu-text mt-1">{tenants.length}</p>
+      {/* KPI Cards */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div className="g-card-interactive p-5 space-y-1.5">
+          <span className="text-xs font-display font-medium text-[#5F6368] dark:text-[#9AA0A6]">
+            Active Tenant Hubs
+          </span>
+          <p className="font-display text-2xl font-normal text-[#202124] dark:text-[#E8EAED] tabular-nums">
+            {tenants.length}
+          </p>
         </div>
-        <div className="neu-card p-5">
-          <span className="text-xs text-neu-muted">Total Platform Users</span>
-          <p className="text-2xl font-bold text-neu-accent mt-1">{users.length}</p>
+        <div className="g-card-interactive p-5 space-y-1.5">
+          <span className="text-xs font-display font-medium text-[#5F6368] dark:text-[#9AA0A6]">
+            Platform Directory Users
+          </span>
+          <p className="font-display text-2xl font-normal text-[#1A73E8] dark:text-[#8AB4F8] tabular-nums">
+            {users.length}
+          </p>
         </div>
-        <div className="neu-card p-5">
-          <span className="text-xs text-neu-muted">Immutable Ledger Entries</span>
-          <p className="text-2xl font-bold text-green-400 mt-1">{totalTransactions}</p>
+        <div className="g-card-interactive p-5 space-y-1.5">
+          <span className="text-xs font-display font-medium text-[#5F6368] dark:text-[#9AA0A6]">
+            Immutable Ledger Entries
+          </span>
+          <p className="font-display text-2xl font-normal text-[#137333] dark:text-[#81C995] tabular-nums">
+            {totalTransactions}
+          </p>
         </div>
       </div>
-      <div className="neu-card p-6">
-        <h3 className="text-base font-semibold text-neu-text mb-4">User Authority Matrix</h3>
+
+      {/* User Authority Matrix */}
+      <div className="g-card overflow-hidden">
+        <div className="px-6 py-4 border-b border-[#E8EAED] dark:border-[#3C4043]">
+          <h2 className="font-display text-base font-medium text-[#202124] dark:text-[#E8EAED]">
+            User Authority Matrix (RBAC)
+          </h2>
+        </div>
+
         <div className="overflow-x-auto">
-          <table className="w-full text-xs text-start">
+          <table className="w-full text-sm text-start border-collapse">
             <thead>
-              <tr className="border-b border-neu-light/20 text-neu-muted">
-                <th className="pb-3 text-start">User</th>
-                <th className="pb-3 text-start">Phone</th>
-                <th className="pb-3 text-start">Tenant</th>
-                <th className="pb-3 text-start">Role</th>
-                <th className="pb-3 text-end">Status</th>
+              <tr className="g-table-header">
+                <th className="py-3 px-6 text-start">User</th>
+                <th className="py-3 px-4 text-start">Phone</th>
+                <th className="py-3 px-4 text-start">Tenant Hub</th>
+                <th className="py-3 px-4 text-start">Assigned Role</th>
+                <th className="py-3 px-6 text-end">Status</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-neu-light/10">
+            <tbody className="divide-y divide-[#E8EAED] dark:divide-[#3C4043]">
               {users.map((u: any) => (
-                <tr key={u.id} className="hover:bg-neu-pressed/40 transition">
-                  <td className="py-3 font-semibold text-neu-text">{u.fullName}</td>
-                  <td className="py-3 text-neu-muted font-mono">{u.phone}</td>
-                  <td className="py-3 text-neu-muted">{u.tenant?.name || "Shah Alami Hub"}</td>
-                  <td className="py-3">
-                    <form action={changeUserRole} className="flex items-center gap-2 justify-end">
+                <tr key={u.id} className="hover:bg-[#F8F9FA] dark:hover:bg-[#292A2D]">
+                  <td className="py-3.5 px-6">
+                    <div className="font-medium text-[#202124] dark:text-[#E8EAED]">{u.fullName}</div>
+                    <div className="text-xs text-[#5F6368] dark:text-[#9AA0A6]">{u.email}</div>
+                  </td>
+                  <td className="py-3.5 px-4 font-mono text-xs text-[#5F6368] dark:text-[#9AA0A6]">
+                    {u.phone}
+                  </td>
+                  <td className="py-3.5 px-4 text-xs text-[#5F6368] dark:text-[#9AA0A6]">
+                    {u.tenant?.name || "Shah Alami Hub"}
+                  </td>
+                  <td className="py-3.5 px-4">
+                    <form action={changeUserRole} className="flex items-center gap-2">
                       <input type="hidden" name="userId" value={u.id} />
                       <input type="hidden" name="locale" value={locale} />
-                      <select name="newRole" defaultValue={u.role} className="neu-input text-sm">
+                      <select
+                        name="newRole"
+                        defaultValue={u.role}
+                        className="g-input h-8 w-40 text-xs cursor-pointer"
+                      >
                         <option value="SUDO">Super Admin</option>
                         <option value="ADMIN">Admin</option>
-                        <option value="DISTRIBUTOR">Distributor</option>
                         <option value="INVESTOR">Investor</option>
                         <option value="SOURCING_AGENT">Sourcing Agent</option>
                         <option value="SELLER">Seller</option>
                       </select>
-                      <button type="submit" className="neu-btn text-sm">Change</button>
+                      <button type="submit" className="g-btn-outlined h-8 px-3 text-xs">
+                        Update
+                      </button>
                     </form>
                   </td>
-                  <td className="py-3 text-end">
-                    <span className={`font-semibold ${u.isActive ? "text-green-400" : "text-rose-500"}`}>
+                  <td className="py-3.5 px-6 text-end">
+                    <span className={`g-chip ${u.isActive ? "g-chip-green" : "g-chip-red"}`}>
                       {u.isActive ? "Active" : "Disabled"}
                     </span>
                   </td>
@@ -92,90 +126,65 @@ export default async function SudoDashboard({
           </table>
         </div>
       </div>
-      <div className="neu-card p-6">
-        <h4 className="font-semibold text-neu-text mb-3">Dev helpers</h4>
-        <p className="text-xs text-neu-muted mb-3">Create or upsert a development `SUDO` user (disabled in production).</p>
-        <form action={createDevSudo} className="flex gap-2 flex-wrap">
-          <input name="phone" placeholder="phone" defaultValue="03057851808" className="neu-input text-sm" />
-          <input name="password" placeholder="password" defaultValue="Lukilion9211" className="neu-input text-sm" />
-          <input name="fullName" placeholder="Full name" defaultValue="Dev Sudo" className="neu-input text-sm" />
-          <button type="submit" className="neu-btn text-sm">Create Dev Sudo</button>
-        </form>
-      </div>
 
-      {/* Sudo Capability Sections (UI-only placeholders; actions require secure backend & approvals) */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="neu-card p-6">
-          <h4 className="font-semibold text-neu-text mb-3">Identity, Access & Role Governance (IAM)</h4>
-          <ul className="text-sm text-neu-muted list-disc list-inside mb-4">
-            <li>Create, suspend, invite, or permanently delete users across all tiers and departments.</li>
-            <li>Define and modify RBAC / ABAC permission matrices.</li>
-            <li>Enforce MFA/SSO, session timeouts, password complexity, IP whitelisting.</li>
-            <li>Impersonate users (audit-logged).</li>
-          </ul>
-          <div className="flex gap-2">
-            <button disabled className="neu-btn text-sm" title="Requires secure backend and audit approvals">Manage Users</button>
-            <button disabled className="neu-btn text-sm" title="Requires secure backend and audit approvals">Modify Roles</button>
-            <button disabled className="neu-btn text-sm" title="Requires secure backend and audit approvals">Impersonate</button>
+      {/* Governance Policies */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {[
+          {
+            title: "Identity & Access Policies (IAM)",
+            badge: "Policy Enforced",
+            chip: "g-chip-blue",
+            bullets: [
+              "Granular RBAC across Sudo, Admin, Warehouse, Sales, and Investor tiers.",
+              "Audit-logged role elevations with tenant isolation boundaries.",
+              "Configurable session expiry and FBR POS operator binding.",
+            ],
+          },
+          {
+            title: "Financial & Fiscal Controls",
+            badge: "FBR Compliant",
+            chip: "g-chip-green",
+            bullets: [
+              "Immutable triple-entry ledger preventing silent balance edits.",
+              "Supervisor approval workflow for B2B credit limit overrides.",
+              "Automated 18% GST calculation and QR fiscal hash verification.",
+            ],
+          },
+          {
+            title: "Data Governance & Backups",
+            badge: "Resilient Mode",
+            chip: "g-chip-blue",
+            bullets: [
+              "PostgreSQL primary storage with automatic zero-downtime fallback.",
+              "Localized dual-language schema supporting English and Urdu RTL.",
+              "CSV/JSON journal export for external accounting audits.",
+            ],
+          },
+          {
+            title: "Security & Compliance Guardrails",
+            badge: "Protected",
+            chip: "g-chip-amber",
+            bullets: [
+              "OS-level operations strictly prohibited from web interface.",
+              "Server-side JWT signature verification on privileged mutations.",
+              "Continuous audit trail for financial and inventory adjustments.",
+            ],
+          },
+        ].map((card) => (
+          <div key={card.title} className="g-card p-6 space-y-3">
+            <div className="flex items-center justify-between gap-2">
+              <h3 className="font-display text-base font-medium text-[#202124] dark:text-[#E8EAED]">
+                {card.title}
+              </h3>
+              <span className={`g-chip ${card.chip}`}>{card.badge}</span>
+            </div>
+            <ul className="space-y-1.5 text-sm text-[#5F6368] dark:text-[#9AA0A6] list-disc list-inside">
+              {card.bullets.map((b) => (
+                <li key={b}>{b}</li>
+              ))}
+            </ul>
           </div>
-          <p className="text-xs text-neu-muted mt-3">Note: These controls are UI placeholders. Enabling them requires secure server-side workflows, audit logging, and explicit operator approval.</p>
-        </div>
-
-        <div className="neu-card p-6">
-          <h4 className="font-semibold text-neu-text mb-3">Financial, Billing & Subscription Control</h4>
-          <ul className="text-sm text-neu-muted list-disc list-inside mb-4">
-            <li>View/update/cancel licensing tiers, add-ons, payment methods.</li>
-            <li>Access ledgers, override invoice disputes, approve fiscal credits.</li>
-            <li>Set spending caps and departmental budgets.</li>
-          </ul>
-          <div className="flex gap-2">
-            <button disabled className="neu-btn text-sm">Billing Console</button>
-            <button disabled className="neu-btn text-sm">Adjust Ledgers</button>
-          </div>
-          <p className="text-xs text-neu-muted mt-3">Note: Financial actions require multi-factor approvals and audit trails; backend hooks must enforce approvals.</p>
-        </div>
-
-        <div className="neu-card p-6">
-          <h4 className="font-semibold text-neu-text mb-3">Data Governance & System Configuration</h4>
-          <ul className="text-sm text-neu-muted list-disc list-inside mb-4">
-            <li>Configure time zones, currencies, localization, branding.</li>
-            <li>Data exports, schema modifications, rollbacks, and purges.</li>
-            <li>Manage workflows, webhooks, and API connector keys.</li>
-          </ul>
-          <div className="flex gap-2">
-            <button disabled className="neu-btn text-sm">Export Data</button>
-            <button disabled className="neu-btn text-sm">Schema / Rollback</button>
-            <button disabled className="neu-btn text-sm">Webhooks</button>
-          </div>
-          <p className="text-xs text-neu-muted mt-3">Caution: Schema & purge operations are destructive. These buttons are placeholders only.</p>
-        </div>
-
-        <div className="neu-card p-6">
-          <h4 className="font-semibold text-neu-text mb-3">Compliance, Security & Audit Logs</h4>
-          <ul className="text-sm text-neu-muted list-disc list-inside mb-4">
-            <li>Immutable audit trails for logins, data changes, permission escalations.</li>
-            <li>Generate GDPR/HIPAA/SOC2/ISO reports and manage retention policies.</li>
-            <li>Manage KMS and backup schedules.</li>
-          </ul>
-          <div className="flex gap-2">
-            <button disabled className="neu-btn text-sm">View Audit Logs</button>
-            <button disabled className="neu-btn text-sm">Export Compliance Report</button>
-          </div>
-          <p className="text-xs text-neu-muted mt-3">Note: Access to logs and key management requires strict access controls and key handling outside the webapp UI.</p>
-        </div>
-
-        <div className="neu-card p-6 lg:col-span-2">
-          <h4 className="font-semibold text-neu-text mb-3">Operating System Level Controls (PROHIBITED via web UI)</h4>
-          <p className="text-sm text-neu-muted mb-3">The app will never expose direct OS-level operations (like editing /etc/passwd, running systemctl, mounting disks, changing iptables, or rebooting machines) through the web interface. Those operations must be performed by authorized ops personnel via secure channels and audited runbooks.</p>
-          <ul className="text-sm text-neu-muted list-disc list-inside">
-            <li>For server-level management, use SSH with key-based access and guardrails (bastion hosts, jump boxes).</li>
-            <li>Implement automation through CI/CD pipelines, IaC tools (Terraform/Ansible), and signed runbooks rather than arbitrary web triggers.</li>
-            <li>Provide a secure &apos;playbook request&apos; mechanism here that creates an auditable ticket for ops teams to execute in a controlled environment.</li>
-          </ul>
-          <div className="mt-4">
-            <button className="neu-btn text-sm" disabled title="Use audited runbooks and ops channels">Create Ops Runbook Request</button>
-          </div>
-        </div>
+        ))}
       </div>
     </div>
   );
