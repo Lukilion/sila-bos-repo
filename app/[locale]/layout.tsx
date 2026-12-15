@@ -57,6 +57,9 @@ export default async function RootLayout({
 
   return (
     <html lang={locale} dir={direction} suppressHydrationWarning>
+      <head>
+        <link rel="preconnect" href="https://cdn.jsdelivr.net" crossOrigin="anonymous" />
+      </head>
       <body
         suppressHydrationWarning
         className={`${googleSans.variable} ${roboto.variable} ${robotoMono.variable} ${notoNastaleeq.variable} bg-[#F8F9FA] dark:bg-[#1B1C1F] text-[#202124] dark:text-[#E8EAED] antialiased min-h-screen font-sans`}

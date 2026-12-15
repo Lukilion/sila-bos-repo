@@ -13,10 +13,10 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        display: ["var(--font-display)", "Google Sans", "Roboto", "Arial", "sans-serif"],
-        sans: ["var(--font-sans)", "Roboto", "-apple-system", "Arial", "sans-serif"],
-        mono: ["var(--font-mono)", "Roboto Mono", "ui-monospace", "monospace"],
-        nastaleeq: ["var(--font-nastaleeq)", "Noto Nastaliq Urdu", "serif"],
+        display: ["Jameel Noori Nastaleeq", "var(--font-display)", "Google Sans", "Roboto", "Arial", "sans-serif"],
+        sans: ["Jameel Noori Nastaleeq", "var(--font-sans)", "Roboto", "-apple-system", "Arial", "sans-serif"],
+        mono: ["Jameel Noori Nastaleeq", "var(--font-mono)", "Roboto Mono", "ui-monospace", "monospace"],
+        nastaleeq: ["Jameel Noori Nastaleeq", "var(--font-nastaleeq)", "Noto Nastaliq Urdu", "serif"],
       },
     },
   },

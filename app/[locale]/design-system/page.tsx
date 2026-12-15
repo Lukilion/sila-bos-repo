@@ -223,6 +223,12 @@ export default function DesignSystemPage() {
               INV-849201 • PKR 1,480,000.00 • SKU: CBL-TC-65W
             </p>
           </div>
+          <div className="pt-5 space-y-1.5">
+            <span className="text-xs font-mono text-[#5F6368]">Urdu Script • Jameel Noori Nastaleeq</span>
+            <p dir="rtl" lang="ur-PK" className="font-nastaleeq text-2xl text-[#202124] dark:text-[#E8EAED] leading-loose">
+              شاہ عالمی ہول سیل کاروباری نظام — گودام، کھاتہ لیجر اور ایف بی آر انوائسنگ
+            </p>
+          </div>
         </div>
       )}
 

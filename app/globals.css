@@ -1,12 +1,27 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Authentic Jameel Noori Nastaleeq for all Urdu script codepoints */
+@font-face {
+  font-family: "Jameel Noori Nastaleeq";
+  src:
+    local("Jameel Noori Nastaleeq"),
+    local("Jameel Noori Nastaliq"),
+    local("Jameel Noori Nastaleeq Kasheeda"),
+    url("https://cdn.jsdelivr.net/npm/jameel-noori@1.1.2/fonts/jameel-noori-nastaleeq4.woff2") format("woff2"),
+    url("https://cdn.jsdelivr.net/gh/tariq-abdullah/urdu-web-font-CDN/JameelNooriNastaleeq.woff") format("woff");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F;
+}
+
 @theme inline {
-  /* Google Standard Typography */
-  --font-display: var(--font-display), "Google Sans", "Product Sans", Roboto, Arial, sans-serif;
-  --font-sans: var(--font-sans), Roboto, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
-  --font-mono: var(--font-mono), "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  --font-nastaleeq: var(--font-nastaleeq), "Noto Nastaliq Urdu", serif;
+  /* Google Standard Typography + Jameel Noori Nastaleeq for Urdu script */
+  --font-display: "Jameel Noori Nastaleeq", var(--font-display), "Google Sans", "Product Sans", Roboto, var(--font-nastaleeq), "Noto Nastaliq Urdu", Arial, sans-serif;
+  --font-sans: "Jameel Noori Nastaleeq", var(--font-sans), Roboto, -apple-system, BlinkMacSystemFont, "Segoe UI", var(--font-nastaleeq), "Noto Nastaliq Urdu", Arial, sans-serif;
+  --font-mono: "Jameel Noori Nastaleeq", var(--font-mono), "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-nastaleeq: "Jameel Noori Nastaleeq", var(--font-nastaleeq), "Noto Nastaliq Urdu", serif;
 
   /* Google Material 3 Palette Tokens */
   --color-g-blue: #1a73e8;
@@ -80,7 +95,7 @@ html.dark,
   body {
     background-color: var(--g-canvas);
     color: var(--g-ink);
-    font-family: var(--font-sans), Roboto, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    font-family: "Jameel Noori Nastaleeq", var(--font-sans), Roboto, -apple-system, BlinkMacSystemFont, "Segoe UI", var(--font-nastaleeq), "Noto Nastaliq Urdu", Arial, sans-serif;
     font-size: 0.875rem;
     line-height: 1.5;
     overflow-x: hidden;
@@ -92,8 +107,58 @@ html.dark,
   h2,
   h3,
   h4 {
-    font-family: var(--font-display), "Google Sans", Roboto, Arial, sans-serif;
+    font-family: "Jameel Noori Nastaleeq", var(--font-display), "Google Sans", Roboto, var(--font-nastaleeq), "Noto Nastaliq Urdu", Arial, sans-serif;
     letter-spacing: -0.01em;
+  }
+
+  html[lang="ur-PK"] body,
+  .font-nastaleeq {
+    font-family: "Jameel Noori Nastaleeq", var(--font-sans), Roboto, var(--font-nastaleeq), "Noto Nastaliq Urdu", serif;
+    font-synthesis: none;
+    letter-spacing: 0;
+    line-height: 1.85;
+  }
+
+  html[lang="ur-PK"] h1,
+  html[lang="ur-PK"] h2,
+  html[lang="ur-PK"] h3,
+  html[lang="ur-PK"] h4 {
+    font-family: "Jameel Noori Nastaleeq", var(--font-display), "Google Sans", Roboto, var(--font-nastaleeq), "Noto Nastaliq Urdu", serif;
+    font-synthesis: none;
+    letter-spacing: 0 !important;
+    line-height: 1.65;
+  }
+
+  html[lang="ur-PK"] p,
+  html[lang="ur-PK"] span,
+  html[lang="ur-PK"] a,
+  html[lang="ur-PK"] button,
+  html[lang="ur-PK"] li,
+  html[lang="ur-PK"] td,
+  html[lang="ur-PK"] th,
+  html[lang="ur-PK"] label,
+  html[lang="ur-PK"] input,
+  html[lang="ur-PK"] textarea,
+  html[lang="ur-PK"] select {
+    letter-spacing: 0 !important;
+    font-synthesis: none;
+  }
+
+  html[lang="ur-PK"] .g-btn-primary,
+  html[lang="ur-PK"] .g-btn-outlined,
+  html[lang="ur-PK"] .g-btn-tonal,
+  html[lang="ur-PK"] .g-btn-neutral {
+    min-height: 40px;
+    height: auto;
+    padding-top: 0.375rem;
+    padding-bottom: 0.375rem;
+    line-height: 1.65;
+  }
+
+  html[lang="ur-PK"] .g-chip {
+    line-height: 1.6;
+    padding-top: 0.25rem;
+    padding-bottom: 0.25rem;
   }
 
   ::selection {
@@ -155,7 +220,7 @@ html.dark,
     border-radius: 9999px;
     background-color: #1a73e8;
     color: #ffffff;
-    font-family: var(--font-display), "Google Sans", Roboto, sans-serif;
+    font-family: "Jameel Noori Nastaleeq", var(--font-display), "Google Sans", Roboto, var(--font-nastaleeq), "Noto Nastaliq Urdu", sans-serif;
     font-size: 0.875rem;
     font-weight: 500;
     letter-spacing: 0.01em;
@@ -198,7 +263,7 @@ html.dark,
     background-color: var(--g-surface);
     border: 1px solid var(--g-border);
     color: var(--g-primary-ink);
-    font-family: var(--font-display), "Google Sans", Roboto, sans-serif;
+    font-family: "Jameel Noori Nastaleeq", var(--font-display), "Google Sans", Roboto, var(--font-nastaleeq), "Noto Nastaliq Urdu", sans-serif;
     font-size: 0.875rem;
     font-weight: 500;
     cursor: pointer;
@@ -224,7 +289,7 @@ html.dark,
     border-radius: 9999px;
     background-color: var(--g-primary-soft);
     color: var(--g-primary-ink);
-    font-family: var(--font-display), "Google Sans", Roboto, sans-serif;
+    font-family: "Jameel Noori Nastaleeq", var(--font-display), "Google Sans", Roboto, var(--font-nastaleeq), "Noto Nastaliq Urdu", sans-serif;
     font-size: 0.875rem;
     font-weight: 500;
     cursor: pointer;
@@ -246,7 +311,7 @@ html.dark,
     background-color: var(--g-surface);
     border: 1px solid var(--g-border);
     color: var(--g-ink);
-    font-family: var(--font-display), "Google Sans", Roboto, sans-serif;
+    font-family: "Jameel Noori Nastaleeq", var(--font-display), "Google Sans", Roboto, var(--font-nastaleeq), "Noto Nastaliq Urdu", sans-serif;
     font-size: 0.875rem;
     font-weight: 500;
     cursor: pointer;
@@ -296,7 +361,7 @@ html.dark,
     gap: 0.375rem;
     padding: 0.1875rem 0.625rem;
     border-radius: 9999px;
-    font-family: var(--font-display), "Google Sans", Roboto, sans-serif;
+    font-family: "Jameel Noori Nastaleeq", var(--font-display), "Google Sans", Roboto, var(--font-nastaleeq), "Noto Nastaliq Urdu", sans-serif;
     font-size: 0.75rem;
     font-weight: 500;
     line-height: 1.25rem;
@@ -349,7 +414,7 @@ html.dark,
     background-color: #f8f9fa;
     border-bottom: 1px solid #e8eaed;
     color: #5f6368;
-    font-family: var(--font-display), "Google Sans", Roboto, sans-serif;
+    font-family: "Jameel Noori Nastaleeq", var(--font-display), "Google Sans", Roboto, var(--font-nastaleeq), "Noto Nastaliq Urdu", sans-serif;
     font-size: 0.75rem;
     font-weight: 500;
     letter-spacing: 0.02em;
@@ -380,11 +445,13 @@ html.dark,
   }
 
   .font-display {
-    font-family: var(--font-display), "Google Sans", Roboto, Arial, sans-serif;
+    font-family: "Jameel Noori Nastaleeq", var(--font-display), "Google Sans", Roboto, var(--font-nastaleeq), "Noto Nastaliq Urdu", Arial, sans-serif;
   }
 
   .font-nastaleeq {
-    font-family: var(--font-nastaleeq), "Noto Nastaliq Urdu", serif;
+    font-family: "Jameel Noori Nastaleeq", var(--font-nastaleeq), "Noto Nastaliq Urdu", serif;
+    font-synthesis: none;
+    letter-spacing: 0;
   }
 
   .tabular-nums {
